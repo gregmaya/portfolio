@@ -30,29 +30,49 @@ const TO_ADD = { en: 'To add', es: 'Por añadir' };
 
 const raw: Project[] = [
   {
-    slug: 'city-pulse', order: 10, tier: 'featured', ratio: '3 / 2', tint: '#eef1ec', year: '2023–2025',
+    slug: 'city-science-lab', order: 10, tier: 'featured', ratio: '3 / 2', tint: '#eef1ec', year: '2023–2025',
+    title: { en: 'The City Science Lab: a room for building and testing tools with the people who run cities', es: 'El City Science Lab: un espacio para construir y probar herramientas con quienes gobiernan las ciudades' },
+    category: { en: 'City science', es: 'Ciencia urbana' },
     cover: {
-      src: 'images/city-pulse/city-lab-2024-03-a.jpg',
-      alt: { en: 'Visitors around a touch table and wall screens showing City Pulse in the Norman Foster Institute City Lab', es: 'Visitantes en torno a una mesa táctil y pantallas murales con City Pulse en el City Lab del Norman Foster Institute' },
+      src: 'images/city-lab/city-lab-2024-03-a.jpg',
+      alt: { en: 'Visitors around a touch table and wall screens in the Norman Foster Institute City Lab', es: 'Visitantes en torno a una mesa táctil y pantallas murales en el City Lab del Norman Foster Institute' },
     },
     figures: [
-      { src: 'images/city-pulse/city-lab-2023-11.jpg', ratio: '2 / 3',
+      { src: 'images/city-lab/city-lab-2023-11.jpg', ratio: '2 / 3',
         alt: { en: 'People exploring a city map on the City Lab touch table', es: 'Personas explorando un mapa de ciudad en la mesa táctil del City Lab' },
-        caption: { en: 'The City Lab, Norman Foster Institute, Madrid, November 2023.', es: 'El City Lab, Norman Foster Institute, Madrid, noviembre de 2023.' } },
-      { src: 'images/city-pulse/city-lab-2024-03-b.jpg', ratio: '2 / 3',
+        caption: { en: 'The first City Lab, Norman Foster Institute, Madrid, November 2023.', es: 'El primer City Lab, Norman Foster Institute, Madrid, noviembre de 2023.' } },
+      { src: 'images/city-lab/city-lab-2024-03-b.jpg', ratio: '2 / 3',
         alt: { en: 'A presentation in front of the City Lab wall screens', es: 'Una presentación frente a las pantallas murales del City Lab' },
         caption: { en: 'Presenting at the City Lab, March 2024.', es: 'Presentación en el City Lab, marzo de 2024.' } },
     ],
-    title: { en: 'City Pulse: a sustainability diagnostic for seven European cities', es: 'City Pulse: un diagnóstico de sostenibilidad para siete ciudades europeas' },
-    category: { en: 'Spatial planning', es: 'Planificación espacial' },
     info: [
-      [{ en: 'Client', es: 'Cliente' }, 'Norman Foster Institute'],
-      [{ en: 'Role', es: 'Rol' }, 'City Science Coordinator'],
-      [{ en: 'Scope', es: 'Alcance' }, { en: '7 European cities', es: '7 ciudades europeas' }],
+      [{ en: 'Institution', es: 'Institución' }, 'Norman Foster Institute, Madrid'],
+      [{ en: 'Role', es: 'Rol' }, { en: 'City Science Coordinator. Built the foundation of the first lab and many of its tools', es: 'Coordinador de City Science. Construí la base del primer laboratorio y muchas de sus herramientas' }],
+      [{ en: 'Flagship tool', es: 'Herramienta principal' }, { en: 'City Pulse, a sustainability diagnostic for 7 European cities', es: 'City Pulse, un diagnóstico de sostenibilidad para 7 ciudades europeas' }],
+      [{ en: 'Audience', es: 'Público' }, { en: 'Mayors, city administrations and partner organisations', es: 'Alcaldes, administraciones municipales y organizaciones socias' }],
       [{ en: 'Funding', es: 'Financiación' }, { en: '€5M, Bloomberg Philanthropies', es: '5 M€, Bloomberg Philanthropies' }],
       [{ en: 'Years', es: 'Años' }, '2023–2025'],
-      [{ en: 'Links', es: 'Enlaces' }, TO_ADD],
     ],
+    body: {
+      standfirst: {
+        en: "At the Norman Foster Institute I set up the first City Science Lab: a room for building city tools and testing them with the people who make decisions about cities. It worked as an incubator. Tools were developed there, shown to mayors, administrations and partners, and shaped by what those conversations asked of them.",
+        es: 'En el Norman Foster Institute monté el primer City Science Lab: un espacio para construir herramientas urbanas y probarlas con quienes toman decisiones sobre las ciudades. Funcionó como una incubadora. Las herramientas se desarrollaban allí, se mostraban a alcaldes, administraciones y socios, y se ajustaban a lo que esas conversaciones pedían.',
+      },
+      sections: [
+        { h: { en: 'Why a room', es: 'Por qué un espacio' }, p: [
+          { en: 'Evidence changes decisions when the people deciding can see it, question it and try options while they are in the room. The lab was designed for that kind of meeting: large wall screens and touch tables running live tools, where a mayor or a board could explore their own city with us.',
+            es: 'La evidencia cambia decisiones cuando quienes deciden pueden verla, cuestionarla y probar alternativas en el mismo momento. El laboratorio se diseñó para ese tipo de reunión: grandes pantallas murales y mesas táctiles con herramientas en vivo, donde un alcalde o un consejo podía explorar su propia ciudad con nosotros.' },
+        ] },
+        { h: { en: 'What I built', es: 'Qué construí' }, p: [
+          { en: 'I laid the foundation of the first lab and built many of the tools that ran in it. The main one was City Pulse, a sustainability diagnostic for seven European cities, written for policymakers without a technical background.',
+            es: 'Puse las bases del primer laboratorio y construí muchas de las herramientas que funcionaban en él. La principal fue City Pulse, un diagnóstico de sostenibilidad para siete ciudades europeas, pensado para responsables públicos sin perfil técnico.' },
+        ] },
+        { h: { en: 'What it led to', es: 'A qué condujo' }, p: [
+          { en: 'The tools became the core of an educational programme that secured €5M from Bloomberg Philanthropies. The Institute has since opened a second, larger lab, with a physical model of Madrid, built on the foundation of the first and running many of the same tools.',
+            es: 'Las herramientas se convirtieron en el núcleo de un programa formativo que obtuvo 5 M€ de Bloomberg Philanthropies. El Instituto ha abierto después un segundo laboratorio, más grande y con una maqueta física de Madrid, construido sobre la base del primero y con muchas de las mismas herramientas.' },
+        ] },
+      ],
+    },
   },
   {
     slug: 'athens-2030', order: 20, tier: 'featured', ratio: '1 / 1', tint: '#f2efe9', year: '2024',
@@ -62,14 +82,44 @@ const raw: Project[] = [
       [{ en: 'Client', es: 'Cliente' }, { en: 'City of Athens', es: 'Ayuntamiento de Atenas' }],
       [{ en: 'With', es: 'Con' }, 'Norman Foster Institute'],
       [{ en: 'Role', es: 'Rol' }, { en: 'Named contributor', es: 'Colaborador acreditado' }],
-      [{ en: 'Diagnosis', es: 'Diagnóstico' }, { en: 'Athens 2024 City Report, January 2025', es: 'Athens 2024 City Report, enero de 2025' }],
-      [{ en: 'Plan published', es: 'Plan publicado' }, { en: 'September 2024', es: 'Septiembre de 2024' }],
-      [{ en: 'Framework', es: 'Marco' }, { en: "EU Mission for 100 Climate-Neutral and Smart Cities", es: 'Misión de la UE de 100 Ciudades Climáticamente Neutras e Inteligentes' }],
+      [{ en: 'Published', es: 'Publicado' }, { en: 'September 2024', es: 'Septiembre de 2024' }],
+      [{ en: 'Framework', es: 'Marco' }, { en: 'EU Mission for 100 Climate-Neutral and Smart Cities', es: 'Misión de la UE de 100 Ciudades Climáticamente Neutras e Inteligentes' }],
+      [{ en: 'Evidence base', es: 'Base técnica' }, { en: 'Athens 2024 City Report', es: 'Athens 2024 City Report' }],
     ],
     body: {
       standfirst: {
-        en: "Athens has committed to climate neutrality by 2030 as part of the EU's mission for 100 climate-neutral cities. With the Norman Foster Institute's 2024 cohort, we produced an urban diagnosis of the city's heat risk, and that work fed into the Action Plan the city published in September 2024.",
-        es: 'Atenas se ha comprometido a ser climáticamente neutra en 2030 dentro de la misión europea de 100 ciudades neutras. Con la promoción 2024 del Norman Foster Institute elaboramos un diagnóstico urbano del riesgo de calor de la ciudad, y ese trabajo alimentó el Plan de Acción que el Ayuntamiento publicó en septiembre de 2024.',
+        en: "Athens has committed to reaching net-zero emissions by 2030 as one of the EU's 100 climate-neutral cities. I'm a named contributor to the Action Plan the city published in September 2024, through the heat diagnosis the Norman Foster Institute's 2024 cohort produced for it.",
+        es: 'Atenas se ha comprometido a alcanzar cero emisiones netas en 2030 como una de las 100 ciudades climáticamente neutras de la UE. Figuro como colaborador del Plan de Acción que el Ayuntamiento publicó en septiembre de 2024, a través del diagnóstico de calor que la promoción 2024 del Norman Foster Institute elaboró para él.',
+      },
+      sections: [
+        { h: { en: 'The plan', es: 'El plan' }, p: [
+          { en: "The plan sets out the city's route to net zero. It builds on policies already in place, coordinates measures across sectors and comes with an investment plan.",
+            es: 'El plan traza el camino de la ciudad hacia las cero emisiones netas. Parte de las políticas existentes, coordina medidas entre sectores e incluye un plan de inversiones.' },
+        ] },
+        { h: { en: 'Our contribution', es: 'Nuestra aportación' }, p: [
+          { en: "The cohort's analysis of where heat makes Athens most vulnerable, and its proposals for specific places, informed several of the plan's recommendations. It gave them a firmer evidence base and a clearer sense of where in the city to act.",
+            es: 'El análisis de la promoción sobre dónde el calor hace más vulnerable a Atenas, y sus propuestas para lugares concretos, informaron varias recomendaciones del plan. Les dio una base empírica más sólida y una idea más clara de dónde actuar en la ciudad.' },
+        ] },
+      ],
+      source: { label: { en: 'Norman Foster Institute reports', es: 'Informes del Norman Foster Institute' }, url: 'https://normanfosterinstitute.org/publications/category/reports/' },
+    },
+  },
+  {
+    slug: 'athens-2024-report', order: 30, tier: 'featured', ratio: '1 / 1', tint: '#f4eeea', year: '2025',
+    title: { en: 'Athens 2024: a heat diagnosis for the city', es: 'Atenas 2024: un diagnóstico del calor para la ciudad' },
+    category: { en: 'Spatial planning', es: 'Planificación espacial' },
+    info: [
+      [{ en: 'Type', es: 'Tipo' }, { en: 'City Report', es: 'Informe de ciudad' }],
+      [{ en: 'Publisher', es: 'Editor' }, 'Norman Foster Institute'],
+      [{ en: 'Role', es: 'Rol' }, { en: 'Project supervisor', es: 'Supervisor del proyecto' }],
+      [{ en: 'Team', es: 'Equipo' }, { en: '9-person master\'s cohort; supervised with Gareth Simons, Irene Martín Luque, Claudia Zambrano and Paloma Díaz', es: 'Promoción de máster de 9 personas; supervisión con Gareth Simons, Irene Martín Luque, Claudia Zambrano y Paloma Díaz' }],
+      [{ en: 'Published', es: 'Publicado' }, { en: 'January 2025', es: 'Enero de 2025' }],
+      [{ en: 'Fed into', es: 'Alimentó' }, { en: 'Athens 2030 Climate Neutrality Action Plan', es: 'Plan de Acción de Neutralidad Climática 2030 de Atenas' }],
+    ],
+    body: {
+      standfirst: {
+        en: "A diagnosis of heat risk in Athens, produced with the Norman Foster Institute's 2024 cohort to show the city where small changes to its streets and public spaces would do the most good.",
+        es: 'Un diagnóstico del riesgo de calor en Atenas, elaborado con la promoción 2024 del Norman Foster Institute para mostrar a la ciudad dónde pequeños cambios en sus calles y espacios públicos tendrían más efecto.',
       },
       sections: [
         { h: { en: 'The question', es: 'La pregunta' }, p: [
@@ -82,30 +132,11 @@ const raw: Project[] = [
             es: 'Combinamos análisis geoespacial, trabajo de campo y revisión de la literatura para definir métricas y umbrales de confort urbano. Medidas calle a calle, permitieron ordenar los lugares donde intervenir tendría más efecto. A cada sitio prioritario se le asignaron elementos de una caja de herramientas pensada para Atenas, con preferencia por cambios pequeños y prácticos en calles y espacios públicos cuyos beneficios se acumulan con el tiempo.' },
         ] },
         { h: { en: 'What changed', es: 'Qué cambió' }, p: [
-          { en: "The cohort's analysis of heat vulnerability and its place-based proposals informed several of the Action Plan's recommendations, giving them a firmer evidence base and a clearer spatial focus. The work continued as a conference paper on heat-resilient streets.",
-            es: 'El análisis de vulnerabilidad al calor y las propuestas localizadas de la promoción informaron varias recomendaciones del Plan de Acción, con una base empírica más sólida y un enfoque espacial más claro. El trabajo continuó en una ponencia sobre calles resilientes al calor.' },
+          { en: "The heat vulnerability analysis and the place-based proposals informed several recommendations in the city's 2030 Climate Neutrality Action Plan.",
+            es: 'El análisis de vulnerabilidad al calor y las propuestas localizadas informaron varias recomendaciones del Plan de Acción de Neutralidad Climática 2030 de la ciudad.' },
         ] },
       ],
       source: { label: { en: 'Norman Foster Institute reports', es: 'Informes del Norman Foster Institute' }, url: 'https://normanfosterinstitute.org/publications/category/reports/' },
-    },
-  },
-  {
-    slug: 'heat-resilient-streets', order: 30, tier: 'featured', ratio: '1 / 1', tint: '#f4eeea', year: '2025',
-    title: { en: 'Heat resilient streets in high-density neighbourhoods', es: 'Calles resilientes al calor en barrios de alta densidad' },
-    category: { en: 'Research', es: 'Investigación' },
-    info: [
-      [{ en: 'Type', es: 'Tipo' }, { en: 'Conference paper', es: 'Ponencia' }],
-      [{ en: 'Venue', es: 'Evento' }, 'Liveable Cities Interdisciplinary Conference, Barcelona'],
-      [{ en: 'Role', es: 'Rol' }, { en: 'Contributing author', es: 'Coautor' }],
-      [{ en: 'Status', es: 'Estado' }, { en: 'Forthcoming', es: 'En prensa' }],
-      [{ en: 'Builds on', es: 'Parte de' }, { en: 'Athens 2024 City Report', es: 'Athens 2024 City Report' }],
-    ],
-    body: {
-      standfirst: {
-        en: 'A conference paper that takes the Athens heat work further: how streets in dense neighbourhoods can be adapted so that the people using them suffer less heat stress.',
-        es: 'Una ponencia que lleva más lejos el trabajo sobre el calor en Atenas: cómo adaptar las calles de los barrios densos para que quienes las usan sufran menos estrés térmico.',
-      },
-      sections: [],
     },
   },
   {
@@ -230,8 +261,9 @@ export interface LongEntry {
 
 export const longlist: LongEntry[] = [
   // Norman Foster Institute
-  { title: 'NFI City Lab v2: 3D model of Madrid with projected data', period: '2026', org: 'Norman Foster Institute', candidate: 'top', source: 'CV profile', material: 'Built for Bloomberg CityLab Madrid; find photos' },
-  { title: 'NFI City Reports: Athens, Bilbao, San Marino', period: 'January 2025', org: 'Norman Foster Institute', candidate: 'grid', source: 'CV profile + NFI reports page', material: 'Published; abstracts on NFI site. Athens: heat and comfort metrics. Bilbao: the Bilbao Social Booster, a framework for social interaction through public space. San Marino: a 15-minute-city strategy across its regions. Pick figures' },
+  { title: 'NFI City Lab v2 (now part of the live City Science Lab page)', period: '2025–2026', org: 'Norman Foster Institute', candidate: 'top', source: 'CV profile + NFI Instagram', material: 'Official photos on NFI Instagram (posts DSk1gO0DTSw, DL7mn6vNd5I); get originals from NFI' },
+  { title: 'Heat Resilient Streets (conference paper, Barcelona 2025)', period: '2025', org: 'Norman Foster Institute', candidate: 'more', source: 'CV profile + NFI reports page', material: 'Never consolidated as an official publication: do not publish (decided 3 Dec 2026)' },
+  { title: 'NFI City Reports: Bilbao, San Marino (Athens is live)', period: 'January 2025', org: 'Norman Foster Institute', candidate: 'grid', source: 'CV profile + NFI reports page', material: 'Published; abstracts on NFI site. Athens: heat and comfort metrics. Bilbao: the Bilbao Social Booster, a framework for social interaction through public space. San Marino: a 15-minute-city strategy across its regions. Pick figures' },
   { title: 'NFI master programme and urban GIS course (with Gareth Simons)', period: '2023–2025', org: 'Norman Foster Institute', candidate: 'more', source: 'CV profile', material: 'Course material; student work needs permission' },
   // Space Syntax Ltd
   { title: 'Bogotá connectivity model', period: '2016–2018', org: 'Space Syntax', candidate: 'top', source: 'CV profile', material: 'Still used in municipal planning; find maps' },
@@ -269,7 +301,6 @@ export const longlist: LongEntry[] = [
 // Open questions about facts, to settle before anything is published.
 export const toCheck: string[] = [
   'Global Expression Report map: year',
-  'City Pulse / City Lab photos (NFI, Nov 2023 and Mar 2024): photographer credit and permission to publish',
+  'City Lab photos (NFI, Nov 2023 and Mar 2024) and Lab v2 photos: photographer credit and permission to publish',
   'Portrait (avatar_nfi): photographer credit',
-  'Heat Resilient Streets: conference dates (NFI site shows both 15–17 and 16–18 July 2025)',
 ];

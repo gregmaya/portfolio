@@ -6,9 +6,9 @@ Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not
 
 | Order | Tier | Title | Year |
 | --- | --- | --- | --- |
-| 10 | featured | City Pulse: a sustainability diagnostic for seven European cities | 2023–2025 |
+| 10 | featured | The City Science Lab: a room for building and testing tools with the people who run cities | 2023–2025 |
 | 20 | featured | Athens 2030 Climate Neutrality Action Plan | 2024 |
-| 30 | featured | Heat resilient streets in high-density neighbourhoods | 2025 |
+| 30 | featured | Athens 2024: a heat diagnosis for the city | 2025 |
 | 40 | grid | City Reports: Melilla, Freetown, Cape Town | 2026 |
 | 50 | grid | Bogotá Atlas: an open population model and viewer | 2026 |
 | 60 | grid | Global Expression Report world map | To confirm |
@@ -19,12 +19,13 @@ Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not
 | 110 | more | La configuración espacial: el valor agregado de la arquitectura | 2018 |
 | 120 | more | La arquitectura mnemosénica de Salmona | 2015 |
 
-## Longlist, not published (30)
+## Longlist, not published (31)
 
 | Candidate slot | Title | Period | Organisation | Material | Found in |
 | --- | --- | --- | --- | --- | --- |
-| top | NFI City Lab v2: 3D model of Madrid with projected data | 2026 | Norman Foster Institute | Built for Bloomberg CityLab Madrid; find photos | CV profile |
-| grid | NFI City Reports: Athens, Bilbao, San Marino | January 2025 | Norman Foster Institute | Published; abstracts on NFI site. Athens: heat and comfort metrics. Bilbao: the Bilbao Social Booster, a framework for social interaction through public space. San Marino: a 15-minute-city strategy across its regions. Pick figures | CV profile + NFI reports page |
+| top | NFI City Lab v2 (now part of the live City Science Lab page) | 2025–2026 | Norman Foster Institute | Official photos on NFI Instagram (posts DSk1gO0DTSw, DL7mn6vNd5I); get originals from NFI | CV profile + NFI Instagram |
+| more | Heat Resilient Streets (conference paper, Barcelona 2025) | 2025 | Norman Foster Institute | Never consolidated as an official publication: do not publish (decided 3 Dec 2026) | CV profile + NFI reports page |
+| grid | NFI City Reports: Bilbao, San Marino (Athens is live) | January 2025 | Norman Foster Institute | Published; abstracts on NFI site. Athens: heat and comfort metrics. Bilbao: the Bilbao Social Booster, a framework for social interaction through public space. San Marino: a 15-minute-city strategy across its regions. Pick figures | CV profile + NFI reports page |
 | more | NFI master programme and urban GIS course (with Gareth Simons) | 2023–2025 | Norman Foster Institute | Course material; student work needs permission | CV profile |
 | top | Bogotá connectivity model | 2016–2018 | Space Syntax | Still used in municipal planning; find maps | CV profile |
 | top | Astana (Nur-Sultan) connectivity-led masterplan, competition win | 2016–2018 | Space Syntax | Competition boards? | CV profile |
@@ -57,6 +58,5 @@ Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not
 ## To check
 
 - Global Expression Report map: year
-- City Pulse / City Lab photos (NFI, Nov 2023 and Mar 2024): photographer credit and permission to publish
+- City Lab photos (NFI, Nov 2023 and Mar 2024) and Lab v2 photos: photographer credit and permission to publish
 - Portrait (avatar_nfi): photographer credit
-- Heat Resilient Streets: conference dates (NFI site shows both 15–17 and 16–18 July 2025)
