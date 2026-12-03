@@ -33,22 +33,38 @@ const es = lang === 'es';
       <Ph ratio={p.ratio} label="Cover" vt={vt} class="mobile-cover" src={p.cover?.src} alt={p.cover ? tr(p.cover.alt, lang) : undefined} />
 
       <p class="label">{u.project}</p>
-      <div class="body ghost-body">
-        <p class="standfirst">{es ? 'Entradilla. Dos frases que dicen qué fue el proyecto y por qué importó.' : 'Standfirst. Two sentences that say what the project was and why it mattered.'}</p>
-        <h2>{es ? 'La pregunta' : 'The question'}</h2>
-        <p>{es ? 'Texto de muestra. El encargo en términos del cliente: quién lo pidió, qué decisión debía apoyar y qué lo hacía difícil.' : "Placeholder. The brief in the client's terms: who asked, what decision it had to support, and what made it hard."}</p>
-        {p.figures?.[0]
-          ? <figure><Ph ratio={p.figures[0].ratio} label="Fig. 1" src={p.figures[0].src} alt={tr(p.figures[0].alt, lang)} /><figcaption class="cap">{tr(p.figures[0].caption, lang)}</figcaption></figure>
-          : <><Ph ratio="3 / 2" label="Fig. 1" /><p class="cap">Fig. 1 · {es ? 'Pie de figura con fuente y año.' : 'Caption with data source and year.'}</p></>}
-        <h2>{es ? 'Datos y método' : 'Data and method'}</h2>
-        <p>{es ? 'Texto de muestra. Qué datos entraron, qué se construyó y la decisión metodológica que vale la pena explicar.' : 'Placeholder. What data went in, what was built, and the one methodological choice worth explaining.'}</p>
-        {p.figures?.[1]
-          ? <figure><Ph ratio={p.figures[1].ratio} label="Fig. 2" src={p.figures[1].src} alt={tr(p.figures[1].alt, lang)} /><figcaption class="cap">{tr(p.figures[1].caption, lang)}</figcaption></figure>
-          : <Ph ratio="4 / 3" label="Fig. 2" />}
-        <h2>{es ? 'Qué cambió' : 'What changed'}</h2>
-        <p>{es ? 'Texto de muestra. El resultado en términos concretos.' : 'Placeholder. The outcome in concrete terms.'}</p>
-        <Ph ratio="16 / 9" label="Fig. 3" />
-      </div>
+      {p.body ? (
+        <div class="body">
+          <p class="standfirst">{tr(p.body.standfirst, lang)}</p>
+          {p.body.sections.map((sec, i) => (
+            <>
+              <h2>{tr(sec.h, lang)}</h2>
+              {sec.p.map(para => <p>{tr(para, lang)}</p>)}
+              {p.figures?.[i] && (
+                <figure><Ph ratio={p.figures[i].ratio} label={`Fig. ${i + 1}`} src={p.figures[i].src} alt={tr(p.figures[i].alt, lang)} /><figcaption class="cap">{tr(p.figures[i].caption, lang)}</figcaption></figure>
+              )}
+            </>
+          ))}
+          {p.body.source && <p class="source"><a href={p.body.source.url}>{tr(p.body.source.label, lang)} ↗</a></p>}
+        </div>
+      ) : (
+        <div class="body ghost-body">
+          <p class="standfirst">{es ? 'Entradilla. Dos frases que dicen qué fue el proyecto y por qué importó.' : 'Standfirst. Two sentences that say what the project was and why it mattered.'}</p>
+          <h2>{es ? 'La pregunta' : 'The question'}</h2>
+          <p>{es ? 'Texto de muestra. El encargo en términos del cliente: quién lo pidió, qué decisión debía apoyar y qué lo hacía difícil.' : "Placeholder. The brief in the client's terms: who asked, what decision it had to support, and what made it hard."}</p>
+          {p.figures?.[0]
+            ? <figure><Ph ratio={p.figures[0].ratio} label="Fig. 1" src={p.figures[0].src} alt={tr(p.figures[0].alt, lang)} /><figcaption class="cap">{tr(p.figures[0].caption, lang)}</figcaption></figure>
+            : <><Ph ratio="3 / 2" label="Fig. 1" /><p class="cap">Fig. 1 · {es ? 'Pie de figura con fuente y año.' : 'Caption with data source and year.'}</p></>}
+          <h2>{es ? 'Datos y método' : 'Data and method'}</h2>
+          <p>{es ? 'Texto de muestra. Qué datos entraron, qué se construyó y la decisión metodológica que vale la pena explicar.' : 'Placeholder. What data went in, what was built, and the one methodological choice worth explaining.'}</p>
+          {p.figures?.[1]
+            ? <figure><Ph ratio={p.figures[1].ratio} label="Fig. 2" src={p.figures[1].src} alt={tr(p.figures[1].alt, lang)} /><figcaption class="cap">{tr(p.figures[1].caption, lang)}</figcaption></figure>
+            : <Ph ratio="4 / 3" label="Fig. 2" />}
+          <h2>{es ? 'Qué cambió' : 'What changed'}</h2>
+          <p>{es ? 'Texto de muestra. El resultado en términos concretos.' : 'Placeholder. The outcome in concrete terms.'}</p>
+          <Ph ratio="16 / 9" label="Fig. 3" />
+        </div>
+      )}
     </div>
 
     <aside class="p-right" aria-label="Cover image">

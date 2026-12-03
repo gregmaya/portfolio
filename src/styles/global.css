@@ -128,6 +128,8 @@ figure .img, figure .ph { margin: 0; }
 .body .standfirst { font-weight: 600; }
 .body .ph { margin-block: 1.6em; }
 .body .cap { font-size: var(--t-s); color: var(--muted); margin-top: -0.9em; }
+.body .source { margin-top: 2em; font-size: var(--t-s); }
+.body .source a { border-bottom: 1px solid var(--ink); }
 .ghost, .ghost-body p:not(.cap) { color: var(--placeholder-ink); }
 
 .next { margin-top: 120px; border-top: 1px solid var(--rule); padding-block: 24px 80px; }

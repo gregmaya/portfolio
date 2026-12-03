@@ -19,6 +19,9 @@ export interface Project {
   tint: string;    // pale page tint
   cover?: { src: string; alt: T };                         // file in public/
   figures?: { src: string; ratio: string; alt: T; caption: T }[];
+  // Written case study. Without it the page shows placeholder text.
+  // Text paraphrases public sources in Greg's voice; never paste third-party text.
+  body?: { standfirst: T; sections: { h: T; p: T[] }[]; source?: { label: T; url: string } };
 }
 
 export const tr = (v: T, lang: Lang) => (typeof v === 'string' ? v : v[lang]);
@@ -59,9 +62,32 @@ const raw: Project[] = [
       [{ en: 'Client', es: 'Cliente' }, { en: 'City of Athens', es: 'Ayuntamiento de Atenas' }],
       [{ en: 'With', es: 'Con' }, 'Norman Foster Institute'],
       [{ en: 'Role', es: 'Rol' }, { en: 'Named contributor', es: 'Colaborador acreditado' }],
-      [{ en: 'Year', es: 'Año' }, '2024'],
-      [{ en: 'Document', es: 'Documento' }, TO_ADD],
+      [{ en: 'Diagnosis', es: 'Diagnóstico' }, { en: 'Athens 2024 City Report, January 2025', es: 'Athens 2024 City Report, enero de 2025' }],
+      [{ en: 'Plan published', es: 'Plan publicado' }, { en: 'September 2024', es: 'Septiembre de 2024' }],
+      [{ en: 'Framework', es: 'Marco' }, { en: "EU Mission for 100 Climate-Neutral and Smart Cities", es: 'Misión de la UE de 100 Ciudades Climáticamente Neutras e Inteligentes' }],
     ],
+    body: {
+      standfirst: {
+        en: "Athens has committed to climate neutrality by 2030 as part of the EU's mission for 100 climate-neutral cities. With the Norman Foster Institute's 2024 cohort, we produced an urban diagnosis of the city's heat risk, and that work fed into the Action Plan the city published in September 2024.",
+        es: 'Atenas se ha comprometido a ser climáticamente neutra en 2030 dentro de la misión europea de 100 ciudades neutras. Con la promoción 2024 del Norman Foster Institute elaboramos un diagnóstico urbano del riesgo de calor de la ciudad, y ese trabajo alimentó el Plan de Acción que el Ayuntamiento publicó en septiembre de 2024.',
+      },
+      sections: [
+        { h: { en: 'The question', es: 'La pregunta' }, p: [
+          { en: 'Heat is the most pressing climate risk Athens faces, alongside flash floods and a growing threat to its water supply. Sealed surfaces, scarce green space and streets built around the car make it worse. So do poorly insulated homes and energy poverty, which leave older people, children, minorities and low-income households most exposed.',
+            es: 'El calor es el riesgo climático más urgente para Atenas, junto con las inundaciones repentinas y una amenaza creciente sobre el agua. Lo agravan las superficies selladas, la escasez de zonas verdes y unas calles pensadas para el coche. También las viviendas mal aisladas y la pobreza energética, que dejan más expuestos a mayores, niños, minorías y hogares con pocos recursos.' },
+          { en: 'The city needed to know where to act first.', es: 'La ciudad necesitaba saber por dónde empezar.' },
+        ] },
+        { h: { en: 'Data and method', es: 'Datos y método' }, p: [
+          { en: 'We combined geospatial analysis, fieldwork and a review of the research to define metrics and benchmarks for urban comfort. Measured street by street, they ranked the places where intervention would do the most good. Each priority site was then paired with elements from a toolbox written for Athens, favouring small, practical changes to streets and public spaces whose benefits add up over time.',
+            es: 'Combinamos análisis geoespacial, trabajo de campo y revisión de la literatura para definir métricas y umbrales de confort urbano. Medidas calle a calle, permitieron ordenar los lugares donde intervenir tendría más efecto. A cada sitio prioritario se le asignaron elementos de una caja de herramientas pensada para Atenas, con preferencia por cambios pequeños y prácticos en calles y espacios públicos cuyos beneficios se acumulan con el tiempo.' },
+        ] },
+        { h: { en: 'What changed', es: 'Qué cambió' }, p: [
+          { en: "The cohort's analysis of heat vulnerability and its place-based proposals informed several of the Action Plan's recommendations, giving them a firmer evidence base and a clearer spatial focus. The work continued as a conference paper on heat-resilient streets.",
+            es: 'El análisis de vulnerabilidad al calor y las propuestas localizadas de la promoción informaron varias recomendaciones del Plan de Acción, con una base empírica más sólida y un enfoque espacial más claro. El trabajo continuó en una ponencia sobre calles resilientes al calor.' },
+        ] },
+      ],
+      source: { label: { en: 'Norman Foster Institute reports', es: 'Informes del Norman Foster Institute' }, url: 'https://normanfosterinstitute.org/publications/category/reports/' },
+    },
   },
   {
     slug: 'heat-resilient-streets', order: 30, tier: 'featured', ratio: '1 / 1', tint: '#f4eeea', year: '2025',
@@ -72,7 +98,15 @@ const raw: Project[] = [
       [{ en: 'Venue', es: 'Evento' }, 'Liveable Cities Interdisciplinary Conference, Barcelona'],
       [{ en: 'Role', es: 'Rol' }, { en: 'Contributing author', es: 'Coautor' }],
       [{ en: 'Status', es: 'Estado' }, { en: 'Forthcoming', es: 'En prensa' }],
+      [{ en: 'Builds on', es: 'Parte de' }, { en: 'Athens 2024 City Report', es: 'Athens 2024 City Report' }],
     ],
+    body: {
+      standfirst: {
+        en: 'A conference paper that takes the Athens heat work further: how streets in dense neighbourhoods can be adapted so that the people using them suffer less heat stress.',
+        es: 'Una ponencia que lleva más lejos el trabajo sobre el calor en Atenas: cómo adaptar las calles de los barrios densos para que quienes las usan sufran menos estrés térmico.',
+      },
+      sections: [],
+    },
   },
   {
     slug: 'city-reports', order: 40, tier: 'grid', ratio: '3 / 4', tint: '#eef0f2', year: '2026',
@@ -197,7 +231,7 @@ export interface LongEntry {
 export const longlist: LongEntry[] = [
   // Norman Foster Institute
   { title: 'NFI City Lab v2: 3D model of Madrid with projected data', period: '2026', org: 'Norman Foster Institute', candidate: 'top', source: 'CV profile', material: 'Built for Bloomberg CityLab Madrid; find photos' },
-  { title: 'NFI City Reports: Athens, Bilbao, San Marino', period: '2025', org: 'Norman Foster Institute', candidate: 'grid', source: 'CV profile', material: 'Published reports; pick figures' },
+  { title: 'NFI City Reports: Athens, Bilbao, San Marino', period: 'January 2025', org: 'Norman Foster Institute', candidate: 'grid', source: 'CV profile + NFI reports page', material: 'Published; abstracts on NFI site. Athens: heat and comfort metrics. Bilbao: the Bilbao Social Booster, a framework for social interaction through public space. San Marino: a 15-minute-city strategy across its regions. Pick figures' },
   { title: 'NFI master programme and urban GIS course (with Gareth Simons)', period: '2023–2025', org: 'Norman Foster Institute', candidate: 'more', source: 'CV profile', material: 'Course material; student work needs permission' },
   // Space Syntax Ltd
   { title: 'Bogotá connectivity model', period: '2016–2018', org: 'Space Syntax', candidate: 'top', source: 'CV profile', material: 'Still used in municipal planning; find maps' },
@@ -237,4 +271,5 @@ export const toCheck: string[] = [
   'Global Expression Report map: year',
   'City Pulse / City Lab photos (NFI, Nov 2023 and Mar 2024): photographer credit and permission to publish',
   'Portrait (avatar_nfi): photographer credit',
+  'Heat Resilient Streets: conference dates (NFI site shows both 15–17 and 16–18 July 2025)',
 ];
