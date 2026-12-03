@@ -1,0 +1,60 @@
+# Project list
+
+Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not this one.
+
+## Live on the site (12)
+
+| Order | Tier | Title | Year |
+| --- | --- | --- | --- |
+| 10 | featured | City Pulse: a sustainability diagnostic for seven European cities | 2023–2025 |
+| 20 | featured | Athens 2030 Climate Neutrality Action Plan | 2024 |
+| 30 | featured | Heat resilient streets in high-density neighbourhoods | 2025 |
+| 40 | grid | City Reports: Melilla, Freetown, Cape Town | 2026 |
+| 50 | grid | Bogotá Atlas: an open population model and viewer | 2026 |
+| 60 | grid | Global Expression Report world map | To confirm |
+| 70 | grid | From weekly to under an hour: rebuilding a delivery pipeline | 2021– |
+| 80 | more | Occupancy analytics across 46,000 m² of offices | 2018–2021 |
+| 90 | more | ZPAE licence checker for Madrid | 2026 |
+| 100 | more | Teaching Space Syntax and geospatial Python | 2025– |
+| 110 | more | La configuración espacial: el valor agregado de la arquitectura | 2018 |
+| 120 | more | La arquitectura mnemosénica de Salmona | 2015 |
+
+## Longlist, not published (30)
+
+| Candidate slot | Title | Period | Organisation | Material | Found in |
+| --- | --- | --- | --- | --- | --- |
+| top | NFI City Lab v2: 3D model of Madrid with projected data | 2026 | Norman Foster Institute | Built for Bloomberg CityLab Madrid; find photos | CV profile |
+| grid | NFI City Reports: Athens, Bilbao, San Marino | 2025 | Norman Foster Institute | Published reports; pick figures | CV profile |
+| more | NFI master programme and urban GIS course (with Gareth Simons) | 2023–2025 | Norman Foster Institute | Course material; student work needs permission | CV profile |
+| top | Bogotá connectivity model | 2016–2018 | Space Syntax | Still used in municipal planning; find maps | CV profile |
+| top | Astana (Nur-Sultan) connectivity-led masterplan, competition win | 2016–2018 | Space Syntax | Competition boards? | CV profile |
+| top | Blackfriars pedestrian agent-based model (TfL, Thames Water, Arup) | 2016–2018 | Space Syntax | Simulation stills or video | CV profile |
+| top | UK national multimodal connectivity model | 2016–2018 | Space Syntax | Network maps | CV profile |
+| grid | Jilin Metro: route options and land value impact | 2016–2018 | Space Syntax | Maps | CV profile |
+| more | Jilin squares | 2016–2018 | Space Syntax | None found | Old site (commented out) |
+| more | Paddington navigation and placemaking | 2016–2018 | Space Syntax | None found | Old site (commented out) |
+| more | Roundabout simplification | To confirm | To confirm | Stub text only | Old site (stub page) |
+| more | Bogotá early diagnosis | To confirm | To confirm | None found | Old site (commented out) |
+| grid | Sense of Place @ Tate Modern | 2018–2021 | SENSE | None found | Old site (commented out) |
+| more | ASOS Studios | 2018–2021 | SENSE | Check client permission | Old site (commented out) |
+| more | Legal & General | 2018–2021 | SENSE | Check client permission | Old site (commented out) |
+| more | Southbank Centre workplace | 2018–2021 | SENSE | Check client permission | Old site (commented out) |
+| more | Building Research Unit (BRU) | To confirm | To confirm | Stub text only | Old site (stub page) |
+| top | Healthy Transport: street segments scored by health outcomes | ongoing | Independent R&D | Live prototype screenshots | CV profile |
+| grid | Tertiary road quality index, ~700 Colombian municipalities | 2021– | Harvard Business School (BGIE) | Satellite and index maps | CV profile |
+| grid | People counting at the National Center for the Arts, ~1M visitors/year | 2021– | CNA Bogotá | Dashboards, photos | CV profile |
+| grid | End Child Poverty spatial analysis | 2021– | End Child Poverty | Stub text only | Old site (stub page) |
+| more | PMST: citywide population interpolation for commuting plans | 2025– | EDIM / consultancies | Maps | CV profile |
+| more | Tableau pipelines for 120+ post-sales managers | 2021– | Accenture (end client JLR) | Likely confidential | CV profile |
+| more | J-Graphs | To confirm | Personal | 3 images in personal_web/work/data_viz/images | Old site (notebook + 3 images) |
+| more | OpenMapping (Space Syntax open source) | To confirm | Open source | GitHub repo | CV profile |
+| more | momepy contributions | To confirm | Open source | GitHub | CV profile |
+| more | Exploring Salmona (isovists.org, Salmona Fellowship) | 2019–2020 | British Council | Published article online | Old site (articles) |
+| more | Talk: FADU, Universidad Nacional del Litoral | June 2023 | FADU-UNL | Remote talk; slides? | Old site (talks) |
+| more | Talks and workshops at Universidad de los Andes | 2017–2020 | Uniandes | Video of 2017 talk on Vimeo | Old site (talks) + CV profile |
+| more | Child Development Centres, design fellow | 2013 | Presidency of Colombia | Drawings? | CV profile |
+
+## To check
+
+- 'La configuración espacial': old site says Revista Ideas20, CV says Proyectos #20: Espacio Social
+- Global Expression Report map: year

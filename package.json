@@ -6,7 +6,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "build:preview": "PREVIEW=1 astro build --outDir dist-preview && node scripts/relativize.mjs dist-preview"
+    "build:preview": "PREVIEW=1 astro build --outDir dist-preview && node scripts/relativize.mjs dist-preview",
+    "list": "node --experimental-strip-types scripts/project-list.ts"
   },
   "keywords": [],
   "author": "",

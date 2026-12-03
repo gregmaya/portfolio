@@ -163,3 +163,63 @@ const raw: Project[] = [
 
 export const projects = [...raw].sort((a, b) => a.order - b.order);
 export const isToAdd = (v: T) => v === TO_ADD;
+
+// ---------------------------------------------------------------------------
+// LONGLIST: every project worth remembering, published or not.
+// To publish one, give it the full Project fields above and move it into `raw`.
+// `source` says where we found it; `material` is what exists or must be found.
+// ---------------------------------------------------------------------------
+
+export type Candidate = 'top' | 'grid' | 'more';
+export interface LongEntry {
+  title: string;
+  period: string;
+  org: string;
+  candidate: Candidate;   // where it would probably sit if published
+  source: string;
+  material: string;
+}
+
+export const longlist: LongEntry[] = [
+  // Norman Foster Institute
+  { title: 'NFI City Lab v2: 3D model of Madrid with projected data', period: '2026', org: 'Norman Foster Institute', candidate: 'top', source: 'CV profile', material: 'Built for Bloomberg CityLab Madrid; find photos' },
+  { title: 'NFI City Reports: Athens, Bilbao, San Marino', period: '2025', org: 'Norman Foster Institute', candidate: 'grid', source: 'CV profile', material: 'Published reports; pick figures' },
+  { title: 'NFI master programme and urban GIS course (with Gareth Simons)', period: '2023–2025', org: 'Norman Foster Institute', candidate: 'more', source: 'CV profile', material: 'Course material; student work needs permission' },
+  // Space Syntax Ltd
+  { title: 'Bogotá connectivity model', period: '2016–2018', org: 'Space Syntax', candidate: 'top', source: 'CV profile', material: 'Still used in municipal planning; find maps' },
+  { title: 'Astana (Nur-Sultan) connectivity-led masterplan, competition win', period: '2016–2018', org: 'Space Syntax', candidate: 'top', source: 'CV profile', material: 'Competition boards?' },
+  { title: 'Blackfriars pedestrian agent-based model (TfL, Thames Water, Arup)', period: '2016–2018', org: 'Space Syntax', candidate: 'top', source: 'CV profile', material: 'Simulation stills or video' },
+  { title: 'UK national multimodal connectivity model', period: '2016–2018', org: 'Space Syntax', candidate: 'top', source: 'CV profile', material: 'Network maps' },
+  { title: 'Jilin Metro: route options and land value impact', period: '2016–2018', org: 'Space Syntax', candidate: 'grid', source: 'CV profile', material: 'Maps' },
+  { title: 'Jilin squares', period: '2016–2018', org: 'Space Syntax', candidate: 'more', source: 'Old site (commented out)', material: 'None found' },
+  { title: 'Paddington navigation and placemaking', period: '2016–2018', org: 'Space Syntax', candidate: 'more', source: 'Old site (commented out)', material: 'None found' },
+  { title: 'Roundabout simplification', period: 'To confirm', org: 'To confirm', candidate: 'more', source: 'Old site (stub page)', material: 'Stub text only' },
+  { title: 'Bogotá early diagnosis', period: 'To confirm', org: 'To confirm', candidate: 'more', source: 'Old site (commented out)', material: 'None found' },
+  // SENSE
+  { title: 'Sense of Place @ Tate Modern', period: '2018–2021', org: 'SENSE', candidate: 'grid', source: 'Old site (commented out)', material: 'None found' },
+  { title: 'ASOS Studios', period: '2018–2021', org: 'SENSE', candidate: 'more', source: 'Old site (commented out)', material: 'Check client permission' },
+  { title: 'Legal & General', period: '2018–2021', org: 'SENSE', candidate: 'more', source: 'Old site (commented out)', material: 'Check client permission' },
+  { title: 'Southbank Centre workplace', period: '2018–2021', org: 'SENSE', candidate: 'more', source: 'Old site (commented out)', material: 'Check client permission' },
+  { title: 'Building Research Unit (BRU)', period: 'To confirm', org: 'To confirm', candidate: 'more', source: 'Old site (stub page)', material: 'Stub text only' },
+  // Freelance
+  { title: 'Healthy Transport: street segments scored by health outcomes', period: 'ongoing', org: 'Independent R&D', candidate: 'top', source: 'CV profile', material: 'Live prototype screenshots' },
+  { title: 'Tertiary road quality index, ~700 Colombian municipalities', period: '2021–', org: 'Harvard Business School (BGIE)', candidate: 'grid', source: 'CV profile', material: 'Satellite and index maps' },
+  { title: 'People counting at the National Center for the Arts, ~1M visitors/year', period: '2021–', org: 'CNA Bogotá', candidate: 'grid', source: 'CV profile', material: 'Dashboards, photos' },
+  { title: 'End Child Poverty spatial analysis', period: '2021–', org: 'End Child Poverty', candidate: 'grid', source: 'Old site (stub page)', material: 'Stub text only' },
+  { title: 'PMST: citywide population interpolation for commuting plans', period: '2025–', org: 'EDIM / consultancies', candidate: 'more', source: 'CV profile', material: 'Maps' },
+  { title: 'Tableau pipelines for 120+ post-sales managers', period: '2021–', org: 'Accenture (end client JLR)', candidate: 'more', source: 'CV profile', material: 'Likely confidential' },
+  // Personal, open source, writing, talks
+  { title: 'J-Graphs', period: 'To confirm', org: 'Personal', candidate: 'more', source: 'Old site (notebook + 3 images)', material: '3 images in personal_web/work/data_viz/images' },
+  { title: 'OpenMapping (Space Syntax open source)', period: 'To confirm', org: 'Open source', candidate: 'more', source: 'CV profile', material: 'GitHub repo' },
+  { title: 'momepy contributions', period: 'To confirm', org: 'Open source', candidate: 'more', source: 'CV profile', material: 'GitHub' },
+  { title: 'Exploring Salmona (isovists.org, Salmona Fellowship)', period: '2019–2020', org: 'British Council', candidate: 'more', source: 'Old site (articles)', material: 'Published article online' },
+  { title: 'Talk: FADU, Universidad Nacional del Litoral', period: 'June 2023', org: 'FADU-UNL', candidate: 'more', source: 'Old site (talks)', material: 'Remote talk; slides?' },
+  { title: 'Talks and workshops at Universidad de los Andes', period: '2017–2020', org: 'Uniandes', candidate: 'more', source: 'Old site (talks) + CV profile', material: 'Video of 2017 talk on Vimeo' },
+  { title: 'Child Development Centres, design fellow', period: '2013', org: 'Presidency of Colombia', candidate: 'more', source: 'CV profile', material: 'Drawings?' },
+];
+
+// Open questions about facts, to settle before anything is published.
+export const toCheck: string[] = [
+  "'La configuración espacial': old site says Revista Ideas20, CV says Proyectos #20: Espacio Social",
+  'Global Expression Report map: year',
+];

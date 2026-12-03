@@ -6,7 +6,8 @@ Gregorio Maya's portfolio, published at https://gregmaya.github.io/portfolio/
 Built with [Astro](https://astro.build), deployed by GitHub Actions on every push to `main`.
 
 ## Where things live
-- `src/data/projects.ts`: every project, its order, tier (featured / grid / more) and info rows
+- `src/data/projects.ts`: the master project list: live projects (order, tier, info rows) and the longlist of everything not yet published
+- `PROJECTS.md`: readable version of that list, regenerated with `npm run list`
 - `src/i18n/ui.ts`: interface text in English and Spanish
 - `src/styles/tokens.css`: typeface, colours, spacing, type sizes, transition timings
 - `src/lib/link.ts`: CV addresses for the CV chooser
