@@ -1,14 +1,13 @@
 ---
-// Grey image placeholder. `vt` gives it a view-transition name so the
-// same image morphs between the home page and the project page.
-interface Props { ratio: string; label: string; vt?: string; class?: string }
-const { ratio, label, vt, class: cls } = Astro.props;
+// Image slot. With `src` it shows the image; without, a grey placeholder.
+// `vt` gives it a view-transition name so the same image morphs between pages.
+import { asset } from '../lib/link';
+interface Props { ratio: string; label: string; vt?: string; class?: string; src?: string; alt?: string }
+const { ratio, label, vt, class: cls, src, alt = '' } = Astro.props;
+const style = `aspect-ratio:${ratio};${vt ? `view-transition-name:${vt};` : ''}`;
 ---
-<div
-  class:list={['ph', cls]}
-  style={`aspect-ratio:${ratio};${vt ? `view-transition-name:${vt};` : ''}`}
-  role="img"
-  aria-label={`Image placeholder: ${label}`}
->
-  <span>{label} · {ratio.replace(/\s/g, '')}</span>
-</div>
+{src
+  ? <img class:list={['img', cls]} src={asset(src)} alt={alt} style={style} loading="lazy" decoding="async" />
+  : <div class:list={['ph', cls]} style={style} role="img" aria-label={`Image placeholder: ${label}`}>
+      <span>{label} · {ratio.replace(/\s/g, '')}</span>
+    </div>}

@@ -22,3 +22,6 @@ export const CVS = {
 
 export const depthOf = (lang: Lang, path: string) =>
   (lang === 'es' && path !== '' ? 1 : 0) + (path.match(/\//g) || []).length;
+
+/** Files in public/, e.g. asset('images/about/portrait.webp'). */
+export const asset = (path: string) => BASE + path;

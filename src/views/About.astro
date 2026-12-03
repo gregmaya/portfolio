@@ -7,20 +7,62 @@ import { t } from '../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const u = t(lang);
+
+// DRAFT COPY for Greg's review. First person, no location on purpose.
+const copy = {
+  en: {
+    lead: "I'm a spatial planner. The question behind my work is a practical one: how do people actually move through and use buildings and cities, and what should that change about the way we plan them?",
+    body: [
+      "Most places are designed on expectations. Very few buildings or streets are studied once people start using them. I've spent the last ten years trying to close that loop: measuring how space is used and putting what we learn in front of the people who decide, whether that's a mayor, a client or a design team.",
+      "I work best in small teams that mix disciplines. A planner, an engineer, a data scientist and a policymaker read the same street differently, and a good project needs all of them in the room. Much of my role ends up being translation between them.",
+      "Teaching has run alongside practice the whole time, at Universidad de los Andes, the Norman Foster Institute and now OsloMet. Explaining a method to students is still the quickest way I know to find out whether I understand it, and I come away from most classes having learned something.",
+      "I'd rather share than guard. Where I can, I build on open data and open tools and publish what I make, so others can check it and build on it.",
+    ],
+    nowTitle: 'What I am working on now',
+    now: "The questions that interest me most sit between disciplines: how street design affects public health, how the layout of a place shapes the everyday choices people make in it, and how planning changes when you treat a city as one connected system.",
+    note: [
+      "We shape spaces as much as they shape us. The routes we take, where we stop and who we meet turn into habits, and those habits add up to how a city works.",
+      "That is why I care about evidence from real use, and why I want it to feed back into the next decision.",
+    ],
+  },
+  es: {
+    lead: "Soy planificador espacial. La pregunta detrás de mi trabajo es práctica: cómo se mueven y usan realmente las personas los edificios y las ciudades, y qué debería cambiar eso en la forma en que los planificamos.",
+    body: [
+      "La mayoría de los lugares se diseñan a partir de expectativas. Muy pocos edificios o calles se estudian una vez que la gente empieza a usarlos. Llevo diez años intentando cerrar ese círculo: medir cómo se usa el espacio y llevar lo aprendido a quienes deciden, sea una alcaldía, un cliente o un equipo de diseño.",
+      "Trabajo mejor en equipos pequeños que mezclan disciplinas. Un planificador, un ingeniero, un científico de datos y un responsable público leen la misma calle de forma distinta, y un buen proyecto los necesita a todos en la mesa. Buena parte de mi papel acaba siendo traducir entre ellos.",
+      "La docencia me ha acompañado todo este tiempo, en la Universidad de los Andes, el Norman Foster Institute y ahora OsloMet. Explicar un método a estudiantes sigue siendo la forma más rápida que conozco de comprobar si lo entiendo, y de casi todas las clases salgo habiendo aprendido algo.",
+      "Prefiero compartir que guardar. Siempre que puedo, trabajo con datos y herramientas abiertas y publico lo que hago, para que otros puedan revisarlo y construir sobre ello.",
+    ],
+    nowTitle: 'En qué trabajo ahora',
+    now: "Las preguntas que más me interesan están entre disciplinas: cómo el diseño de la calle afecta a la salud pública, cómo la disposición de un lugar influye en las decisiones cotidianas de quienes lo usan, y qué cambia en la planificación cuando se entiende la ciudad como un único sistema conectado.",
+    note: [
+      "Damos forma a los espacios tanto como ellos nos dan forma a nosotros. Las rutas que tomamos, dónde nos detenemos y con quién nos cruzamos se convierten en hábitos, y esos hábitos acaban definiendo cómo funciona una ciudad.",
+      "Por eso me importa la evidencia del uso real, y por eso quiero que alimente la siguiente decisión.",
+    ],
+  },
+}[lang];
 ---
 <Base title={u.about} lang={lang} path="about">
   <section class="project about grid">
     <div class="p-left">
       <h1 class="p-title">{u.about}</h1>
-      <p class="label">Bio</p>
-      <div class="body ghost-body">
-        <p class="standfirst">{u.bio1}</p>
-        <p>{u.bio2}</p>
-        <p><button class="cv-open link-btn solid" type="button">{u.fullCv}</button></p>
+      <Ph ratio="1 / 1" label="Portrait" src="images/about/portrait.webp" alt="Gregorio Maya" class="mobile-cover portrait" />
+      <div class="body">
+        <p class="standfirst">{copy.lead}</p>
+        {copy.body.map(t => <p>{t}</p>)}
+        <h2>{copy.nowTitle}</h2>
+        <p>{copy.now}</p>
+        <p class="about-links">
+          <button class="cv-open" type="button">{u.cv}</button>
+          <a href="https://linkedin.com/in/gregoriomaya">LinkedIn ↗</a>
+        </p>
+        <div class="footnote">
+          {copy.note.map(t => <p>{t}</p>)}
+        </div>
       </div>
     </div>
     <aside class="p-right" aria-label="Portrait">
-      <Ph ratio="4 / 5" label="Portrait" />
+      <Ph ratio="1 / 1" label="Portrait" src="images/about/portrait.webp" alt="Gregorio Maya" class="portrait" />
     </aside>
   </section>
 </Base>

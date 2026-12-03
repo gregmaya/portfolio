@@ -57,3 +57,5 @@ Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not
 ## To check
 
 - Global Expression Report map: year
+- City Pulse / City Lab photos (NFI, Nov 2023 and Mar 2024): photographer credit and permission to publish
+- Portrait (avatar_nfi): photographer credit

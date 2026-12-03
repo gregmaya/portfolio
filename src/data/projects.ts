@@ -17,6 +17,8 @@ export interface Project {
   info: [T, T][];  // each project defines its own rows
   ratio: string;   // placeholder cover aspect ratio
   tint: string;    // pale page tint
+  cover?: { src: string; alt: T };                         // file in public/
+  figures?: { src: string; ratio: string; alt: T; caption: T }[];
 }
 
 export const tr = (v: T, lang: Lang) => (typeof v === 'string' ? v : v[lang]);
@@ -25,7 +27,19 @@ const TO_ADD = { en: 'To add', es: 'Por añadir' };
 
 const raw: Project[] = [
   {
-    slug: 'city-pulse', order: 10, tier: 'featured', ratio: '4 / 3', tint: '#eef1ec', year: '2023–2025',
+    slug: 'city-pulse', order: 10, tier: 'featured', ratio: '3 / 2', tint: '#eef1ec', year: '2023–2025',
+    cover: {
+      src: 'images/city-pulse/city-lab-2024-03-a.jpg',
+      alt: { en: 'Visitors around a touch table and wall screens showing City Pulse in the Norman Foster Institute City Lab', es: 'Visitantes en torno a una mesa táctil y pantallas murales con City Pulse en el City Lab del Norman Foster Institute' },
+    },
+    figures: [
+      { src: 'images/city-pulse/city-lab-2023-11.jpg', ratio: '2 / 3',
+        alt: { en: 'People exploring a city map on the City Lab touch table', es: 'Personas explorando un mapa de ciudad en la mesa táctil del City Lab' },
+        caption: { en: 'The City Lab, Norman Foster Institute, Madrid, November 2023.', es: 'El City Lab, Norman Foster Institute, Madrid, noviembre de 2023.' } },
+      { src: 'images/city-pulse/city-lab-2024-03-b.jpg', ratio: '2 / 3',
+        alt: { en: 'A presentation in front of the City Lab wall screens', es: 'Una presentación frente a las pantallas murales del City Lab' },
+        caption: { en: 'Presenting at the City Lab, March 2024.', es: 'Presentación en el City Lab, marzo de 2024.' } },
+    ],
     title: { en: 'City Pulse: a sustainability diagnostic for seven European cities', es: 'City Pulse: un diagnóstico de sostenibilidad para siete ciudades europeas' },
     category: { en: 'Spatial planning', es: 'Planificación espacial' },
     info: [
@@ -221,4 +235,6 @@ export const longlist: LongEntry[] = [
 // Open questions about facts, to settle before anything is published.
 export const toCheck: string[] = [
   'Global Expression Report map: year',
+  'City Pulse / City Lab photos (NFI, Nov 2023 and Mar 2024): photographer credit and permission to publish',
+  'Portrait (avatar_nfi): photographer credit',
 ];
