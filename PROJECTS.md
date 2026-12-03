@@ -56,5 +56,4 @@ Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not
 
 ## To check
 
-- 'La configuración espacial': old site says Revista Ideas20, CV says Proyectos #20: Espacio Social
 - Global Expression Report map: year

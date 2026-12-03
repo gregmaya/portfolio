@@ -142,7 +142,7 @@ const raw: Project[] = [
     title: 'La configuración espacial: el valor agregado de la arquitectura',
     category: { en: 'Publication', es: 'Publicación' },
     info: [
-      [{ en: 'Journal', es: 'Revista' }, 'Proyectos #20: Espacio Social'],
+      [{ en: 'Journal', es: 'Revista' }, 'Proyecto Ideas 20'],
       [{ en: 'Publisher', es: 'Editorial' }, 'Universidad de los Andes'],
       [{ en: 'Language', es: 'Idioma' }, { en: 'Spanish', es: 'Español' }],
       [{ en: 'Year', es: 'Año' }, '2018'],
@@ -220,6 +220,5 @@ export const longlist: LongEntry[] = [
 
 // Open questions about facts, to settle before anything is published.
 export const toCheck: string[] = [
-  "'La configuración espacial': old site says Revista Ideas20, CV says Proyectos #20: Espacio Social",
   'Global Expression Report map: year',
 ];

@@ -5,6 +5,9 @@ Gregorio Maya's portfolio, published at https://gregmaya.github.io/portfolio/
 
 Built with [Astro](https://astro.build), deployed by GitHub Actions on every push to `main`.
 
+## Working with Claude
+Rules for Claude Code sessions are in `CLAUDE.md`.
+
 ## Where things live
 - `src/data/projects.ts`: the master project list: live projects (order, tier, info rows) and the longlist of everything not yet published
 - `PROJECTS.md`: readable version of that list, regenerated with `npm run list`
