@@ -1,0 +1,115 @@
+---
+import '@fontsource-variable/schibsted-grotesk';
+import '../styles/tokens.css';
+import '../styles/global.css';
+import { link, CVS, depthOf } from '../lib/link';
+import { t } from '../i18n/ui';
+import type { Lang } from '../data/projects';
+
+interface Props { title: string; lang: Lang; path: string; tint?: string; progress?: boolean }
+const { title, lang, path, tint, progress = false } = Astro.props;
+const u = t(lang);
+const depth = depthOf(lang, path);
+const other: Lang = lang === 'en' ? 'es' : 'en';
+const home = link('', lang, depth);
+const pageTitle = path === '' ? 'Gregorio Maya' : `${title} · Gregorio Maya`;
+const cvRows = [
+  { key: 'professional', name: u.professional, sub: u.professionalSub, urls: CVS.professional },
+  { key: 'academic', name: u.academic, sub: u.academicSub, urls: CVS.academic },
+] as const;
+---
+<!doctype html>
+<html lang={lang} style={tint ? `--page-bg:${tint}` : undefined}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Remove at launch: keeps the wireframe out of search engines -->
+    <meta name="robots" content="noindex" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={u.intro} />
+    <link rel="alternate" hreflang={other} href={link(path, other, depth)} />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='28' fill='%23fff' text-anchor='middle'%3EGM%3C/text%3E%3C/svg%3E">
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={u.intro} />
+    <meta property="og:url" content={`https://gregmaya.github.io/portfolio/${lang === 'es' ? 'es' : ''}`} />
+    <meta property="og:image" content={`https://gregmaya.github.io/portfolio/og-portfolio-${lang}.png`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`Gregorio Maya · ${u.tagline}`} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_GB'} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    {progress && <div class="progress" aria-hidden="true"><span></span></div>}
+    <header class="site-header grid">
+      <a class="brand" href={home}>Gregorio Maya</a>
+      <nav class="nav-wide" aria-label="Main">
+        <a class="n2" href={link('about', lang, depth)}>{u.about}</a>
+        <button class="n3 cv-open" type="button">{u.cv}</button>
+        <a class="n4" href={link(path, other, depth)} hreflang={other} aria-label={u.otherLabel}>{u.other}</a>
+      </nav>
+      <details class="nav-narrow">
+        <summary>{u.menu}</summary>
+        <nav aria-label="Main">
+          <a href={link('about', lang, depth)}>{u.about}</a>
+          <button class="cv-open" type="button">{u.cv}</button>
+          <a href={link(path, other, depth)} hreflang={other}>{u.otherLabel}</a>
+        </nav>
+      </details>
+    </header>
+
+    <main><slot /></main>
+
+    <footer class="site-footer grid">
+      <p class="f1">Gregorio Maya<br /><span class="muted">{u.tagline}</span></p>
+      <p class="f2"><a href="mailto:gregoriomaya@gmail.com">gregoriomaya@gmail.com</a><br /><a href="https://linkedin.com/in/gregoriomaya">LinkedIn ↗</a></p>
+      <p class="f3"><button class="cv-open link-btn" type="button">{u.cv}</button><br /><a href="https://github.com/gregmaya">GitHub ↗</a></p>
+    </footer>
+
+    <dialog class="cv-dialog" aria-labelledby="cv-title">
+      <div class="cv-head">
+        <h2 id="cv-title">{u.cvTitle}</h2>
+        <button class="cv-close" type="button" aria-label={u.close}>×</button>
+      </div>
+      <ul>
+        {cvRows.map(r => (
+          <li>
+            <div><span class="cv-name">{r.name}</span><span class="cv-sub">{r.sub}</span></div>
+            <div class="cv-langs">
+              {(['en', 'es'] as const).map(l => r.urls[l]
+                ? <a href={r.urls[l]}>{l.toUpperCase()} ↗</a>
+                : <span class="soon" title={u.soon}>{l.toUpperCase()}</span>)}
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="cv-note">{u.greyNote}</p>
+    </dialog>
+
+    <script is:inline>
+      {
+        const d = document.querySelector('.cv-dialog');
+        document.querySelectorAll('.cv-open').forEach(b => b.addEventListener('click', () => {
+          b.closest('details')?.removeAttribute('open');
+          d.showModal();
+        }));
+        d.querySelector('.cv-close').addEventListener('click', () => d.close());
+        d.addEventListener('click', e => { if (e.target === d) d.close(); });
+      }
+    </script>
+    {progress && (
+      <script is:inline>
+        {
+          const bar = document.querySelector('.progress span');
+          const set = () => {
+            const max = document.documentElement.scrollHeight - innerHeight;
+            bar.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + '%';
+          };
+          addEventListener('scroll', set, { passive: true });
+          set();
+        }
+      </script>
+    )}
+  </body>
+</html>

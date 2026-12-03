@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Ph from '../components/Ph.astro';
+import type { Lang } from '../data/projects';
+import { t } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const u = t(lang);
+---
+<Base title={u.about} lang={lang} path="about">
+  <section class="project about grid">
+    <div class="p-left">
+      <h1 class="p-title">{u.about}</h1>
+      <p class="label">Bio</p>
+      <div class="body ghost-body">
+        <p class="standfirst">{u.bio1}</p>
+        <p>{u.bio2}</p>
+        <p><button class="cv-open link-btn solid" type="button">{u.fullCv}</button></p>
+      </div>
+    </div>
+    <aside class="p-right" aria-label="Portrait">
+      <Ph ratio="4 / 5" label="Portrait" />
+    </aside>
+  </section>
+</Base>

@@ -1,0 +1,26 @@
+/* Every style decision that is still open lives here.
+   Change a value, rebuild, and the whole site follows. */
+:root {
+  --font: 'Schibsted Grotesk Variable', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+  --bg: #ffffff;
+  --ink: #141414;
+  --muted: #6b6b6b;
+  --rule: #d9d9d9;
+  --placeholder: #e6e6e6;
+  --placeholder-ink: #9a9a9a;
+
+  --gutter: clamp(16px, 1.7vw, 24px);
+  --edge: clamp(16px, 1.7vw, 24px);
+  --header-h: 64px;
+
+  --t-xl: clamp(30px, 3.2vw, 48px);   /* project title, lead title */
+  --t-l: clamp(18px, 1.5vw, 22px);    /* card titles */
+  --t-m: 17px;                        /* body */
+  --t-s: 13px;                        /* meta, labels */
+
+  --fade-out: 0.18s;
+  --fade-in: 0.25s;
+  --morph: 0.42s;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}

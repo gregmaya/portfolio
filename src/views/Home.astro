@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import Ph from '../components/Ph.astro';
+import { projects, tr, type Lang } from '../data/projects';
+import { link, depthOf } from '../lib/link';
+import { t } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const u = t(lang);
+const depth = depthOf(lang, '');
+const href = (slug: string) => link(`projects/${slug}`, lang, depth);
+const meta = (p: (typeof projects)[number]) => [tr(p.category, lang), p.year].filter(Boolean).join(' · ');
+
+const featured = projects.filter(p => p.tier === 'featured');
+const grid = projects.filter(p => p.tier === 'grid');
+const more = projects.filter(p => p.tier === 'more');
+const [lead, ...rest] = featured;
+const slots = ['c-a', 'c-b'];
+const quads = ['q1', 'q2', 'q3', 'q4'];
+---
+<Base title="Gregorio Maya" lang={lang} path="">
+  <section class="intro grid">
+    <p>{u.intro}</p>
+    <p class="note">{u.draft}</p>
+  </section>
+
+  <section class="row grid" aria-label="Featured">
+    <a class="card lead" href={href(lead.slug)}>
+      <div class="head">
+        <h2>{tr(lead.title, lang)}</h2>
+        <p class="meta">{meta(lead)}</p>
+      </div>
+      <Ph ratio={lead.ratio} label="Cover" vt={`cover-${lead.slug}`} />
+    </a>
+    {rest.map((p, i) => (
+      <a class:list={['card', slots[i]]} href={href(p.slug)}>
+        <div class="head">
+          <h2>{tr(p.title, lang)}</h2>
+          <p class="meta">{meta(p)}</p>
+        </div>
+        <Ph ratio={p.ratio} label="Cover" vt={`cover-${p.slug}`} />
+      </a>
+    ))}
+  </section>
+
+  <section class="row grid" aria-label="Selected">
+    {grid.map((p, i) => (
+      <a class:list={['card', quads[i % 4]]} href={href(p.slug)}>
+        <div class="head">
+          <h2>{tr(p.title, lang)}</h2>
+          <p class="meta">{meta(p)}</p>
+        </div>
+        <Ph ratio={p.ratio} label="Cover" vt={`cover-${p.slug}`} />
+      </a>
+    ))}
+  </section>
+
+  <section class="more grid" aria-labelledby="more-title">
+    <div class="more-head">
+      <h2 id="more-title">{u.more}</h2>
+      <p class="meta">{u.moreSub}</p>
+    </div>
+    <ul class="more-list">
+      {more.map(p => (
+        <li>
+          <a href={href(p.slug)}>
+            <Ph ratio="1 / 1" label="Thumb" vt={`cover-${p.slug}`} />
+            <span class="t">{tr(p.title, lang)}</span>
+            <span class="m">{meta(p)}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>

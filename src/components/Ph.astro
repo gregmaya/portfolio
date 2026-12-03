@@ -1,0 +1,14 @@
+---
+// Grey image placeholder. `vt` gives it a view-transition name so the
+// same image morphs between the home page and the project page.
+interface Props { ratio: string; label: string; vt?: string; class?: string }
+const { ratio, label, vt, class: cls } = Astro.props;
+---
+<div
+  class:list={['ph', cls]}
+  style={`aspect-ratio:${ratio};${vt ? `view-transition-name:${vt};` : ''}`}
+  role="img"
+  aria-label={`Image placeholder: ${label}`}
+>
+  <span>{label} · {ratio.replace(/\s/g, '')}</span>
+</div>
