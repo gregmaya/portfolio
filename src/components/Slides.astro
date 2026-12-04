@@ -1,0 +1,63 @@
+---
+// Slideshow figure: frames cross-fade on a timer, pause on hover or focus,
+// and step with the arrows or a click on the image. With reduced motion it
+// does not advance on its own. Captions: the figure's caption, then the frame's.
+import { asset } from '../lib/link';
+import { tr, type Lang, type Slide, type T } from '../data/projects';
+
+interface Props { slides: Slide[]; ratio: string; caption: T; lang: Lang }
+const { slides, ratio, caption, lang } = Astro.props;
+const es = lang === 'es';
+---
+<figure class="slides" data-interval="2800">
+  <div class="slides-frame" style={`aspect-ratio:${ratio}`}>
+    {slides.map((s, i) => (
+      <img class:list={['slide', { on: i === 0 }]} src={asset(s.src)} alt={tr(s.alt, lang)}
+           data-cap={tr(s.caption, lang)} loading="lazy" decoding="async" aria-hidden={i === 0 ? undefined : 'true'} />
+    ))}
+    <button type="button" class="slides-hit" aria-label={es ? 'Siguiente pantalla' : 'Next screen'}></button>
+  </div>
+  <figcaption class="cap slides-cap">
+    <span class="slides-nav">
+      <button type="button" class="slides-prev" aria-label={es ? 'Pantalla anterior' : 'Previous screen'}>←</button>
+      <span class="slides-count" aria-live="polite">1 / {slides.length}</span>
+      <button type="button" class="slides-next" aria-label={es ? 'Pantalla siguiente' : 'Next screen'}>→</button>
+    </span>
+    <span>{tr(caption, lang)} <span class="slides-text">{tr(slides[0].caption, lang)}</span></span>
+  </figcaption>
+</figure>
+
+<script>
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('figure.slides').forEach(fig => {
+    const imgs = [...fig.querySelectorAll<HTMLImageElement>('.slide')];
+    const count = fig.querySelector('.slides-count')!;
+    const text = fig.querySelector('.slides-text')!;
+    const every = Number(fig.dataset.interval) || 4000;
+    let i = 0, timer = 0, held = false, seen = false;
+
+    const show = (n: number) => {
+      imgs[i].classList.remove('on'); imgs[i].setAttribute('aria-hidden', 'true');
+      i = (n + imgs.length) % imgs.length;
+      imgs[i].classList.add('on'); imgs[i].removeAttribute('aria-hidden');
+      count.textContent = `${i + 1} / ${imgs.length}`;
+      text.textContent = imgs[i].dataset.cap ?? '';
+    };
+    const run = () => {
+      clearInterval(timer);
+      if (!still && !held && seen && !document.hidden) timer = window.setInterval(() => show(i + 1), every);
+    };
+    const step = (d: number) => { show(i + d); run(); };
+
+    fig.querySelector('.slides-hit')!.addEventListener('click', () => step(1));
+    fig.querySelector('.slides-next')!.addEventListener('click', () => step(1));
+    fig.querySelector('.slides-prev')!.addEventListener('click', () => step(-1));
+    fig.addEventListener('pointerenter', () => { held = true; run(); });
+    fig.addEventListener('pointerleave', () => { held = false; run(); });
+    fig.addEventListener('focusin', () => { held = true; run(); });
+    fig.addEventListener('focusout', () => { held = false; run(); });
+    document.addEventListener('visibilitychange', run);
+    // Start only once the figure is on screen, so the sequence begins at frame 1.
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }, { threshold: 0.4 }).observe(fig);
+  });
+</script>

@@ -7,6 +7,8 @@ export type Lang = 'en' | 'es';
 export type Tier = 'featured' | 'grid' | 'more';
 type T = string | { en: string; es: string };
 
+export interface Slide { src: string; alt: T; caption: T }
+
 export interface Project {
   slug: string;
   order: number;
@@ -18,7 +20,11 @@ export interface Project {
   ratio: string;   // placeholder cover aspect ratio
   tint: string;    // pale page tint
   cover?: { src: string; alt: T };                         // file in public/
-  figures?: { src: string; ratio: string; alt: T; caption: T }[];
+  // A figure is one image (`src`) or a slideshow (`slides`), placed after the section with the same index.
+  figures?: { src?: string; slides?: Slide[]; ratio: string; alt: T; caption: T }[];
+  // Two small figures side by side after the text, sized so both come out the same height. `youtube` (a video id) puts a video in the slot,
+  // with `src` as its poster; YouTube loads only on play.
+  pair?: { src?: string; youtube?: string; ratio: string; alt: T; caption: T }[];
   // Written case study. Without it the page shows placeholder text.
   // Text paraphrases public sources in Greg's voice; never paste third-party text.
   body?: { standfirst: T; sections: { h: T; p: T[] }[]; source?: { label: T; url: string } };
@@ -38,12 +44,44 @@ const raw: Project[] = [
       alt: { en: 'Visitors around a touch table and wall screens in the Norman Foster Institute City Lab', es: 'Visitantes en torno a una mesa táctil y pantallas murales en el City Lab del Norman Foster Institute' },
     },
     figures: [
-      { src: 'images/city-lab/city-lab-2023-11.jpg', ratio: '2 / 3',
-        alt: { en: 'People exploring a city map on the City Lab touch table', es: 'Personas explorando un mapa de ciudad en la mesa táctil del City Lab' },
-        caption: { en: 'The first City Lab, Norman Foster Institute, Madrid, November 2023.', es: 'El primer City Lab, Norman Foster Institute, Madrid, noviembre de 2023.' } },
-      { src: 'images/city-lab/city-lab-2024-03-b.jpg', ratio: '2 / 3',
-        alt: { en: 'A presentation in front of the City Lab wall screens', es: 'Una presentación frente a las pantallas murales del City Lab' },
-        caption: { en: 'Presenting at the City Lab, March 2024.', es: 'Presentación en el City Lab, marzo de 2024.' } },
+      { src: 'images/city-lab/city-lab-1-table.webp', ratio: '8 / 9',
+        alt: { en: 'A group gathered round the touch table in the first City Lab, with a wall screen behind', es: 'Un grupo alrededor de la mesa táctil del primer City Lab, con una pantalla mural detrás' },
+        caption: { en: 'Round the touch table in the first lab, Norman Foster Institute, Madrid.', es: 'Alrededor de la mesa táctil del primer laboratorio, Norman Foster Institute, Madrid.' } },
+      { ratio: '16 / 9',
+        alt: { en: 'City Pulse prototype screens', es: 'Pantallas del prototipo de City Pulse' },
+        caption: { en: 'City Pulse, prototype screens.', es: 'City Pulse, pantallas del prototipo.' },
+        slides: [
+          { src: 'images/city-lab/city-pulse/1-landing.webp',
+            alt: { en: 'City Pulse landing page with one card per city: Athens, Bilbao, Madrid', es: 'Página de inicio de City Pulse con una tarjeta por ciudad: Atenas, Bilbao, Madrid' },
+            caption: { en: 'One entry per city.', es: 'Una entrada por ciudad.' } },
+          { src: 'images/city-lab/city-pulse/2-overview.webp',
+            alt: { en: 'Athens overview: hexagon map, six theme scores and a radar chart compared with Bilbao', es: 'Vista general de Atenas: mapa hexagonal, seis indicadores y un gráfico radial comparado con Bilbao' },
+            caption: { en: 'City overview: six themes, Athens compared with Bilbao.', es: 'Vista de ciudad: seis temas, Atenas comparada con Bilbao.' } },
+          { src: 'images/city-lab/city-pulse/3-theme-comparison.webp',
+            alt: { en: 'Six maps of Athens, one per theme, on a hexagon grid', es: 'Seis mapas de Atenas, uno por tema, sobre una malla hexagonal' },
+            caption: { en: 'The six themes side by side.', es: 'Los seis temas, uno junto a otro.' } },
+          { src: 'images/city-lab/city-pulse/4-dive-in.webp',
+            alt: { en: 'Two areas selected on a map and compared on granularity of urban fabric', es: 'Dos zonas seleccionadas en un mapa y comparadas por granularidad del tejido urbano' },
+            caption: { en: 'Two places compared on one theme.', es: 'Dos lugares comparados en un tema.' } },
+          { src: 'images/city-lab/city-pulse/5-theme-models.webp',
+            alt: { en: 'Two theme maps with histograms and a k-means cluster scatter plot', es: 'Dos mapas temáticos con histogramas y un diagrama de dispersión de clusters k-means' },
+            caption: { en: 'Neighbourhoods clustered on two themes.', es: 'Barrios agrupados según dos temas.' } },
+          { src: 'images/city-lab/city-pulse/6-pedestrian.webp',
+            alt: { en: 'Walking catchment around a point in Athens with counts of nearby amenities', es: 'Área a pie alrededor de un punto de Atenas con el recuento de servicios cercanos' },
+            caption: { en: 'Pedestrian view: what is within 5 to 20 minutes on foot.', es: 'Vista peatonal: qué queda a 5–20 minutos a pie.' } },
+        ] },
+      { src: 'images/city-lab/city-lab-2-2026-model.webp', ratio: '3 / 2',
+        alt: { en: 'Visitors around the physical model of Madrid in the second lab, with map tools on the wall screens', es: 'Visitantes alrededor de la maqueta física de Madrid en el segundo laboratorio, con herramientas cartográficas en las pantallas' },
+        caption: { en: 'The second lab, opened in January 2026. I worked on some of its tools, not on the room.', es: 'El segundo laboratorio, inaugurado en enero de 2026. Trabajé en algunas de sus herramientas, no en el espacio.' } },
+    ],
+    // Closing pair after the text. A slot with neither src nor youtube shows a placeholder.
+    pair: [
+      { src: 'images/city-lab/city-lab-2-city-pulse-wall.webp', ratio: '4 / 5',
+        alt: { en: 'City Pulse on the main wall screen of the second lab, above the model of Madrid', es: 'City Pulse en la pantalla mural principal del segundo laboratorio, sobre la maqueta de Madrid' },
+        caption: { en: 'City Pulse on the wall of the second lab.', es: 'City Pulse en la pantalla del segundo laboratorio.' } },
+      { ratio: '9 / 16', youtube: '1o-Isamhx60', src: 'images/city-lab/city-lab-2-video-poster.webp',
+        alt: { en: 'Norman Foster Institute video from the second lab', es: 'Vídeo del Norman Foster Institute sobre el segundo laboratorio' },
+        caption: { en: 'The second lab, January 2026. Video: Norman Foster Institute.', es: 'El segundo laboratorio, enero de 2026. Vídeo: Norman Foster Institute.' } },
     ],
     info: [
       [{ en: 'Institution', es: 'Institución' }, 'Norman Foster Institute, Madrid'],
@@ -68,8 +106,8 @@ const raw: Project[] = [
             es: 'Puse las bases del primer laboratorio y construí muchas de las herramientas que funcionaban en él. La principal fue City Pulse, un diagnóstico de sostenibilidad para siete ciudades europeas, pensado para responsables públicos sin perfil técnico.' },
         ] },
         { h: { en: 'What it led to', es: 'A qué condujo' }, p: [
-          { en: 'The tools became the core of an educational programme that secured €5M from Bloomberg Philanthropies. The Institute has since opened a second, larger lab, with a physical model of Madrid, built on the foundation of the first and running many of the same tools.',
-            es: 'Las herramientas se convirtieron en el núcleo de un programa formativo que obtuvo 5 M€ de Bloomberg Philanthropies. El Instituto ha abierto después un segundo laboratorio, más grande y con una maqueta física de Madrid, construido sobre la base del primero y con muchas de las mismas herramientas.' },
+          { en: 'The tools became the core of an educational programme that secured €5M from Bloomberg Philanthropies. In January 2026 the Institute opened a second, larger lab, with a physical model of Madrid, built on the foundation of the first and running many of the same tools.',
+            es: 'Las herramientas se convirtieron en el núcleo de un programa formativo que obtuvo 5 M€ de Bloomberg Philanthropies. En enero de 2026 el Instituto abrió un segundo laboratorio, más grande y con una maqueta física de Madrid, construido sobre la base del primero y con muchas de las mismas herramientas.' },
         ] },
       ],
     },
@@ -262,6 +300,7 @@ export interface LongEntry {
 export const longlist: LongEntry[] = [
   // Norman Foster Institute
   { title: 'NFI City Lab v2 (now part of the live City Science Lab page)', period: '2025–2026', org: 'Norman Foster Institute', candidate: 'top', source: 'CV profile + NFI Instagram', material: 'Official photos on NFI Instagram (posts DSk1gO0DTSw, DL7mn6vNd5I); get originals from NFI' },
+  { title: 'Street prioritisation app (prototype, ran in the City Lab)', period: 'to check', org: 'Norman Foster Institute', candidate: 'top', source: 'Greg, 4 Dec 2026', material: 'Live prototype: https://nfi-street-prioritisation.streamlit.app/ . Its own project page, separate from the City Science Lab' },
   { title: 'Heat Resilient Streets (conference paper, Barcelona 2025)', period: '2025', org: 'Norman Foster Institute', candidate: 'more', source: 'CV profile + NFI reports page', material: 'Never consolidated as an official publication: do not publish (decided 3 Dec 2026)' },
   { title: 'NFI City Reports: Bilbao, San Marino (Athens is live)', period: 'January 2025', org: 'Norman Foster Institute', candidate: 'grid', source: 'CV profile + NFI reports page', material: 'Published; abstracts on NFI site. Athens: heat and comfort metrics. Bilbao: the Bilbao Social Booster, a framework for social interaction through public space. San Marino: a 15-minute-city strategy across its regions. Pick figures' },
   { title: 'NFI master programme and urban GIS course (with Gareth Simons)', period: '2023–2025', org: 'Norman Foster Institute', candidate: 'more', source: 'CV profile', material: 'Course material; student work needs permission' },

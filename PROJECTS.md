@@ -19,11 +19,12 @@ Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not
 | 110 | more | La configuración espacial: el valor agregado de la arquitectura | 2018 |
 | 120 | more | La arquitectura mnemosénica de Salmona | 2015 |
 
-## Longlist, not published (31)
+## Longlist, not published (32)
 
 | Candidate slot | Title | Period | Organisation | Material | Found in |
 | --- | --- | --- | --- | --- | --- |
 | top | NFI City Lab v2 (now part of the live City Science Lab page) | 2025–2026 | Norman Foster Institute | Official photos on NFI Instagram (posts DSk1gO0DTSw, DL7mn6vNd5I); get originals from NFI | CV profile + NFI Instagram |
+| top | Street prioritisation app (prototype, ran in the City Lab) | to check | Norman Foster Institute | Live prototype: https://nfi-street-prioritisation.streamlit.app/ . Its own project page, separate from the City Science Lab | Greg, 4 Dec 2026 |
 | more | Heat Resilient Streets (conference paper, Barcelona 2025) | 2025 | Norman Foster Institute | Never consolidated as an official publication: do not publish (decided 3 Dec 2026) | CV profile + NFI reports page |
 | grid | NFI City Reports: Bilbao, San Marino (Athens is live) | January 2025 | Norman Foster Institute | Published; abstracts on NFI site. Athens: heat and comfort metrics. Bilbao: the Bilbao Social Booster, a framework for social interaction through public space. San Marino: a 15-minute-city strategy across its regions. Pick figures | CV profile + NFI reports page |
 | more | NFI master programme and urban GIS course (with Gareth Simons) | 2023–2025 | Norman Foster Institute | Course material; student work needs permission | CV profile |

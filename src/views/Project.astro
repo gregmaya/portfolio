@@ -1,8 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import Ph from '../components/Ph.astro';
+import Slides from '../components/Slides.astro';
 import { projects, tr, isToAdd, type Lang, type Project } from '../data/projects';
-import { link, depthOf } from '../lib/link';
+import { link, depthOf, asset } from '../lib/link';
 import { t } from '../i18n/ui';
 
 interface Props { lang: Lang; p: Project }
@@ -40,11 +41,29 @@ const es = lang === 'es';
             <>
               <h2>{tr(sec.h, lang)}</h2>
               {sec.p.map(para => <p>{tr(para, lang)}</p>)}
-              {p.figures?.[i] && (
+              {p.figures?.[i]?.slides && (
+                <Slides slides={p.figures[i].slides!} ratio={p.figures[i].ratio} caption={p.figures[i].caption} lang={lang} />
+              )}
+              {p.figures?.[i] && !p.figures[i].slides && (
                 <figure><Ph ratio={p.figures[i].ratio} label={`Fig. ${i + 1}`} src={p.figures[i].src} alt={tr(p.figures[i].alt, lang)} /><figcaption class="cap">{tr(p.figures[i].caption, lang)}</figcaption></figure>
               )}
             </>
           ))}
+          {p.pair && (
+            <div class="fig-pair" style={`grid-template-columns:${p.pair.map(f => { const [w, h] = f.ratio.split('/').map(Number); return `minmax(0, ${(w / h).toFixed(4)}fr)`; }).join(' ')}`}>
+              {p.pair.map((f, k) => (
+                <figure>
+                  {f.youtube
+                    ? <button type="button" class="video" data-yt={f.youtube} data-title={tr(f.alt, lang)} style={`aspect-ratio:${f.ratio}`} aria-label={`${es ? 'Reproducir' : 'Play'}: ${tr(f.alt, lang)}`}>
+                        {f.src && <img src={asset(f.src)} alt="" loading="lazy" decoding="async" />}
+                        <span class="play" aria-hidden="true"></span>
+                      </button>
+                    : <Ph ratio={f.ratio} label={`Fig. ${(p.figures?.length ?? 0) + k + 1}`} src={f.src} alt={tr(f.alt, lang)} />}
+                  <figcaption class="cap">{tr(f.caption, lang)}</figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
           {p.body.source && <p class="source"><a href={p.body.source.url}>{tr(p.body.source.label, lang)} ↗</a></p>}
         </div>
       ) : (
@@ -71,6 +90,23 @@ const es = lang === 'es';
       <Ph ratio={p.ratio} label="Cover" vt={vt} src={p.cover?.src} alt={p.cover ? tr(p.cover.alt, lang) : undefined} />
     </aside>
   </article>
+
+  <script>
+    // Video slots show our own poster; YouTube loads only when someone presses play,
+    // with its controls and extras turned off as far as the embed allows.
+    document.querySelectorAll<HTMLButtonElement>('button.video[data-yt]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const f = document.createElement('iframe');
+        const q = 'autoplay=1&controls=0&rel=0&playsinline=1&iv_load_policy=3&disablekb=1&fs=0&cc_load_policy=0';
+        f.src = `https://www.youtube-nocookie.com/embed/${btn.dataset.yt}?${q}`;
+        f.title = btn.dataset.title ?? '';
+        f.allow = 'autoplay; encrypted-media; picture-in-picture';
+        f.className = 'video';
+        f.style.aspectRatio = btn.style.aspectRatio;
+        btn.replaceWith(f);
+      }, { once: true });
+    });
+  </script>
 
   <nav class="next grid" aria-label={u.next}>
     <p class="k">{u.next}</p>
