@@ -203,9 +203,14 @@ const raw: Project[] = [
     ],
   },
   {
-    slug: 'j-graph', order: 55, tier: 'grid', ratio: '4 / 5', tint: '#f1efea', year: '2019–',
+    slug: 'j-graph', order: 55, tier: 'grid', ratio: '4 / 3', tint: '#f1efea', year: '2019–',
     title: { en: 'J-Graph: reading a building by how you move through it', es: 'J-Graph: leer un edificio por cómo se recorre' },
     category: { en: 'Space Syntax', es: 'Space Syntax' },
+    // Temporary cover: the embed's desktop still. Replace with a residency photo or a J-graph figure.
+    cover: {
+      src: 'images/j-graph/embed-poster-desktop.webp',
+      alt: { en: 'Justified graph of Casa Río Frío from the entrance, coloured by integration, with the plan beside it', es: 'Grafo justificado de la Casa Río Frío desde la entrada, coloreado por integración, con el plano al lado' },
+    },
     // Story first: the residency workshops, then the notebooks, then the tool.
     // Fig. 1 = residency photo (to find); Fig. 2 = the live tool; pair = workshop poster and a J-graph sheet.
     figures: [
