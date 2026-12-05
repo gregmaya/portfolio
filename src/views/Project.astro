@@ -44,7 +44,16 @@ const es = lang === 'es';
               {p.figures?.[i]?.slides && (
                 <Slides slides={p.figures[i].slides!} ratio={p.figures[i].ratio} caption={p.figures[i].caption} lang={lang} />
               )}
-              {p.figures?.[i] && !p.figures[i].slides && (
+              {p.figures?.[i]?.embed && (
+                <figure>
+                  <button type="button" class="embed" data-embed={p.figures[i].embed} data-title={tr(p.figures[i].alt, lang)} style={`--r:${p.figures[i].ratio};--mr:${p.figures[i].mratio ?? p.figures[i].ratio}`}>
+                    {p.figures[i].src && <img src={asset(p.figures[i].src!)} alt="" loading="lazy" decoding="async" />}
+                    <span class="go">{es ? 'Pruébalo aquí' : 'Try it here'}</span>
+                  </button>
+                  <figcaption class="cap">{tr(p.figures[i].caption, lang)}</figcaption>
+                </figure>
+              )}
+              {p.figures?.[i] && !p.figures[i].slides && !p.figures[i].embed && (
                 <figure><Ph ratio={p.figures[i].ratio} label={`Fig. ${i + 1}`} src={p.figures[i].src} alt={tr(p.figures[i].alt, lang)} /><figcaption class="cap">{tr(p.figures[i].caption, lang)}</figcaption></figure>
               )}
             </>
@@ -104,6 +113,21 @@ const es = lang === 'es';
         f.className = 'video';
         f.style.aspectRatio = btn.style.aspectRatio;
         btn.replaceWith(f);
+      }, { once: true });
+    });
+  </script>
+
+  <script>
+    // Live tools: a poster until pressed, then the iframe in the same box.
+    document.querySelectorAll<HTMLButtonElement>('button.embed[data-embed]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const f = document.createElement('iframe');
+        f.src = btn.dataset.embed!;
+        f.title = btn.dataset.title ?? '';
+        f.className = 'embed';
+        f.setAttribute('style', btn.getAttribute('style') ?? '');
+        btn.replaceWith(f);
+        f.focus();
       }, { once: true });
     });
   </script>

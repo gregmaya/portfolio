@@ -21,7 +21,9 @@ export interface Project {
   tint: string;    // pale page tint
   cover?: { src: string; alt: T };                         // file in public/
   // A figure is one image (`src`) or a slideshow (`slides`), placed after the section with the same index.
-  figures?: { src?: string; slides?: Slide[]; ratio: string; alt: T; caption: T }[];
+  // `embed` (a URL) makes it a live tool that loads only on click, with `src` as its poster;
+  // `mratio` is its aspect ratio on phones.
+  figures?: { src?: string; slides?: Slide[]; embed?: string; mratio?: string; ratio: string; alt: T; caption: T }[];
   // Two small figures side by side after the text, sized so both come out the same height. `youtube` (a video id) puts a video in the slot,
   // with `src` as its poster; YouTube loads only on play.
   pair?: { src?: string; youtube?: string; ratio: string; alt: T; caption: T }[];
@@ -201,6 +203,60 @@ const raw: Project[] = [
     ],
   },
   {
+    slug: 'j-graph', order: 55, tier: 'grid', ratio: '4 / 5', tint: '#f1efea', year: '2019–',
+    title: { en: 'J-Graph: reading a building by how you move through it', es: 'J-Graph: leer un edificio por cómo se recorre' },
+    category: { en: 'Space Syntax', es: 'Space Syntax' },
+    // Story first: the residency workshops, then the notebooks, then the tool.
+    // Fig. 1 = residency photo (to find); Fig. 2 = the live tool; pair = workshop poster and a J-graph sheet.
+    figures: [
+      { ratio: '3 / 2',
+        alt: { en: 'Workshop during the Salmona residency, 2019', es: 'Taller durante la residencia Salmona, 2019' },
+        caption: { en: 'Workshop during the Salmona residency, 2019.', es: 'Taller durante la residencia Salmona, 2019.' } },
+      { embed: 'https://gregmaya.github.io/J-Graph/#/embed/mini', ratio: '4 / 3', mratio: '1 / 1',
+        alt: { en: 'J-Graph: the justified graph of Casa Río Frío, live', es: 'J-Graph: el grafo justificado de la Casa Río Frío, en vivo' },
+        caption: { en: 'Casa Río Frío, Rogelio Salmona. Pick any space to stand in and watch the graph rearrange around it.', es: 'Casa Río Frío, Rogelio Salmona. Elige cualquier espacio como punto de partida y mira cómo se reordena el grafo.' } },
+    ],
+    pair: [
+      { ratio: '2 / 3',
+        alt: { en: 'Poster for the residency workshops', es: 'Cartel de los talleres de la residencia' },
+        caption: { en: 'Workshop poster, 2019.', es: 'Cartel del taller, 2019.' } },
+      { ratio: '4 / 5',
+        alt: { en: 'J-graph of Casa Río Frío exported from the tool', es: 'Grafo justificado de la Casa Río Frío exportado desde la herramienta' },
+        caption: { en: 'A J-graph exported from the tool.', es: 'Un grafo justificado exportado desde la herramienta.' } },
+    ],
+    info: [
+      [{ en: 'Type', es: 'Tipo' }, { en: 'Teaching method, open-source web tool and Python library', es: 'Método docente, herramienta web de código abierto y librería de Python' }],
+      [{ en: 'Began', es: 'Inicio' }, { en: 'Workshops during the Salmona residency, 2019', es: 'Talleres durante la residencia Salmona, 2019' }],
+      [{ en: 'Measures', es: 'Medidas' }, { en: 'Depth, mean depth, RA, RRA, integration, space types A–D', es: 'Profundidad, profundidad media, RA, RRA, integración, tipos de espacio A–D' }],
+      [{ en: 'Stack', es: 'Tecnología' }, 'Svelte · TypeScript · SVG · Python · NetworkX'],
+      [{ en: 'Licence', es: 'Licencia' }, 'MIT'],
+      [{ en: 'Status', es: 'Estado' }, { en: 'Ongoing', es: 'En curso' }],
+    ],
+    body: {
+      standfirst: {
+        en: "J-Graph draws a building as the rooms you can walk between and hangs that graph from wherever you stand, so you can see how deep each space sits. I first taught it in workshops during my Salmona residency in 2019. It is now a free browser tool for students learning Space Syntax, including mine at OsloMet, and for architects checking their own plans.",
+        es: 'J-Graph dibuja un edificio como los espacios entre los que se puede caminar y cuelga ese grafo desde donde uno esté, para ver a qué profundidad queda cada espacio. Lo enseñé por primera vez en talleres durante mi residencia Salmona en 2019. Hoy es una herramienta gratuita en el navegador para estudiantes de Space Syntax, incluidos los míos en OsloMet, y para arquitectos que quieren revisar sus propios planos.',
+      },
+      sections: [
+        { h: { en: 'Where it started', es: 'Dónde empezó' }, p: [
+          { en: "During the residency I ran on-site workshops on Rogelio Salmona's buildings, reading them through the way you move from one space to the next. Casa Río Frío became the worked example: 21 spaces and 26 links, from the exterior to the most private rooms.",
+            es: 'Durante la residencia hice talleres in situ sobre los edificios de Rogelio Salmona, leyéndolos a partir de cómo se pasa de un espacio al siguiente. La Casa Río Frío se convirtió en el ejemplo de trabajo: 21 espacios y 26 conexiones, desde el exterior hasta las estancias más privadas.' },
+        ] },
+        { h: { en: 'From notebook to tool', es: 'Del cuaderno a la herramienta' }, p: [
+          { en: 'I then wrote the method as Python notebooks: one origin in 2022, several origins in 2024. Notebooks work for people who code. The tool is for everyone else. You load a plan, place a node in each space, link the ones you can walk between, and the J-graph and its measures update as you go. It runs in the browser and plans are never uploaded, which matters to architects working on unpublished schemes.',
+            es: 'Después escribí el método en cuadernos de Python: un origen en 2022, varios orígenes en 2024. Los cuadernos sirven a quien programa. La herramienta es para todos los demás. Se carga un plano, se pone un nodo en cada espacio, se unen los que se comunican y el grafo justificado y sus medidas se actualizan sobre la marcha. Funciona en el navegador y los planos nunca se suben a ningún sitio, algo que importa a los arquitectos con proyectos sin publicar.' },
+        ] },
+        { h: { en: 'Numbers you can check', es: 'Números que se pueden comprobar' }, p: [
+          { en: 'Each measure has its formula on a Methods page and is computed twice: in the tool, and in a small Python library on NetworkX that reads the same project files. Both are tested against shared graphs whose expected values come from plain NetworkX.',
+            es: 'Cada medida tiene su fórmula en una página de métodos y se calcula dos veces: en la herramienta y en una pequeña librería de Python sobre NetworkX que lee los mismos archivos. Ambas se prueban contra grafos comunes cuyos valores esperados salen de NetworkX sin más.' },
+          { en: 'It ships with a library of samples to learn from: Casa Río Frío, fifty flats from the ResPlan dataset, metro networks and a few classic social networks. Control and choice, a Spanish interface and sharing by link come next.',
+            es: 'Incluye una biblioteca de ejemplos para aprender: la Casa Río Frío, cincuenta viviendas del conjunto ResPlan, redes de metro y algunas redes sociales clásicas. Lo siguiente es control y elección, una interfaz en español y compartir por enlace.' },
+        ] },
+      ],
+      source: { label: { en: 'Open J-Graph', es: 'Abrir J-Graph' }, url: 'https://gregmaya.github.io/J-Graph/' },
+    },
+  },
+  {
     slug: 'global-expression-map', order: 60, tier: 'grid', ratio: '16 / 10', tint: '#f0eff3', year: '',
     title: { en: 'Global Expression Report world map', es: 'Mapa mundial del Global Expression Report' },
     category: { en: 'Data visualisation', es: 'Visualización de datos' },
@@ -328,7 +384,6 @@ export const longlist: LongEntry[] = [
   { title: 'PMST: citywide population interpolation for commuting plans', period: '2025–', org: 'EDIM / consultancies', candidate: 'more', source: 'CV profile', material: 'Maps' },
   { title: 'Tableau pipelines for 120+ post-sales managers', period: '2021–', org: 'Accenture (end client JLR)', candidate: 'more', source: 'CV profile', material: 'Likely confidential' },
   // Personal, open source, writing, talks
-  { title: 'J-Graphs', period: 'To confirm', org: 'Personal', candidate: 'more', source: 'Old site (notebook + 3 images)', material: '3 images in personal_web/work/data_viz/images' },
   { title: 'OpenMapping (Space Syntax open source)', period: 'To confirm', org: 'Open source', candidate: 'more', source: 'CV profile', material: 'GitHub repo' },
   { title: 'momepy contributions', period: 'To confirm', org: 'Open source', candidate: 'more', source: 'CV profile', material: 'GitHub' },
   { title: 'Exploring Salmona (isovists.org, Salmona Fellowship)', period: '2019–2020', org: 'British Council', candidate: 'more', source: 'Old site (articles)', material: 'Published article online' },
@@ -342,4 +397,7 @@ export const toCheck: string[] = [
   'Global Expression Report map: year',
   'City Lab photos (NFI, Nov 2023 and Mar 2024) and Lab v2 photos: photographer credit and permission to publish',
   'Portrait (avatar_nfi): photographer credit',
+  'J-Graph: residency name as it should appear (Salmona residency / Salmona Fellowship, British Council?) and where the 2019 workshops were held',
+  'J-Graph: residency workshop photos and poster (photographer credit, permission)',
+  'J-Graph: Casa Río Frío plan image, cleared to show and its credit',
 ];

@@ -2,7 +2,7 @@
 
 Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not this one.
 
-## Live on the site (12)
+## Live on the site (13)
 
 | Order | Tier | Title | Year |
 | --- | --- | --- | --- |
@@ -11,6 +11,7 @@ Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not
 | 30 | featured | Athens 2024: a heat diagnosis for the city | 2025 |
 | 40 | grid | City Reports: Melilla, Freetown, Cape Town | 2026 |
 | 50 | grid | Bogotá Atlas: an open population model and viewer | 2026 |
+| 55 | grid | J-Graph: reading a building by how you move through it | 2019– |
 | 60 | grid | Global Expression Report world map | To confirm |
 | 70 | grid | From weekly to under an hour: rebuilding a delivery pipeline | 2021– |
 | 80 | more | Occupancy analytics across 46,000 m² of offices | 2018–2021 |
@@ -19,7 +20,7 @@ Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not
 | 110 | more | La configuración espacial: el valor agregado de la arquitectura | 2018 |
 | 120 | more | La arquitectura mnemosénica de Salmona | 2015 |
 
-## Longlist, not published (32)
+## Longlist, not published (31)
 
 | Candidate slot | Title | Period | Organisation | Material | Found in |
 | --- | --- | --- | --- | --- | --- |
@@ -48,7 +49,6 @@ Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not
 | grid | End Child Poverty spatial analysis | 2021– | End Child Poverty | Stub text only | Old site (stub page) |
 | more | PMST: citywide population interpolation for commuting plans | 2025– | EDIM / consultancies | Maps | CV profile |
 | more | Tableau pipelines for 120+ post-sales managers | 2021– | Accenture (end client JLR) | Likely confidential | CV profile |
-| more | J-Graphs | To confirm | Personal | 3 images in personal_web/work/data_viz/images | Old site (notebook + 3 images) |
 | more | OpenMapping (Space Syntax open source) | To confirm | Open source | GitHub repo | CV profile |
 | more | momepy contributions | To confirm | Open source | GitHub | CV profile |
 | more | Exploring Salmona (isovists.org, Salmona Fellowship) | 2019–2020 | British Council | Published article online | Old site (articles) |
@@ -61,3 +61,6 @@ Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not
 - Global Expression Report map: year
 - City Lab photos (NFI, Nov 2023 and Mar 2024) and Lab v2 photos: photographer credit and permission to publish
 - Portrait (avatar_nfi): photographer credit
+- J-Graph: residency name as it should appear (Salmona residency / Salmona Fellowship, British Council?) and where the 2019 workshops were held
+- J-Graph: residency workshop photos and poster (photographer credit, permission)
+- J-Graph: Casa Río Frío plan image, cleared to show and its credit
