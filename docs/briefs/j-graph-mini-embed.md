@@ -2,6 +2,8 @@
 
 Brief for `gregmaya/J-Graph`. Owner: Greg Maya. Written 2026-12-05 from the portfolio side.
 
+**Status: shipped** in J-Graph `16daea6` (2026-12-05). The portfolio uses `#/embed/mini` and the two posters, converted to WebP in `public/images/j-graph/`. Kept here as the record of what was asked.
+
 ## 1. Why
 
 The portfolio page for J-Graph tells a story: the 2019 Salmona residency workshops, the notebooks, then the tool. Partway down, the reader should be able to try the idea once, in a few seconds, without being handed the whole tool.

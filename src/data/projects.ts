@@ -22,8 +22,8 @@ export interface Project {
   cover?: { src: string; alt: T };                         // file in public/
   // A figure is one image (`src`) or a slideshow (`slides`), placed after the section with the same index.
   // `embed` (a URL) makes it a live tool that loads only on click, with `src` as its poster;
-  // `mratio` is its aspect ratio on phones.
-  figures?: { src?: string; slides?: Slide[]; embed?: string; mratio?: string; ratio: string; alt: T; caption: T }[];
+  // `mratio` and `msrc` are its aspect ratio and poster on phones.
+  figures?: { src?: string; slides?: Slide[]; embed?: string; mratio?: string; msrc?: string; ratio: string; alt: T; caption: T }[];
   // Two small figures side by side after the text, sized so both come out the same height. `youtube` (a video id) puts a video in the slot,
   // with `src` as its poster; YouTube loads only on play.
   pair?: { src?: string; youtube?: string; ratio: string; alt: T; caption: T }[];
@@ -213,6 +213,7 @@ const raw: Project[] = [
         alt: { en: 'Workshop during the Salmona residency, 2019', es: 'Taller durante la residencia Salmona, 2019' },
         caption: { en: 'Workshop during the Salmona residency, 2019.', es: 'Taller durante la residencia Salmona, 2019.' } },
       { embed: 'https://gregmaya.github.io/J-Graph/#/embed/mini', ratio: '4 / 3', mratio: '1 / 1',
+        src: 'images/j-graph/embed-poster-desktop.webp', msrc: 'images/j-graph/embed-poster-phone.webp',
         alt: { en: 'J-Graph: the justified graph of Casa Río Frío, live', es: 'J-Graph: el grafo justificado de la Casa Río Frío, en vivo' },
         caption: { en: 'Casa Río Frío, Rogelio Salmona. Pick any space to stand in and watch the graph rearrange around it.', es: 'Casa Río Frío, Rogelio Salmona. Elige cualquier espacio como punto de partida y mira cómo se reordena el grafo.' } },
     ],
@@ -399,5 +400,5 @@ export const toCheck: string[] = [
   'Portrait (avatar_nfi): photographer credit',
   'J-Graph: residency name as it should appear (Salmona residency / Salmona Fellowship, British Council?) and where the 2019 workshops were held',
   'J-Graph: residency workshop photos and poster (photographer credit, permission)',
-  'J-Graph: Casa Río Frío plan image, cleared to show and its credit',
+  'J-Graph: Casa Río Frío plan (credited in the embed to Fundación Rogelio Salmona): permission to show it',
 ];

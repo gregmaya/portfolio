@@ -63,4 +63,4 @@ Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not
 - Portrait (avatar_nfi): photographer credit
 - J-Graph: residency name as it should appear (Salmona residency / Salmona Fellowship, British Council?) and where the 2019 workshops were held
 - J-Graph: residency workshop photos and poster (photographer credit, permission)
-- J-Graph: Casa Río Frío plan image, cleared to show and its credit
+- J-Graph: Casa Río Frío plan (credited in the embed to Fundación Rogelio Salmona): permission to show it

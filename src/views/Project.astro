@@ -47,7 +47,12 @@ const es = lang === 'es';
               {p.figures?.[i]?.embed && (
                 <figure>
                   <button type="button" class="embed" data-embed={p.figures[i].embed} data-title={tr(p.figures[i].alt, lang)} style={`--r:${p.figures[i].ratio};--mr:${p.figures[i].mratio ?? p.figures[i].ratio}`}>
-                    {p.figures[i].src && <img src={asset(p.figures[i].src!)} alt="" loading="lazy" decoding="async" />}
+                    {p.figures[i].src && (
+                      <picture>
+                        {p.figures[i].msrc && <source media="(max-width: 680px)" srcset={asset(p.figures[i].msrc!)} />}
+                        <img src={asset(p.figures[i].src!)} alt="" loading="lazy" decoding="async" />
+                      </picture>
+                    )}
                     <span class="go">{es ? 'Pruébalo aquí' : 'Try it here'}</span>
                   </button>
                   <figcaption class="cap">{tr(p.figures[i].caption, lang)}</figcaption>
