@@ -95,10 +95,10 @@ figure .img, figure .ph { margin: 0; }
 .fig-pair .video .play { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgb(0 0 0 / .45); transition: background .2s var(--ease); }
 .fig-pair .video .play::after { content: ''; position: absolute; left: 22px; top: 18px; border-style: solid; border-width: 10px 0 10px 16px; border-color: transparent transparent transparent #fff; }
 .fig-pair .video:hover .play, .fig-pair .video:focus-visible .play { background: rgb(0 0 0 / .75); }
-.body .embed { display: block; position: relative; width: 100%; aspect-ratio: var(--r); margin: 0; padding: 0; border: 1px solid var(--rule); background: var(--bg); cursor: pointer; }
-.body .embed img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.body .embed .go { position: absolute; left: 12px; top: 12px; padding: 6px 12px; background: var(--ink); color: var(--bg); font: inherit; font-size: var(--t-s); transition: background .2s var(--ease); }
-.body .embed:hover .go, .body .embed:focus-visible .go { background: #000; text-decoration: underline; }
+.embed { display: block; position: relative; width: 100%; aspect-ratio: var(--r); margin: 0; padding: 0; border: 1px solid var(--rule); background: var(--bg); cursor: pointer; }
+.embed img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.embed .go { position: absolute; left: 12px; top: 12px; padding: 6px 12px; background: var(--ink); color: var(--bg); font: inherit; font-size: var(--t-s); transition: background .2s var(--ease); }
+.embed:hover .go, .embed:focus-visible .go { background: #000; text-decoration: underline; }
 .body figure:has(> .embed) { margin-block: 1.6em; }
 
 /* Meta line: category · year */
@@ -201,7 +201,8 @@ figure .img, figure .ph { margin: 0; }
   .more-list .m { grid-column: 2; margin-top: -14px; }
 
   .p-left { grid-column: 1 / 13; grid-template-columns: minmax(0, 1fr); }
-  .body .embed { aspect-ratio: var(--mr); }
+  .embed { aspect-ratio: var(--mr); }
+  .mobile-cover.embed { display: block; }
   .p-left > * { grid-column: 1; }
   .p-left > .label { display: none; }
   .p-right { display: none; }

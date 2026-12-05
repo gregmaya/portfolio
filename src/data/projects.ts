@@ -19,7 +19,8 @@ export interface Project {
   info: [T, T][];  // each project defines its own rows
   ratio: string;   // placeholder cover aspect ratio
   tint: string;    // pale page tint
-  cover?: { src: string; alt: T };                         // file in public/
+  // `embed` makes the cover a live tool that loads on click (the home card keeps `src`); `mratio`/`msrc` for phones.
+  cover?: { src: string; alt: T; embed?: string; mratio?: string; msrc?: string };
   // A figure is one image (`src`) or a slideshow (`slides`), placed after the section with the same index.
   // `embed` (a URL) makes it a live tool that loads only on click, with `src` as its poster;
   // `mratio` and `msrc` are its aspect ratio and poster on phones.
@@ -207,19 +208,19 @@ const raw: Project[] = [
     slug: 'j-graph', order: 55, tier: 'grid', ratio: '4 / 3', tint: '#f1efea', year: '2019–',
     title: { en: 'J-Graph: justified graphs for buildings, places and networks', es: 'J-Graph: grafos justificados para edificios, lugares y redes' },
     category: { en: 'Space Syntax', es: 'Space Syntax' },
-    // Temporary cover: the embed's desktop still. Candidates: europe-land-borders.webp, workshop-2019-a.webp.
+    // The cover is the live mini embed (still on the home card, click-to-load on the project page).
     cover: {
       src: 'images/j-graph/embed-poster-desktop.webp',
-      alt: { en: 'Justified graph of Casa Río Frío from the entrance, coloured by integration, with the plan beside it', es: 'Grafo justificado de la Casa Río Frío desde la entrada, coloreado por integración, con el plano al lado' },
+      embed: 'https://gregmaya.github.io/J-Graph/#/embed/mini', mratio: '1 / 1', msrc: 'images/j-graph/embed-poster-phone.webp',
+      alt: { en: 'J-Graph: the justified graph of Casa Río Frío, coloured by integration, with the plan beside it. Pick any space to stand in and the graph rearranges around it.', es: 'J-Graph: el grafo justificado de la Casa Río Frío, coloreado por integración, con el plano al lado. Elige cualquier espacio como punto de partida y el grafo se reordena a su alrededor.' },
     },
     // The tool first, then its range, then the checks; the 2019 workshops close as the origin story.
-    // Fig. 1 = the live tool; Fig. 2 = Europe sample; (none after the checks); Fig. 3 = workshop photo; pair = the two posters.
+    // Fig. 1 = free slot (to choose); Fig. 2 = Europe sample; (none after the checks); Fig. 3 = workshop photo; pair = the two posters.
     // Spare: images/j-graph/workshop-2019-b.webp (second workshop photo, darker).
     figures: [
-      { embed: 'https://gregmaya.github.io/J-Graph/#/embed/mini', ratio: '4 / 3', mratio: '1 / 1',
-        src: 'images/j-graph/embed-poster-desktop.webp', msrc: 'images/j-graph/embed-poster-phone.webp',
-        alt: { en: 'J-Graph: the justified graph of Casa Río Frío, live', es: 'J-Graph: el grafo justificado de la Casa Río Frío, en vivo' },
-        caption: { en: 'Casa Río Frío, Rogelio Salmona. Pick any space to stand in and watch the graph rearrange around it.', es: 'Casa Río Frío, Rogelio Salmona. Elige cualquier espacio como punto de partida y mira cómo se reordena el grafo.' } },
+      { ratio: '16 / 10',
+        alt: { en: 'To add', es: 'Por añadir' },
+        caption: { en: 'To add.', es: 'Por añadir.' } },
       { src: 'images/j-graph/europe-land-borders.webp', ratio: '1410 / 580', shot: true,
         alt: { en: 'J-Graph with the countries of Europe on a map, linked by land borders, and their justified graph from Germany coloured by integration', es: 'J-Graph con los países de Europa sobre un mapa, unidos por fronteras terrestres, y su grafo justificado desde Alemania coloreado por integración' },
         caption: { en: "Europe's countries by land border, hung from Germany. Every country you can reach overland is within five borders; the islands fall outside the graph, with sea crossings drawn as dotted visual links. Map data: Natural Earth.", es: 'Los países de Europa por frontera terrestre, colgados desde Alemania. Todo país al que se llega por tierra está a cinco fronteras o menos; las islas quedan fuera del grafo y los cruces por mar se dibujan como enlaces visuales punteados. Datos: Natural Earth.' } },

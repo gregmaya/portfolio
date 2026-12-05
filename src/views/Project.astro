@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Ph from '../components/Ph.astro';
 import Slides from '../components/Slides.astro';
+import Embed from '../components/Embed.astro';
 import { projects, tr, isToAdd, type Lang, type Project } from '../data/projects';
 import { link, depthOf, asset } from '../lib/link';
 import { t } from '../i18n/ui';
@@ -16,6 +17,7 @@ const next = projects[(i + 1) % projects.length];
 const vt = `cover-${p.slug}`;
 const title = tr(p.title, lang);
 const es = lang === 'es';
+const tryIt = es ? 'Pruébalo aquí' : 'Try it here';
 ---
 <Base title={title} lang={lang} path={path} tint={p.tint} progress>
   <article class="project grid">
@@ -31,7 +33,9 @@ const es = lang === 'es';
         </tbody>
       </table>
 
-      <Ph ratio={p.ratio} label="Cover" vt={vt} class="mobile-cover" src={p.cover?.src} alt={p.cover ? tr(p.cover.alt, lang) : undefined} />
+      {p.cover?.embed
+        ? <Embed url={p.cover.embed} title={tr(p.cover.alt, lang)} label={tryIt} ratio={p.ratio} mratio={p.cover.mratio} src={p.cover.src} msrc={p.cover.msrc} vt={vt} class="mobile-cover" />
+        : <Ph ratio={p.ratio} label="Cover" vt={vt} class="mobile-cover" src={p.cover?.src} alt={p.cover ? tr(p.cover.alt, lang) : undefined} />}
 
       <p class="label">{u.project}</p>
       {p.body ? (
@@ -46,15 +50,7 @@ const es = lang === 'es';
               )}
               {p.figures?.[i]?.embed && (
                 <figure>
-                  <button type="button" class="embed" data-embed={p.figures[i].embed} data-title={tr(p.figures[i].alt, lang)} style={`--r:${p.figures[i].ratio};--mr:${p.figures[i].mratio ?? p.figures[i].ratio}`}>
-                    {p.figures[i].src && (
-                      <picture>
-                        {p.figures[i].msrc && <source media="(max-width: 680px)" srcset={asset(p.figures[i].msrc!)} />}
-                        <img src={asset(p.figures[i].src!)} alt="" loading="lazy" decoding="async" />
-                      </picture>
-                    )}
-                    <span class="go">{es ? 'Pruébalo aquí' : 'Try it here'}</span>
-                  </button>
+                  <Embed url={p.figures[i].embed!} title={tr(p.figures[i].alt, lang)} label={tryIt} ratio={p.figures[i].ratio} mratio={p.figures[i].mratio} src={p.figures[i].src} msrc={p.figures[i].msrc} />
                   <figcaption class="cap">{tr(p.figures[i].caption, lang)}</figcaption>
                 </figure>
               )}
@@ -100,8 +96,10 @@ const es = lang === 'es';
       )}
     </div>
 
-    <aside class="p-right" aria-label="Cover image">
-      <Ph ratio={p.ratio} label="Cover" vt={vt} src={p.cover?.src} alt={p.cover ? tr(p.cover.alt, lang) : undefined} />
+    <aside class="p-right" aria-label={p.cover?.embed ? (es ? 'Herramienta interactiva' : 'Interactive tool') : 'Cover image'}>
+      {p.cover?.embed
+        ? <Embed url={p.cover.embed} title={tr(p.cover.alt, lang)} label={tryIt} ratio={p.ratio} src={p.cover.src} vt={vt} />
+        : <Ph ratio={p.ratio} label="Cover" vt={vt} src={p.cover?.src} alt={p.cover ? tr(p.cover.alt, lang) : undefined} />}
     </aside>
   </article>
 
@@ -129,7 +127,7 @@ const es = lang === 'es';
         const f = document.createElement('iframe');
         f.src = btn.dataset.embed!;
         f.title = btn.dataset.title ?? '';
-        f.className = 'embed';
+        f.className = btn.className;
         f.setAttribute('style', btn.getAttribute('style') ?? '');
         btn.replaceWith(f);
         f.focus();
