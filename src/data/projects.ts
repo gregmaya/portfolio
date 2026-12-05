@@ -23,7 +23,8 @@ export interface Project {
   // A figure is one image (`src`) or a slideshow (`slides`), placed after the section with the same index.
   // `embed` (a URL) makes it a live tool that loads only on click, with `src` as its poster;
   // `mratio` and `msrc` are its aspect ratio and poster on phones.
-  figures?: { src?: string; slides?: Slide[]; embed?: string; mratio?: string; msrc?: string; ratio: string; alt: T; caption: T }[];
+  // `shot` marks a software screenshot (gets the screen shadow). `null` leaves a section without a figure.
+  figures?: ({ src?: string; slides?: Slide[]; embed?: string; mratio?: string; msrc?: string; shot?: boolean; ratio: string; alt: T; caption: T } | null)[];
   // Two small figures side by side after the text, sized so both come out the same height. `youtube` (a video id) puts a video in the slot,
   // with `src` as its poster; YouTube loads only on play.
   pair?: { src?: string; youtube?: string; ratio: string; alt: T; caption: T }[];
@@ -204,24 +205,28 @@ const raw: Project[] = [
   },
   {
     slug: 'j-graph', order: 55, tier: 'grid', ratio: '4 / 3', tint: '#f1efea', year: '2019–',
-    title: { en: 'J-Graph: reading a building by how you move through it', es: 'J-Graph: leer un edificio por cómo se recorre' },
+    title: { en: 'J-Graph: justified graphs for buildings, places and networks', es: 'J-Graph: grafos justificados para edificios, lugares y redes' },
     category: { en: 'Space Syntax', es: 'Space Syntax' },
-    // Temporary cover: the embed's desktop still. Candidate replacement: images/j-graph/workshop-2019-a.webp.
+    // Temporary cover: the embed's desktop still. Candidates: europe-land-borders.webp, workshop-2019-a.webp.
     cover: {
       src: 'images/j-graph/embed-poster-desktop.webp',
       alt: { en: 'Justified graph of Casa Río Frío from the entrance, coloured by integration, with the plan beside it', es: 'Grafo justificado de la Casa Río Frío desde la entrada, coloreado por integración, con el plano al lado' },
     },
-    // Story first: the 2019 Salmona Fellowship workshops, then the notebooks, then the tool.
-    // Fig. 1 = workshop photo; Fig. 2 = the live tool; pair = the two workshop posters.
+    // The tool first, then its range, then the checks; the 2019 workshops close as the origin story.
+    // Fig. 1 = the live tool; Fig. 2 = Europe sample; (none after the checks); Fig. 3 = workshop photo; pair = the two posters.
     // Spare: images/j-graph/workshop-2019-b.webp (second workshop photo, darker).
     figures: [
-      { src: 'images/j-graph/workshop-2019-a.webp', ratio: '4 / 3',
-        alt: { en: 'Greg presenting a slide titled "How do you measure space?" to workshop participants', es: 'Greg presentando una diapositiva titulada «¿Cómo medir el espacio?» a los participantes del taller' },
-        caption: { en: 'One of the 2019 workshops: how do you measure space?', es: 'Uno de los talleres de 2019: ¿cómo medir el espacio?' } },
       { embed: 'https://gregmaya.github.io/J-Graph/#/embed/mini', ratio: '4 / 3', mratio: '1 / 1',
         src: 'images/j-graph/embed-poster-desktop.webp', msrc: 'images/j-graph/embed-poster-phone.webp',
         alt: { en: 'J-Graph: the justified graph of Casa Río Frío, live', es: 'J-Graph: el grafo justificado de la Casa Río Frío, en vivo' },
         caption: { en: 'Casa Río Frío, Rogelio Salmona. Pick any space to stand in and watch the graph rearrange around it.', es: 'Casa Río Frío, Rogelio Salmona. Elige cualquier espacio como punto de partida y mira cómo se reordena el grafo.' } },
+      { src: 'images/j-graph/europe-land-borders.webp', ratio: '1410 / 580', shot: true,
+        alt: { en: 'J-Graph with the countries of Europe on a map, linked by land borders, and their justified graph from Germany coloured by integration', es: 'J-Graph con los países de Europa sobre un mapa, unidos por fronteras terrestres, y su grafo justificado desde Alemania coloreado por integración' },
+        caption: { en: "Europe's countries by land border, hung from Germany. Every country you can reach overland is within five borders; the islands fall outside the graph, with sea crossings drawn as dotted visual links. Map data: Natural Earth.", es: 'Los países de Europa por frontera terrestre, colgados desde Alemania. Todo país al que se llega por tierra está a cinco fronteras o menos; las islas quedan fuera del grafo y los cruces por mar se dibujan como enlaces visuales punteados. Datos: Natural Earth.' } },
+      null,
+      { src: 'images/j-graph/workshop-2019-a.webp', ratio: '4 / 3',
+        alt: { en: 'Greg presenting a slide titled "How do you measure space?" to workshop participants', es: 'Greg presentando una diapositiva titulada «¿Cómo medir el espacio?» a los participantes del taller' },
+        caption: { en: 'One of the 2019 workshops: how do you measure space?', es: 'Uno de los talleres de 2019: ¿cómo medir el espacio?' } },
     ],
     pair: [
       { src: 'images/j-graph/poster-2019-caldas.webp', ratio: '16 / 9',
@@ -232,34 +237,37 @@ const raw: Project[] = [
         caption: { en: 'MAMBO, Bogotá, 1 October 2019.', es: 'MAMBO, Bogotá, 1 de octubre de 2019.' } },
     ],
     info: [
-      [{ en: 'Type', es: 'Tipo' }, { en: 'Teaching method, open-source web tool and Python library', es: 'Método docente, herramienta web de código abierto y librería de Python' }],
-      [{ en: 'Began', es: 'Inicio' }, { en: 'Salmona Fellowship workshops, British Council, 2019', es: 'Talleres de la Salmona Fellowship, British Council, 2019' }],
+      [{ en: 'Type', es: 'Tipo' }, { en: 'Free, open-source web tool and Python library', es: 'Herramienta web libre y de código abierto, con librería de Python' }],
+      [{ en: 'Samples', es: 'Ejemplos' }, { en: '66 in five categories: buildings, flats, territories, metro networks, social networks', es: '66 en cinco categorías: edificios, viviendas, territorios, redes de metro, redes sociales' }],
       [{ en: 'Measures', es: 'Medidas' }, { en: 'Depth, mean depth, RA, RRA, integration, space types A–D', es: 'Profundidad, profundidad media, RA, RRA, integración, tipos de espacio A–D' }],
       [{ en: 'Stack', es: 'Tecnología' }, 'Svelte · TypeScript · SVG · Python · NetworkX'],
       [{ en: 'Licence', es: 'Licencia' }, 'MIT'],
+      [{ en: 'Began', es: 'Inicio' }, { en: 'Salmona Fellowship workshops, British Council, 2019', es: 'Talleres de la Salmona Fellowship, British Council, 2019' }],
       [{ en: 'Status', es: 'Estado' }, { en: 'Ongoing', es: 'En curso' }],
     ],
     body: {
       standfirst: {
-        en: "J-Graph draws a building as the rooms you can walk between and hangs that graph from wherever you stand, so you can see how deep each space sits. I first taught it in 2019, in workshops I ran as the British Council's Salmona Fellow. It is now a free browser tool for students learning Space Syntax, including mine at OsloMet, and for architects checking their own plans.",
-        es: 'J-Graph dibuja un edificio como los espacios entre los que se puede caminar y cuelga ese grafo desde donde uno esté, para ver a qué profundidad queda cada espacio. Lo enseñé por primera vez en 2019, en los talleres que dirigí como Salmona Fellow del British Council. Hoy es una herramienta gratuita en el navegador para estudiantes de Space Syntax, incluidos los míos en OsloMet, y para arquitectos que quieren revisar sus propios planos.',
+        en: 'J-Graph is a free browser tool for drawing a graph over a plan or a map and reading Space Syntax measures from it. It works on anything that can be drawn as places and the links between them: a house, a metro network, the countries of a continent, a web of family marriages. I built it for students learning Space Syntax, including mine at OsloMet, and for architects checking their own plans.',
+        es: 'J-Graph es una herramienta gratuita en el navegador para dibujar un grafo sobre un plano o un mapa y leer en él las medidas de Space Syntax. Sirve para todo lo que se pueda dibujar como lugares y conexiones entre ellos: una casa, una red de metro, los países de un continente, una red de matrimonios entre familias. La hice para estudiantes de Space Syntax, incluidos los míos en OsloMet, y para arquitectos que quieren revisar sus propios planos.',
       },
       sections: [
-        { h: { en: 'Where it started', es: 'Dónde empezó' }, p: [
-          { en: "The Salmona Fellowship is a British Council programme, run in 2019 with Más Arte Más Acción, the Fundación Rogelio Salmona, MAMBO and the Universidad de Caldas. As that year's fellow I ran a workshop on the principles of architectural configuration in Salmona's work, twice: in September at the Centro Cultural Universitario Rogelio Salmona, and in October at MAMBO, Bogotá's museum of modern art.",
-            es: 'La Salmona Fellowship es un programa del British Council, organizado en 2019 con Más Arte Más Acción, la Fundación Rogelio Salmona, el MAMBO y la Universidad de Caldas. Como fellow de ese año dirigí un taller sobre los principios de la configuración arquitectónica en la obra de Salmona, en dos ocasiones: en septiembre en el Centro Cultural Universitario Rogelio Salmona y en octubre en el MAMBO, el Museo de Arte Moderno de Bogotá.' },
-          { en: "We read his buildings through the way you move from one space to the next. Casa Río Frío became the worked example: 21 spaces and 26 links, from the exterior to the most private rooms.",
-            es: 'Leímos sus edificios a partir de cómo se pasa de un espacio al siguiente. La Casa Río Frío se convirtió en el ejemplo de trabajo: 21 espacios y 26 conexiones, desde el exterior hasta las estancias más privadas.' },
+        { h: { en: 'What it does', es: 'Qué hace' }, p: [
+          { en: 'You load a plan, place a node in each space and link the ones you can walk between. The justified graph hangs from whichever spaces you pick as origins and redraws as you work, with depth, mean depth, integration and A–D space types for every space. Floors, alternative scenarios and lines of sight are built in. It runs in the browser and plans are never uploaded, which matters to architects working on unpublished schemes.',
+            es: 'Se carga un plano, se pone un nodo en cada espacio y se unen los que se comunican. El grafo justificado cuelga de los espacios que se elijan como origen y se redibuja sobre la marcha, con profundidad, profundidad media, integración y tipo de espacio A–D para cada uno. Incluye plantas, escenarios alternativos y relaciones visuales. Funciona en el navegador y los planos nunca se suben a ningún sitio, algo que importa a los arquitectos con proyectos sin publicar.' },
         ] },
-        { h: { en: 'From notebook to tool', es: 'Del cuaderno a la herramienta' }, p: [
-          { en: 'I then wrote the method as Python notebooks: one origin in 2022, several origins in 2024. Notebooks work for people who code. The tool is for everyone else. You load a plan, place a node in each space, link the ones you can walk between, and the J-graph and its measures update as you go. It runs in the browser and plans are never uploaded, which matters to architects working on unpublished schemes.',
-            es: 'Después escribí el método en cuadernos de Python: un origen en 2022, varios orígenes en 2024. Los cuadernos sirven a quien programa. La herramienta es para todos los demás. Se carga un plano, se pone un nodo en cada espacio, se unen los que se comunican y el grafo justificado y sus medidas se actualizan sobre la marcha. Funciona en el navegador y los planos nunca se suben a ningún sitio, algo que importa a los arquitectos con proyectos sin publicar.' },
+        { h: { en: 'Beyond buildings', es: 'Más allá de los edificios' }, p: [
+          { en: 'A justified graph only needs things and the links between them, so the sample library goes well past architecture. Next to Casa Río Frío and fifty ordinary flats from the ResPlan dataset there are territories, with regions as spaces and shared borders as links, from Madrid\'s neighbourhoods to the countries of Europe. There are five metro networks, read with stations as spaces, where depth counts stops, or with lines as spaces, where depth counts changes. And there are networks with no plan behind them at all: marriages between Florentine families in the 1430s, friendships in Zachary\'s karate club, the characters who meet in Les Misérables.',
+            es: 'Un grafo justificado solo necesita cosas y conexiones entre ellas, así que la biblioteca de ejemplos va mucho más allá de la arquitectura. Junto a la Casa Río Frío y cincuenta viviendas corrientes del conjunto ResPlan hay territorios, con regiones como espacios y fronteras compartidas como conexiones, desde los barrios de Madrid hasta los países de Europa. Hay cinco redes de metro, leídas con estaciones como espacios, donde la profundidad cuenta paradas, o con líneas como espacios, donde cuenta transbordos. Y hay redes sin ningún plano detrás: los matrimonios entre familias florentinas en la década de 1430, las amistades del club de kárate de Zachary, los personajes que se encuentran en Los miserables.' },
+          { en: 'The questions carry over. How deep a bedroom sits in a house, how many borders separate two countries and how central a family is among its in-laws are read with the same measures.',
+            es: 'Las preguntas se trasladan. Qué tan profundo queda un dormitorio en una casa, cuántas fronteras separan dos países y qué tan central es una familia entre sus parientes políticos se leen con las mismas medidas.' },
         ] },
         { h: { en: 'Numbers you can check', es: 'Números que se pueden comprobar' }, p: [
-          { en: 'Each measure has its formula on a Methods page and is computed twice: in the tool, and in a small Python library on NetworkX that reads the same project files. Both are tested against shared graphs whose expected values come from plain NetworkX.',
-            es: 'Cada medida tiene su fórmula en una página de métodos y se calcula dos veces: en la herramienta y en una pequeña librería de Python sobre NetworkX que lee los mismos archivos. Ambas se prueban contra grafos comunes cuyos valores esperados salen de NetworkX sin más.' },
-          { en: 'It ships with a library of samples to learn from: Casa Río Frío, fifty flats from the ResPlan dataset, metro networks and a few classic social networks. Control and choice, a Spanish interface and sharing by link come next.',
-            es: 'Incluye una biblioteca de ejemplos para aprender: la Casa Río Frío, cincuenta viviendas del conjunto ResPlan, redes de metro y algunas redes sociales clásicas. Lo siguiente es control y elección, una interfaz en español y compartir por enlace.' },
+          { en: 'Each measure has its formula on a Methods page and is computed twice: in the tool, and in a small Python library on NetworkX that reads the same project files. Both are tested against shared graphs whose expected values come from plain NetworkX. Control and choice, a Spanish interface and sharing by link come next.',
+            es: 'Cada medida tiene su fórmula en una página de métodos y se calcula dos veces: en la herramienta y en una pequeña librería de Python sobre NetworkX que lee los mismos archivos. Ambas se prueban contra grafos comunes cuyos valores esperados salen de NetworkX sin más. Lo siguiente es control y elección, una interfaz en español y compartir por enlace.' },
+        ] },
+        { h: { en: 'Where it started', es: 'Dónde empezó' }, p: [
+          { en: "The method is older than the tool. I first taught it in 2019 as the British Council's Salmona Fellow, in a workshop on the principles of architectural configuration in Rogelio Salmona's work, held in September at the Centro Cultural Universitario Rogelio Salmona and in October at MAMBO, Bogotá's museum of modern art. Python notebooks followed in 2022 and 2024, and the tool grew out of them.",
+            es: 'El método es anterior a la herramienta. Lo enseñé por primera vez en 2019 como Salmona Fellow del British Council, en un taller sobre los principios de la configuración arquitectónica en la obra de Rogelio Salmona, que se hizo en septiembre en el Centro Cultural Universitario Rogelio Salmona y en octubre en el MAMBO, el Museo de Arte Moderno de Bogotá. Después vinieron los cuadernos de Python, en 2022 y 2024, y de ellos salió la herramienta.' },
         ] },
       ],
       source: { label: { en: 'Open J-Graph', es: 'Abrir J-Graph' }, url: 'https://gregmaya.github.io/J-Graph/' },
@@ -407,6 +415,5 @@ export const toCheck: string[] = [
   'City Lab photos (NFI, Nov 2023 and Mar 2024) and Lab v2 photos: photographer credit and permission to publish',
   'Portrait (avatar_nfi): photographer credit',
   'J-Graph: workshop photos: photographer credit, and which workshop each is from (7 Sept, CCU Rogelio Salmona; 1 Oct, MAMBO)',
-  'J-Graph: Casa Río Frío as the workshops\' worked example: confirm (the 2022/2024 notebooks used it; the workshops may have used other buildings)',
   'J-Graph: Casa Río Frío plan (credited in the embed to Fundación Rogelio Salmona): permission to show it',
 ];

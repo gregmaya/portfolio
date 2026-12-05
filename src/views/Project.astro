@@ -59,7 +59,7 @@ const es = lang === 'es';
                 </figure>
               )}
               {p.figures?.[i] && !p.figures[i].slides && !p.figures[i].embed && (
-                <figure><Ph ratio={p.figures[i].ratio} label={`Fig. ${i + 1}`} src={p.figures[i].src} alt={tr(p.figures[i].alt, lang)} /><figcaption class="cap">{tr(p.figures[i].caption, lang)}</figcaption></figure>
+                <figure><Ph ratio={p.figures[i].ratio} label={`Fig. ${i + 1}`} src={p.figures[i].src} alt={tr(p.figures[i].alt, lang)} class={p.figures[i].shot ? 'shot' : undefined} /><figcaption class="cap">{tr(p.figures[i].caption, lang)}</figcaption></figure>
               )}
             </>
           ))}

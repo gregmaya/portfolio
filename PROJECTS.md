@@ -11,7 +11,7 @@ Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not
 | 30 | featured | Athens 2024: a heat diagnosis for the city | 2025 |
 | 40 | grid | City Reports: Melilla, Freetown, Cape Town | 2026 |
 | 50 | grid | Bogotá Atlas: an open population model and viewer | 2026 |
-| 55 | grid | J-Graph: reading a building by how you move through it | 2019– |
+| 55 | grid | J-Graph: justified graphs for buildings, places and networks | 2019– |
 | 60 | grid | Global Expression Report world map | To confirm |
 | 70 | grid | From weekly to under an hour: rebuilding a delivery pipeline | 2021– |
 | 80 | more | Occupancy analytics across 46,000 m² of offices | 2018–2021 |
@@ -62,5 +62,4 @@ Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not
 - City Lab photos (NFI, Nov 2023 and Mar 2024) and Lab v2 photos: photographer credit and permission to publish
 - Portrait (avatar_nfi): photographer credit
 - J-Graph: workshop photos: photographer credit, and which workshop each is from (7 Sept, CCU Rogelio Salmona; 1 Oct, MAMBO)
-- J-Graph: Casa Río Frío as the workshops' worked example: confirm (the 2022/2024 notebooks used it; the workshops may have used other buildings)
 - J-Graph: Casa Río Frío plan (credited in the embed to Fundación Rogelio Salmona): permission to show it
