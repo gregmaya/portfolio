@@ -206,33 +206,34 @@ const raw: Project[] = [
     slug: 'j-graph', order: 55, tier: 'grid', ratio: '4 / 3', tint: '#f1efea', year: '2019–',
     title: { en: 'J-Graph: reading a building by how you move through it', es: 'J-Graph: leer un edificio por cómo se recorre' },
     category: { en: 'Space Syntax', es: 'Space Syntax' },
-    // Temporary cover: the embed's desktop still. Replace with a residency photo or a J-graph figure.
+    // Temporary cover: the embed's desktop still. Candidate replacement: images/j-graph/workshop-2019-a.webp.
     cover: {
       src: 'images/j-graph/embed-poster-desktop.webp',
       alt: { en: 'Justified graph of Casa Río Frío from the entrance, coloured by integration, with the plan beside it', es: 'Grafo justificado de la Casa Río Frío desde la entrada, coloreado por integración, con el plano al lado' },
     },
-    // Story first: the residency workshops, then the notebooks, then the tool.
-    // Fig. 1 = residency photo (to find); Fig. 2 = the live tool; pair = workshop poster and a J-graph sheet.
+    // Story first: the 2019 Salmona Fellowship workshops, then the notebooks, then the tool.
+    // Fig. 1 = workshop photo; Fig. 2 = the live tool; pair = the two workshop posters.
+    // Spare: images/j-graph/workshop-2019-b.webp (second workshop photo, darker).
     figures: [
-      { ratio: '3 / 2',
-        alt: { en: 'Workshop during the Salmona residency, 2019', es: 'Taller durante la residencia Salmona, 2019' },
-        caption: { en: 'Workshop during the Salmona residency, 2019.', es: 'Taller durante la residencia Salmona, 2019.' } },
+      { src: 'images/j-graph/workshop-2019-a.webp', ratio: '4 / 3',
+        alt: { en: 'Greg presenting a slide titled "How do you measure space?" to workshop participants', es: 'Greg presentando una diapositiva titulada «¿Cómo medir el espacio?» a los participantes del taller' },
+        caption: { en: 'One of the 2019 workshops: how do you measure space?', es: 'Uno de los talleres de 2019: ¿cómo medir el espacio?' } },
       { embed: 'https://gregmaya.github.io/J-Graph/#/embed/mini', ratio: '4 / 3', mratio: '1 / 1',
         src: 'images/j-graph/embed-poster-desktop.webp', msrc: 'images/j-graph/embed-poster-phone.webp',
         alt: { en: 'J-Graph: the justified graph of Casa Río Frío, live', es: 'J-Graph: el grafo justificado de la Casa Río Frío, en vivo' },
         caption: { en: 'Casa Río Frío, Rogelio Salmona. Pick any space to stand in and watch the graph rearrange around it.', es: 'Casa Río Frío, Rogelio Salmona. Elige cualquier espacio como punto de partida y mira cómo se reordena el grafo.' } },
     ],
     pair: [
-      { ratio: '2 / 3',
-        alt: { en: 'Poster for the residency workshops', es: 'Cartel de los talleres de la residencia' },
-        caption: { en: 'Workshop poster, 2019.', es: 'Cartel del taller, 2019.' } },
-      { ratio: '4 / 5',
-        alt: { en: 'J-graph of Casa Río Frío exported from the tool', es: 'Grafo justificado de la Casa Río Frío exportado desde la herramienta' },
-        caption: { en: 'A J-graph exported from the tool.', es: 'Un grafo justificado exportado desde la herramienta.' } },
+      { src: 'images/j-graph/poster-2019-caldas.webp', ratio: '16 / 9',
+        alt: { en: 'Poster: Spatial analysis workshop, Salmona Fellowship 2019, Centro Cultural Universitario Rogelio Salmona, 7 September 2019', es: 'Cartel: Taller de análisis espacial, Salmona Fellowship 2019, Centro Cultural Universitario Rogelio Salmona, 7 de septiembre de 2019' },
+        caption: { en: 'Centro Cultural Universitario Rogelio Salmona, 7 September 2019.', es: 'Centro Cultural Universitario Rogelio Salmona, 7 de septiembre de 2019.' } },
+      { src: 'images/j-graph/poster-2019-mambo.webp', ratio: '1 / 1',
+        alt: { en: 'Poster: workshop on the principles of architectural configuration and the work of Rogelio Salmona, MAMBO, 1 October', es: 'Cartel: taller Principios de la configuración arquitectónica y la obra de Rogelio Salmona, MAMBO, 1 de octubre' },
+        caption: { en: 'MAMBO, Bogotá, 1 October 2019.', es: 'MAMBO, Bogotá, 1 de octubre de 2019.' } },
     ],
     info: [
       [{ en: 'Type', es: 'Tipo' }, { en: 'Teaching method, open-source web tool and Python library', es: 'Método docente, herramienta web de código abierto y librería de Python' }],
-      [{ en: 'Began', es: 'Inicio' }, { en: 'Workshops during the Salmona residency, 2019', es: 'Talleres durante la residencia Salmona, 2019' }],
+      [{ en: 'Began', es: 'Inicio' }, { en: 'Salmona Fellowship workshops, British Council, 2019', es: 'Talleres de la Salmona Fellowship, British Council, 2019' }],
       [{ en: 'Measures', es: 'Medidas' }, { en: 'Depth, mean depth, RA, RRA, integration, space types A–D', es: 'Profundidad, profundidad media, RA, RRA, integración, tipos de espacio A–D' }],
       [{ en: 'Stack', es: 'Tecnología' }, 'Svelte · TypeScript · SVG · Python · NetworkX'],
       [{ en: 'Licence', es: 'Licencia' }, 'MIT'],
@@ -240,13 +241,15 @@ const raw: Project[] = [
     ],
     body: {
       standfirst: {
-        en: "J-Graph draws a building as the rooms you can walk between and hangs that graph from wherever you stand, so you can see how deep each space sits. I first taught it in workshops during my Salmona residency in 2019. It is now a free browser tool for students learning Space Syntax, including mine at OsloMet, and for architects checking their own plans.",
-        es: 'J-Graph dibuja un edificio como los espacios entre los que se puede caminar y cuelga ese grafo desde donde uno esté, para ver a qué profundidad queda cada espacio. Lo enseñé por primera vez en talleres durante mi residencia Salmona en 2019. Hoy es una herramienta gratuita en el navegador para estudiantes de Space Syntax, incluidos los míos en OsloMet, y para arquitectos que quieren revisar sus propios planos.',
+        en: "J-Graph draws a building as the rooms you can walk between and hangs that graph from wherever you stand, so you can see how deep each space sits. I first taught it in 2019, in workshops I ran as the British Council's Salmona Fellow. It is now a free browser tool for students learning Space Syntax, including mine at OsloMet, and for architects checking their own plans.",
+        es: 'J-Graph dibuja un edificio como los espacios entre los que se puede caminar y cuelga ese grafo desde donde uno esté, para ver a qué profundidad queda cada espacio. Lo enseñé por primera vez en 2019, en los talleres que dirigí como Salmona Fellow del British Council. Hoy es una herramienta gratuita en el navegador para estudiantes de Space Syntax, incluidos los míos en OsloMet, y para arquitectos que quieren revisar sus propios planos.',
       },
       sections: [
         { h: { en: 'Where it started', es: 'Dónde empezó' }, p: [
-          { en: "During the residency I ran on-site workshops on Rogelio Salmona's buildings, reading them through the way you move from one space to the next. Casa Río Frío became the worked example: 21 spaces and 26 links, from the exterior to the most private rooms.",
-            es: 'Durante la residencia hice talleres in situ sobre los edificios de Rogelio Salmona, leyéndolos a partir de cómo se pasa de un espacio al siguiente. La Casa Río Frío se convirtió en el ejemplo de trabajo: 21 espacios y 26 conexiones, desde el exterior hasta las estancias más privadas.' },
+          { en: "The Salmona Fellowship is a British Council programme, run in 2019 with Más Arte Más Acción, the Fundación Rogelio Salmona, MAMBO and the Universidad de Caldas. As that year's fellow I ran a workshop on the principles of architectural configuration in Salmona's work, twice: in September at the Centro Cultural Universitario Rogelio Salmona, and in October at MAMBO, Bogotá's museum of modern art.",
+            es: 'La Salmona Fellowship es un programa del British Council, organizado en 2019 con Más Arte Más Acción, la Fundación Rogelio Salmona, el MAMBO y la Universidad de Caldas. Como fellow de ese año dirigí un taller sobre los principios de la configuración arquitectónica en la obra de Salmona, en dos ocasiones: en septiembre en el Centro Cultural Universitario Rogelio Salmona y en octubre en el MAMBO, el Museo de Arte Moderno de Bogotá.' },
+          { en: "We read his buildings through the way you move from one space to the next. Casa Río Frío became the worked example: 21 spaces and 26 links, from the exterior to the most private rooms.",
+            es: 'Leímos sus edificios a partir de cómo se pasa de un espacio al siguiente. La Casa Río Frío se convirtió en el ejemplo de trabajo: 21 espacios y 26 conexiones, desde el exterior hasta las estancias más privadas.' },
         ] },
         { h: { en: 'From notebook to tool', es: 'Del cuaderno a la herramienta' }, p: [
           { en: 'I then wrote the method as Python notebooks: one origin in 2022, several origins in 2024. Notebooks work for people who code. The tool is for everyone else. You load a plan, place a node in each space, link the ones you can walk between, and the J-graph and its measures update as you go. It runs in the browser and plans are never uploaded, which matters to architects working on unpublished schemes.',
@@ -403,7 +406,7 @@ export const toCheck: string[] = [
   'Global Expression Report map: year',
   'City Lab photos (NFI, Nov 2023 and Mar 2024) and Lab v2 photos: photographer credit and permission to publish',
   'Portrait (avatar_nfi): photographer credit',
-  'J-Graph: residency name as it should appear (Salmona residency / Salmona Fellowship, British Council?) and where the 2019 workshops were held',
-  'J-Graph: residency workshop photos and poster (photographer credit, permission)',
+  'J-Graph: workshop photos: photographer credit, and which workshop each is from (7 Sept, CCU Rogelio Salmona; 1 Oct, MAMBO)',
+  'J-Graph: Casa Río Frío as the workshops\' worked example: confirm (the 2022/2024 notebooks used it; the workshops may have used other buildings)',
   'J-Graph: Casa Río Frío plan (credited in the embed to Fundación Rogelio Salmona): permission to show it',
 ];

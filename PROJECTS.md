@@ -61,6 +61,6 @@ Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not
 - Global Expression Report map: year
 - City Lab photos (NFI, Nov 2023 and Mar 2024) and Lab v2 photos: photographer credit and permission to publish
 - Portrait (avatar_nfi): photographer credit
-- J-Graph: residency name as it should appear (Salmona residency / Salmona Fellowship, British Council?) and where the 2019 workshops were held
-- J-Graph: residency workshop photos and poster (photographer credit, permission)
+- J-Graph: workshop photos: photographer credit, and which workshop each is from (7 Sept, CCU Rogelio Salmona; 1 Oct, MAMBO)
+- J-Graph: Casa Río Frío as the workshops' worked example: confirm (the 2022/2024 notebooks used it; the workshops may have used other buildings)
 - J-Graph: Casa Río Frío plan (credited in the embed to Fundación Rogelio Salmona): permission to show it
