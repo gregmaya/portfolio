@@ -28,8 +28,10 @@ export interface Project {
   // A figure is one image (`src`) or a slideshow (`slides`), placed after the section with the same index.
   // `embed` (a URL) makes it a live tool that loads only on click, with `src` as its poster;
   // `mratio` and `msrc` are its aspect ratio and poster on phones.
+  // `youtube` (a video id) makes it a silent loop that plays on its own, `rate` its speed (max 2), `src` its poster.
+  // `stills` puts two small screenshots side by side under it.
   // `shot` marks a software screenshot (gets the screen shadow). `null` leaves a section without a figure.
-  figures?: ({ src?: string; slides?: Slide[]; embed?: string; mratio?: string; msrc?: string; shot?: boolean; ratio: string; alt: T; caption: T } | null)[];
+  figures?: ({ src?: string; slides?: Slide[]; embed?: string; youtube?: string; rate?: number; stills?: { src: string; ratio: string; alt: T; caption: T }[]; mratio?: string; msrc?: string; shot?: boolean; ratio: string; alt: T; caption: T } | null)[];
   // Two small figures side by side after the text, sized so both come out the same height. `youtube` (a video id) puts a video in the slot,
   // with `src` as its poster; YouTube loads only on play.
   pair?: { src?: string; youtube?: string; ratio: string; alt: T; caption: T }[];
@@ -55,28 +57,16 @@ const raw: Project[] = [
       { src: 'images/city-lab/city-lab-1-table.webp', ratio: '8 / 9',
         alt: { en: 'A group gathered round the touch table in the first City Lab, with a wall screen behind', es: 'Un grupo alrededor de la mesa táctil del primer City Lab, con una pantalla mural detrás' },
         caption: { en: 'Round the touch table in the first lab, Norman Foster Institute, Madrid.', es: 'Alrededor de la mesa táctil del primer laboratorio, Norman Foster Institute, Madrid.' } },
-      { ratio: '16 / 9',
-        alt: { en: 'City Pulse prototype screens', es: 'Pantallas del prototipo de City Pulse' },
-        caption: { en: 'City Pulse, prototype screens.', es: 'City Pulse, pantallas del prototipo.' },
-        slides: [
-          { src: 'images/city-lab/city-pulse/1-landing.webp',
-            alt: { en: 'City Pulse landing page with one card per city: Athens, Bilbao, Madrid', es: 'Página de inicio de City Pulse con una tarjeta por ciudad: Atenas, Bilbao, Madrid' },
-            caption: { en: 'One entry per city.', es: 'Una entrada por ciudad.' } },
-          { src: 'images/city-lab/city-pulse/2-overview.webp',
-            alt: { en: 'Athens overview: hexagon map, six theme scores and a radar chart compared with Bilbao', es: 'Vista general de Atenas: mapa hexagonal, seis indicadores y un gráfico radial comparado con Bilbao' },
-            caption: { en: 'City overview: six themes, Athens compared with Bilbao.', es: 'Vista de ciudad: seis temas, Atenas comparada con Bilbao.' } },
-          { src: 'images/city-lab/city-pulse/3-theme-comparison.webp',
-            alt: { en: 'Six maps of Athens, one per theme, on a hexagon grid', es: 'Seis mapas de Atenas, uno por tema, sobre una malla hexagonal' },
-            caption: { en: 'The six themes side by side.', es: 'Los seis temas, uno junto a otro.' } },
-          { src: 'images/city-lab/city-pulse/4-dive-in.webp',
+      { youtube: 'T0b7jpv4kd4', rate: 2, src: 'images/city-lab/city-pulse/loop-poster.webp', ratio: '16 / 9',
+        alt: { en: 'Screen recording of City Pulse: Barcelona compared across six themes on hexagon maps', es: 'Grabación de pantalla de City Pulse: Barcelona comparada en seis temas sobre mapas hexagonales' },
+        caption: { en: 'City Pulse, the working tool. Screen recording at twice the speed.', es: 'City Pulse, la herramienta en uso. Grabación de pantalla al doble de velocidad.' },
+        stills: [
+          { src: 'images/city-lab/city-pulse/4-dive-in.webp', ratio: '16 / 9',
             alt: { en: 'Two areas selected on a map and compared on granularity of urban fabric', es: 'Dos zonas seleccionadas en un mapa y comparadas por granularidad del tejido urbano' },
-            caption: { en: 'Two places compared on one theme.', es: 'Dos lugares comparados en un tema.' } },
-          { src: 'images/city-lab/city-pulse/5-theme-models.webp',
+            caption: { en: 'Prototype: two places compared on one theme.', es: 'Prototipo: dos lugares comparados en un tema.' } },
+          { src: 'images/city-lab/city-pulse/5-theme-models.webp', ratio: '16 / 9',
             alt: { en: 'Two theme maps with histograms and a k-means cluster scatter plot', es: 'Dos mapas temáticos con histogramas y un diagrama de dispersión de clusters k-means' },
-            caption: { en: 'Neighbourhoods clustered on two themes.', es: 'Barrios agrupados según dos temas.' } },
-          { src: 'images/city-lab/city-pulse/6-pedestrian.webp',
-            alt: { en: 'Walking catchment around a point in Athens with counts of nearby amenities', es: 'Área a pie alrededor de un punto de Atenas con el recuento de servicios cercanos' },
-            caption: { en: 'Pedestrian view: what is within 5 to 20 minutes on foot.', es: 'Vista peatonal: qué queda a 5–20 minutos a pie.' } },
+            caption: { en: 'Prototype: neighbourhoods clustered on two themes.', es: 'Prototipo: barrios agrupados según dos temas.' } },
         ] },
       { src: 'images/city-lab/city-lab-2-2026-model.webp', ratio: '3 / 2',
         alt: { en: 'Visitors around the physical model of Madrid in the second lab, with map tools on the wall screens', es: 'Visitantes alrededor de la maqueta física de Madrid en el segundo laboratorio, con herramientas cartográficas en las pantallas' },

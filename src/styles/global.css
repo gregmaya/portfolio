@@ -81,6 +81,7 @@ figure .img, figure .ph { margin: 0; }
 .fig-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); align-items: start; margin: 1.6em 0; }
 .fig-pair figure, .body .fig-pair .ph { margin: 0; }
 .fig-pair figure .img { width: 100%; max-height: none; }
+.loop + .fig-pair.stills { margin-top: -.4em; }
 /* Slideshow figure */
 .slides-frame { position: relative; overflow: hidden; background: var(--placeholder); box-shadow: var(--screen-shadow); }
 .slides .slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .7s var(--ease); }
@@ -90,6 +91,14 @@ figure .img, figure .ph { margin: 0; }
 .slides-nav { display: inline-flex; gap: .4em; align-items: baseline; flex: none; font-variant-numeric: tabular-nums; }
 .slides-nav button { padding: 0 .2em; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
 .slides-nav button:hover, .slides-nav button:focus-visible { color: var(--ink); }
+/* Silent looping video: the player overshoots the frame so YouTube's title bar is cropped */
+.loop-frame { position: relative; overflow: hidden; background: #000; box-shadow: var(--screen-shadow); --overscan: 72px; }
+.loop-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.loop-frame iframe { position: absolute; left: 0; top: calc(-1 * var(--overscan)); width: 100%; height: calc(100% + 2 * var(--overscan)); border: 0; pointer-events: none; opacity: 0; transition: opacity .6s var(--ease); }
+.loop-frame.on iframe { opacity: 1; }
+.loop-cap { display: flex; gap: 1em; align-items: baseline; }
+.loop-toggle { flex: none; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+.loop-toggle:hover, .loop-toggle:focus-visible { color: var(--ink); }
 .fig-pair .video { display: block; position: relative; width: 100%; height: auto; padding: 0; border: 0; background: #000; cursor: pointer; }
 .fig-pair .video img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .fig-pair .video .play { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgb(0 0 0 / .45); transition: background .2s var(--ease); }

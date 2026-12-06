@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Ph from '../components/Ph.astro';
 import Slides from '../components/Slides.astro';
 import Embed from '../components/Embed.astro';
+import Loop from '../components/Loop.astro';
 import { projects, tr, isToAdd, type Lang, type Project } from '../data/projects';
 import { link, depthOf, asset } from '../lib/link';
 import { t } from '../i18n/ui';
@@ -52,13 +53,23 @@ const tryIt = es ? 'Pruébalo aquí' : 'Try it here';
               {p.figures?.[i]?.slides && (
                 <Slides slides={p.figures[i].slides!} ratio={p.figures[i].ratio} caption={p.figures[i].caption} lang={lang} />
               )}
+              {p.figures?.[i]?.youtube && (
+                <Loop youtube={p.figures[i].youtube!} rate={p.figures[i].rate} src={p.figures[i].src} ratio={p.figures[i].ratio} alt={p.figures[i].alt} caption={p.figures[i].caption} lang={lang} />
+              )}
+              {p.figures?.[i]?.stills && (
+                <div class="fig-pair stills">
+                  {p.figures[i].stills!.map(st => (
+                    <figure><Ph ratio={st.ratio} label="" src={st.src} alt={tr(st.alt, lang)} class="shot" /><figcaption class="cap">{tr(st.caption, lang)}</figcaption></figure>
+                  ))}
+                </div>
+              )}
               {p.figures?.[i]?.embed && (
                 <figure>
                   <Embed url={p.figures[i].embed!} title={tr(p.figures[i].alt, lang)} label={tryIt} ratio={p.figures[i].ratio} mratio={p.figures[i].mratio} src={p.figures[i].src} msrc={p.figures[i].msrc} />
                   <figcaption class="cap">{tr(p.figures[i].caption, lang)}</figcaption>
                 </figure>
               )}
-              {p.figures?.[i] && !p.figures[i].slides && !p.figures[i].embed && (
+              {p.figures?.[i] && !p.figures[i].slides && !p.figures[i].embed && !p.figures[i].youtube && (
                 <figure><Ph ratio={p.figures[i].ratio} label={`Fig. ${i + 1}`} src={p.figures[i].src} alt={tr(p.figures[i].alt, lang)} class={p.figures[i].shot ? 'shot' : undefined} /><figcaption class="cap">{tr(p.figures[i].caption, lang)}</figcaption></figure>
               )}
             </>

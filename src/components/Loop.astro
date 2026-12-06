@@ -1,0 +1,101 @@
+---
+// Silent looping video from YouTube. Our poster shows until the video is
+// playing, then the player fades in over it. It loads only when the figure
+// comes near the screen, plays muted at `rate` (YouTube allows up to 2×),
+// loops, and pauses while off screen. The player is taller than the frame so
+// YouTube's title bar falls in the cropped letterbox, and it takes no pointer
+// events, so no hover overlays. With reduced motion nothing plays until the
+// Play button is pressed.
+import { asset } from '../lib/link';
+import { tr, type Lang, type T } from '../data/projects';
+
+interface Props { youtube: string; rate?: number; src?: string; ratio: string; alt: T; caption: T; lang: Lang }
+const { youtube, rate = 1, src, ratio, alt, caption, lang } = Astro.props;
+const es = lang === 'es';
+---
+<figure class="loop" data-yt={youtube} data-rate={rate} data-title={tr(alt, lang)}>
+  <div class="loop-frame" style={`aspect-ratio:${ratio}`}>
+    {src && <img src={asset(src)} alt={tr(alt, lang)} loading="lazy" decoding="async" />}
+    <div class="loop-slot"></div>
+  </div>
+  <figcaption class="cap loop-cap">
+    <button type="button" class="loop-toggle" data-play={es ? 'Reproducir' : 'Play'} data-pause={es ? 'Pausa' : 'Pause'}>{es ? 'Pausa' : 'Pause'}</button>
+    <span>{tr(caption, lang)}</span>
+  </figcaption>
+</figure>
+
+<script>
+  declare global { interface Window { YT?: any; onYouTubeIframeAPIReady?: () => void } }
+
+  let api: Promise<any> | null = null;
+  const loadApi = () => api ??= new Promise(resolve => {
+    if (window.YT?.Player) return resolve(window.YT);
+    const prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => { prev?.(); resolve(window.YT); };
+    const s = document.createElement('script');
+    s.src = 'https://www.youtube.com/iframe_api';
+    document.head.append(s);
+  });
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLElement>('figure.loop[data-yt]').forEach(fig => {
+    const frame = fig.querySelector<HTMLElement>('.loop-frame')!;
+    const slot = fig.querySelector<HTMLElement>('.loop-slot')!;
+    const btn = fig.querySelector<HTMLButtonElement>('.loop-toggle')!;
+    const id = fig.dataset.yt!;
+    const rate = Number(fig.dataset.rate) || 1;
+    let player: any = null, ready = false, wanted = !reduce, inView = false;
+
+    const label = () => { btn.textContent = (wanted ? btn.dataset.pause : btn.dataset.play) ?? ''; };
+    const sync = () => {
+      if (!ready) return;
+      if (wanted && inView) player.playVideo(); else player.pauseVideo();
+    };
+    const start = () => {
+      if (player) return;
+      player = true;
+      loadApi().then(YT => {
+        player = new YT.Player(slot, {
+          host: 'https://www.youtube-nocookie.com',
+          videoId: id,
+          playerVars: { autoplay: 1, mute: 1, controls: 0, rel: 0, playsinline: 1, iv_load_policy: 3, disablekb: 1, fs: 0, cc_load_policy: 0, loop: 1, playlist: id },
+          events: {
+            onReady: (e: any) => {
+              const f: HTMLIFrameElement = e.target.getIframe();
+              f.title = fig.dataset.title ?? '';
+              f.tabIndex = -1;
+              e.target.mute();
+              e.target.setPlaybackRate(rate);
+              ready = true;
+              sync();
+            },
+            onStateChange: (e: any) => {
+              if (e.data === YT.PlayerState.PLAYING) {
+                if (e.target.getPlaybackRate() !== rate) e.target.setPlaybackRate(rate);
+                frame.classList.add('on');
+              } else if (e.data === YT.PlayerState.ENDED) {
+                e.target.seekTo(0);
+                e.target.playVideo();
+              }
+            },
+          },
+        });
+      });
+    };
+
+    new IntersectionObserver(([en]) => {
+      inView = en.isIntersecting;
+      if (inView && wanted) start();
+      sync();
+    }, { rootMargin: '200px 0px' }).observe(frame);
+
+    btn.addEventListener('click', () => {
+      wanted = !wanted;
+      label();
+      if (wanted) start();
+      sync();
+    });
+    label();
+  });
+</script>
