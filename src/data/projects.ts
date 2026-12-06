@@ -660,5 +660,5 @@ export const toCheck: string[] = [
   'Tate Modern: degree name. The dissertation cover says "MSc Built Environment, Spatial Design: Architecture and Cities"; Greg calls it MSc Space Syntax',
   'Voto Nacional: team list (entry, not a winner)',
   'Jilin: open the March 2017 alignment report (over 10 MB, not readable by the Drive connector) and export the land value per route map',
-  'ASOS: only one VR research photo found in Drive (20 Dec 2018); more? And are the people in it happy to appear?',
+  'ASOS: only one VR research photo found in Drive (20 Dec 2018); are there more?',
 ];
