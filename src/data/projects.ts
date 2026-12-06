@@ -362,6 +362,74 @@ const raw: Project[] = [
     },
   },
   {
+    slug: 'roundabouts', order: 58, tier: 'grid', ratio: '460 / 448', tint: '#eff0ee', year: '2022',
+    title: { en: 'Roundabout simplification: one junction, one node (Google Summer of Code 2022)', es: 'Simplificación de glorietas: un cruce, un nodo (Google Summer of Code 2022)' },
+    category: { en: 'Open source', es: 'Código abierto' },
+    // Sources: pysal/momepy PRs #371, #392, #396, #465, #727, #777; gregmaya/gsoc2022_network_simpl README.
+    // Figures are the 2022 notebook outputs (small originals: kept at native size). Unused: fig1 (input network), flowchart_2.
+    cover: {
+      src: 'images/roundabouts/chamberi-network.webp',
+      alt: { en: 'The street network of Chamberí, Madrid, in black, with the original roundabout geometry showing in red where it was simplified', es: 'La red de calles de Chamberí, Madrid, en negro, con la geometría original de las glorietas en rojo donde se simplificó' },
+    },
+    figures: [
+      { src: 'images/roundabouts/seven-roundabouts.webp', ratio: '1379 / 394',
+        alt: { en: 'Seven close-ups of roundabouts: the original ring and its approaches in red, the simplified lines meeting at a single centre point in black', es: 'Siete detalles de glorietas: el anillo original y sus accesos en rojo, las líneas simplificadas que se encuentran en un único punto central en negro' },
+        caption: { en: 'The seven roundabouts simplified in Chamberí with the default settings. Red is the original geometry; black is the result, every approach extended to one centre point.', es: 'Las siete glorietas simplificadas en Chamberí con los parámetros por defecto. En rojo, la geometría original; en negro, el resultado, con cada acceso prolongado hasta un único punto central.' } },
+      { src: 'images/roundabouts/circular-compactness.webp', ratio: '1070 / 465',
+        alt: { en: 'Two maps of the polygons between streets: left coloured by circular compactness from pink to green; right in grey with the few polygons above the threshold in green', es: 'Dos mapas de los polígonos entre calles: a la izquierda coloreados por compacidad circular de rosa a verde; a la derecha en gris, con los pocos polígonos por encima del umbral en verde' },
+        caption: { en: 'Left: every space enclosed by streets, coloured by circular compactness. Right: the few above the 0.7 threshold, which become candidate roundabouts.', es: 'Izquierda: cada espacio cerrado por calles, coloreado por compacidad circular. Derecha: los pocos que superan el umbral de 0,7 y pasan a ser glorietas candidatas.' } },
+      { src: 'images/roundabouts/false-negatives.webp', ratio: '959 / 371',
+        alt: { en: 'Two close-ups: a roundabout cut through by a road and split into several polygons, and a roundabout whose polygon scores 0.676, just under the threshold', es: 'Dos detalles: una glorieta atravesada por una calle y partida en varios polígonos, y otra cuyo polígono puntúa 0,676, justo por debajo del umbral' },
+        caption: { en: 'Two roundabouts it missed. Left, a road runs straight through it and splits it into three polygons. Right, it scores 0.676, just under the threshold.', es: 'Dos glorietas que no detectó. A la izquierda, una calle la atraviesa y la parte en tres polígonos. A la derecha, puntúa 0,676, justo por debajo del umbral.' } },
+      { src: 'images/roundabouts/flowchart-junctions.webp', ratio: '1024 / 768',
+        alt: { en: 'Flowchart: from polygonised edges, roundabout simplification (merged) feeds single, grouped and two-sided junction simplifications, marked as under development or suggested', es: 'Diagrama de flujo: a partir de las calles poligonizadas, la simplificación de glorietas (integrada) alimenta las simplificaciones de cruces simples, agrupados y de dos lados, marcadas como en desarrollo o sugeridas' },
+        caption: { en: 'The plan I left at the end of the summer. Green was merged into momepy, yellow was in draft, orange was suggested.', es: 'El plan que dejé al final del verano. En verde, lo integrado en momepy; en amarillo, lo que estaba en borrador; en naranja, lo sugerido.' } },
+    ],
+    info: [
+      [{ en: 'Links', es: 'Enlaces' }, [
+        { label: { en: 'Notebook', es: 'Cuaderno' }, url: 'https://github.com/pysal/momepy/blob/a7ba4a2/docs/user_guide/preprocessing/roundabout_simplification.ipynb' },
+        { label: { en: 'Pull request', es: 'Pull request' }, url: 'https://github.com/pysal/momepy/pull/371' },
+        { label: { en: 'GSoC repo', es: 'Repo GSoC' }, url: 'https://github.com/gregmaya/gsoc2022_network_simpl' },
+        { label: 'neatnet', url: 'https://uscuni.org/neatnet' },
+      ]],
+      [{ en: 'Programme', es: 'Programa' }, 'Google Summer of Code 2022, PySAL'],
+      [{ en: 'Library', es: 'Librería' }, 'momepy'],
+      [{ en: 'Mentors', es: 'Mentores' }, 'Martin Fleischmann, James Gaboardi, Andres Morfin Veytia'],
+      [{ en: 'Stack', es: 'Tecnología' }, 'Python · GeoPandas · Shapely · momepy · OSMnx'],
+      [{ en: 'Merged', es: 'Integrado' }, { en: 'September 2022', es: 'Septiembre de 2022' }],
+      [{ en: 'Status', es: 'Estado' }, { en: 'Deprecated in December 2025 and removed in October 2026, superseded by neatnet', es: 'Obsoleta desde diciembre de 2025 y retirada en octubre de 2026, sustituida por neatnet' }],
+    ],
+    body: {
+      standfirst: {
+        en: 'Street data is drawn for traffic. A roundabout arrives as a ring of four or more nodes when, for the shape of a city, it is one junction, and that skews any measure built on topology, from centrality to node density. In the summer of 2022 I wrote a function for momepy, the Python library for urban morphology, that turns each roundabout back into a single node.',
+        es: 'Los datos de calles se dibujan pensando en el tráfico. Una glorieta llega como un anillo de cuatro o más nodos cuando, para la forma de la ciudad, es un solo cruce, y eso sesga cualquier medida basada en la topología, de la centralidad a la densidad de nodos. En el verano de 2022 escribí una función para momepy, la librería de Python para morfología urbana, que devuelve cada glorieta a un único nodo.',
+      },
+      sections: [
+        { h: { en: 'How it works', es: 'Cómo funciona' }, p: [
+          { en: 'The method uses geometry alone, so it works on any source once the network is topologically clean and in a projected coordinate system. The streets are polygonised into the spaces they enclose. Roundabouts enclose small, round spaces, so polygons scoring above a circular compactness threshold become candidates. Each candidate gets a centre point, the streets arriving at it are found and extended to that point, and the ring is dropped. Small triangular islands at the approaches can be absorbed into the same junction.',
+            es: 'El método solo usa geometría, así que funciona con cualquier fuente siempre que la red esté topológicamente limpia y en un sistema de coordenadas proyectado. Las calles se poligonizan en los espacios que encierran. Las glorietas encierran espacios pequeños y redondos, así que los polígonos que superan un umbral de compacidad circular pasan a ser candidatos. Cada candidato recibe un punto central, se buscan las calles que llegan a él y se prolongan hasta ese punto, y el anillo desaparece. Las pequeñas isletas triangulares de los accesos pueden sumarse al mismo cruce.' },
+          { en: 'The example notebook runs it on the drivable streets of Chamberí in Madrid, downloaded from OpenStreetMap. With the defaults it simplifies seven roundabouts, most of them together with their incoming streets.',
+            es: 'El cuaderno de ejemplo lo aplica a las calles para coches de Chamberí, en Madrid, descargadas de OpenStreetMap. Con los parámetros por defecto simplifica siete glorietas, la mayoría junto con las calles que llegan a ellas.' },
+        ] },
+        { h: { en: 'Choosing what counts as round', es: 'Decidir qué cuenta como redondo' }, p: [
+          { en: 'Everything hangs on one number. Circular compactness compares a polygon\'s area with that of the smallest circle around it, so a perfect circle scores 1. The default threshold is 0.7, and in a dense grid like Chamberí very few spaces get anywhere near it.',
+            es: 'Todo depende de un número. La compacidad circular compara el área de un polígono con la del círculo más pequeño que lo contiene, así que un círculo perfecto puntúa 1. El umbral por defecto es 0,7, y en una trama densa como la de Chamberí muy pocos espacios se acercan.' },
+        ] },
+        { h: { en: 'Where it fails', es: 'Dónde falla' }, p: [
+          { en: 'I wrote up the misses in the notebook as well. Some roundabouts are crossed by another road, which splits them into several polygons, none of them round. Others are simply not round enough: one in Chamberí scores 0.676. Lowering the threshold to 0.65 catches 13 instead of seven but lets in false positives, so the notebook leaves the trade-off to the user and says so.',
+            es: 'En el cuaderno documenté también los fallos. Algunas glorietas las cruza otra calle, que las parte en varios polígonos, ninguno redondo. Otras sencillamente no son lo bastante redondas: una en Chamberí puntúa 0,676. Bajar el umbral a 0,65 detecta 13 en vez de siete, pero deja pasar falsos positivos, así que el cuaderno deja el equilibrio en manos del usuario y lo dice.' },
+        ] },
+        { h: { en: 'After the summer', es: 'Después del verano' }, p: [
+          { en: 'Roundabouts were the first case of a larger problem: complex junctions, dual carriageways and parallel streets that traffic data draws as several lines. I left a flowchart of the next steps and two draft pull requests with helper functions for single and grouped junctions, which were closed without merging. The mentors had made room for a second student on what was planned as a one-person project, and I worked alongside Gabriel Agostini, who was taking a network-based approach to the same problem.',
+            es: 'Las glorietas eran el primer caso de un problema mayor: cruces complejos, calzadas dobles y calles paralelas que los datos de tráfico dibujan como varias líneas. Dejé un diagrama de los pasos siguientes y dos pull requests en borrador con funciones auxiliares para cruces simples y agrupados, que se cerraron sin integrarse. Los mentores habían hecho sitio a un segundo estudiante en lo que se planteó como un proyecto para una persona, y trabajé junto a Gabriel Agostini, que abordaba el mismo problema desde la red.' },
+          { en: 'The problem has since been solved properly. neatnet, developed by Martin Fleischmann\'s team at Charles University with partners in Copenhagen and at Oak Ridge, simplifies roundabouts, dual carriageways and similar geometry together while keeping the network continuous. In December 2025 momepy marked my function as superseded by it, and removed it in October 2026.',
+            es: 'Desde entonces el problema se ha resuelto como es debido. neatnet, desarrollado por el equipo de Martin Fleischmann en la Universidad Carolina con socios en Copenhague y Oak Ridge, simplifica glorietas, calzadas dobles y geometrías parecidas a la vez, manteniendo la continuidad de la red. En diciembre de 2025 momepy marcó mi función como sustituida por neatnet, y la retiró en octubre de 2026.' },
+        ] },
+      ],
+      source: { label: { en: 'Read the notebook', es: 'Ver el cuaderno' }, url: 'https://github.com/pysal/momepy/blob/a7ba4a2/docs/user_guide/preprocessing/roundabout_simplification.ipynb' },
+    },
+  },
+  {
     slug: 'global-expression-map', order: 60, tier: 'grid', ratio: '16 / 10', tint: '#f0eff3', year: '',
     title: { en: 'Global Expression Report world map', es: 'Mapa mundial del Global Expression Report' },
     category: { en: 'Data visualisation', es: 'Visualización de datos' },
@@ -490,7 +558,6 @@ export const longlist: LongEntry[] = [
   { title: 'Tableau pipelines for 120+ post-sales managers', period: '2021–', org: 'Accenture (end client JLR)', candidate: 'more', source: 'CV profile', material: 'Likely confidential' },
   // Personal, open source, writing, talks
   { title: 'OpenMapping (Space Syntax open source)', period: 'To confirm', org: 'Open source', candidate: 'more', source: 'CV profile', material: 'GitHub repo' },
-  { title: 'Roundabout simplification for street networks (Google Summer of Code 2022, momepy, mentored by Martin Fleischmann)', period: 'Jul–Sep 2022', org: 'Open source (PySAL / momepy)', candidate: 'grid', source: 'Greg, 6 Dec 2026 + GitHub', material: 'momepy PR #371 (roundabout_simplification, merged 9 Sep 2022) and #392 (example notebook, merged 14 Sep 2022); drafts #396, #465; repo gregmaya/gsoc2022_network_simpl (README, flowcharts). Deprecated in momepy (PR #696, 2025) as the street simplification work moved to neatnet. Notebook figures and flowcharts staged in ../portfolio-material/roundabouts' },
   { title: 'momepy contributions', period: 'To confirm', org: 'Open source', candidate: 'more', source: 'CV profile', material: 'GitHub' },
   { title: 'Exploring Salmona (isovists.org, Salmona Fellowship)', period: '2019–2020', org: 'British Council', candidate: 'more', source: 'Old site (articles)', material: 'Published article online' },
   { title: 'Talk: "Introducción a Space Syntax y la Topología Espacial", FADU, Universidad Nacional del Litoral', period: 'June 2023', org: 'FADU-UNL', candidate: 'more', source: 'Old site (talks) + Website index sheet', material: 'Include (decided 6 Dec 2026). Video: https://www.youtube.com/watch?v=1yZJfC19vVY (FADU-UNL postgraduate channel). Long: link to key moments if possible' },

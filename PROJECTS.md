@@ -2,7 +2,7 @@
 
 Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not this one.
 
-## Live on the site (14)
+## Live on the site (15)
 
 | Order | Tier | Title | Year |
 | --- | --- | --- | --- |
@@ -13,6 +13,7 @@ Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not
 | 50 | grid | Bogotá Atlas: an open population model and viewer | 2026 |
 | 55 | grid | J-Graph: justified graphs for buildings, places and networks | 2019– |
 | 57 | grid | Sense of place at Tate Modern: measuring where a building speaks for itself | 2016 |
+| 58 | grid | Roundabout simplification: one junction, one node (Google Summer of Code 2022) | 2022 |
 | 60 | grid | Global Expression Report world map | To confirm |
 | 70 | grid | From weekly to under an hour: rebuilding a delivery pipeline | 2021– |
 | 80 | more | Occupancy analytics across 46,000 m² of offices | 2018–2021 |
@@ -21,7 +22,7 @@ Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not
 | 110 | more | La configuración espacial: el valor agregado de la arquitectura | 2018 |
 | 120 | more | La arquitectura mnemosénica de Salmona | 2015 |
 
-## Longlist, not published (30)
+## Longlist, not published (29)
 
 | Candidate slot | Title | Period | Organisation | Material | Found in |
 | --- | --- | --- | --- | --- | --- |
@@ -49,7 +50,6 @@ Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not
 | more | PMST: citywide population interpolation for commuting plans | 2025– | EDIM / consultancies | Maps | CV profile |
 | more | Tableau pipelines for 120+ post-sales managers | 2021– | Accenture (end client JLR) | Likely confidential | CV profile |
 | more | OpenMapping (Space Syntax open source) | To confirm | Open source | GitHub repo | CV profile |
-| grid | Roundabout simplification for street networks (Google Summer of Code 2022, momepy, mentored by Martin Fleischmann) | Jul–Sep 2022 | Open source (PySAL / momepy) | momepy PR #371 (roundabout_simplification, merged 9 Sep 2022) and #392 (example notebook, merged 14 Sep 2022); drafts #396, #465; repo gregmaya/gsoc2022_network_simpl (README, flowcharts). Deprecated in momepy (PR #696, 2025) as the street simplification work moved to neatnet. Notebook figures and flowcharts staged in ../portfolio-material/roundabouts | Greg, 6 Dec 2026 + GitHub |
 | more | momepy contributions | To confirm | Open source | GitHub | CV profile |
 | more | Exploring Salmona (isovists.org, Salmona Fellowship) | 2019–2020 | British Council | Published article online | Old site (articles) |
 | more | Talk: "Introducción a Space Syntax y la Topología Espacial", FADU, Universidad Nacional del Litoral | June 2023 | FADU-UNL | Include (decided 6 Dec 2026). Video: https://www.youtube.com/watch?v=1yZJfC19vVY (FADU-UNL postgraduate channel). Long: link to key moments if possible | Old site (talks) + Website index sheet |
