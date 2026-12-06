@@ -29,7 +29,9 @@ const tryIt = es ? 'Pruébalo aquí' : 'Try it here';
         <tbody>
           {p.info.map(([k, v]) => (
             <tr><th scope="row">{tr(k, lang)}</th>{Array.isArray(v)
-              ? <td class="links">{v.map((l, n) => <>{n > 0 && <span class="sep"> · </span>}<a href={l.url}>{tr(l.label, lang)} ↗</a></>)}</td>
+              ? <td class="links">{v.map((l, n) => <>{n > 0 && <span class="sep"> · </span>}{/^https?:/.test(l.url)
+                  ? <a href={l.url}>{tr(l.label, lang)} ↗</a>
+                  : <a href={link(l.url, lang, depth)}>{tr(l.label, lang)} →</a>}</>)}</td>
               : <td class:list={{ ghost: isToAdd(v) }}>{tr(v, lang)}</td>}</tr>
           ))}
         </tbody>

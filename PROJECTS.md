@@ -2,7 +2,7 @@
 
 Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not this one.
 
-## Live on the site (13)
+## Live on the site (14)
 
 | Order | Tier | Title | Year |
 | --- | --- | --- | --- |
@@ -12,6 +12,7 @@ Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not
 | 40 | grid | City Reports: Melilla, Freetown, Cape Town | 2026 |
 | 50 | grid | Bogotá Atlas: an open population model and viewer | 2026 |
 | 55 | grid | J-Graph: justified graphs for buildings, places and networks | 2019– |
+| 57 | grid | Sense of place at Tate Modern: measuring where a building speaks for itself | 2016 |
 | 60 | grid | Global Expression Report world map | To confirm |
 | 70 | grid | From weekly to under an hour: rebuilding a delivery pipeline | 2021– |
 | 80 | more | Occupancy analytics across 46,000 m² of offices | 2018–2021 |
@@ -20,7 +21,7 @@ Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not
 | 110 | more | La configuración espacial: el valor agregado de la arquitectura | 2018 |
 | 120 | more | La arquitectura mnemosénica de Salmona | 2015 |
 
-## Longlist, not published (31)
+## Longlist, not published (30)
 
 | Candidate slot | Title | Period | Organisation | Material | Found in |
 | --- | --- | --- | --- | --- | --- |
@@ -34,12 +35,11 @@ Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not
 | top | Blackfriars foreshore: pedestrian agent-based model (client Thames Tideway, with TfL) | 2018 | Space Syntax | Drive folder is empty. Figures exist only inside Portfolio_GMP.pdf (low resolution); need originals | CV profile + old portfolio PDF (2 pages) |
 | top | UK national multimodal connectivity model | 2016–2018 | Space Syntax | Network maps | CV profile |
 | top | Jilin monorail: line alignment, land value per route, and four station squares (one commission, two stages) | 2016–2017 | Space Syntax | Show the design and the analysis. Have: Dadongmen square plan (day, night), station renders, workshop photos (staged in ../portfolio-material/jilin). Want: the land value map comparing two line routes, probably in 2445_Jilin_Metro_Line_Alignment_Assessment_Report_20170305.pptx (Drive, over 10 MB, open by hand). Squares: 2466_Jilin_Metro_Public_Squares_Report_13072017.pptx | CV profile + old portfolio PDF + Drive WEBSITE Greg |
-| more | Paddington wayfinding competition ("Vibrant Paths", Stage 2) | June 2019 | Competition team (to confirm) | Stage 2 PDF credits Maria Rugeles, Dino Zhao, Yaatzil Ceballos, not Greg. Publish only if Greg's role is clear | Drive WEBSITE Greg |
+| more | Paddington wayfinding competition ("Vibrant Paths", Stage 2) | June 2019 | Competition team (to confirm) | An entry Greg collaborated on; not a winner. Stage 2 PDF credits Maria Rugeles, Dino Zhao, Yaatzil Ceballos. Describe Greg's part before publishing | Drive WEBSITE Greg |
 | more | Bogotá early diagnosis | 2016–2017 | Self-initiated | Do not publish (decided 6 Dec 2026) | Old portfolio PDF + old site |
-| grid | Voto Nacional / Bronx masterplan, ideas competition: Greg led the data and spatial analysis for MOBO Architects | 2016 | With MOBO Architects (always credit them) | Lead with the analysis, not the renders: accessibility maps (pedestrian, vehicular, existing), visual integration (VGA), topological steps from the Bronx, isovists. Also 3 final boards and 14 renders for context. Result of the competition and team list to confirm | Drive WEBSITE Greg + old portfolio PDF |
-| grid | Sense of place at Tate Modern (MSc dissertation; no relation to the company SENSE) | 2016 | MSc Space Syntax (institution to confirm) | Rich: dissertation PDF, 70-slide deck, ~60 figures (VGA, intelligibility buffer, intervisibility J-graphs, observation density maps). Lead with the experimental data methods. Link both ways with the J-Graph page: the intervisibility J-graphs here are the origin of the tool's visual connectivity | Drive WEBSITE Greg |
-| grid | Southbank Centre back-of-house workplace | 2019 | SENSE | Full client deck, Greg's own 6-block web draft (CONFIGURACION INTERNA), Gephi team networks, block plan. Tie to the BRU and SENSE measurement work. Client permission to check | Old site (commented out) + Drive WEBSITE Greg |
-| grid | ASOS Studios: relocation options and studio connectivity | Jan 2019 | SENSE | Board deck (5 options, area schedules), studio network PDFs (current vs ideal), Appendix 1 "detailed connectivity" diagram showing J-graph and depth thinking (staged in ../portfolio-material/asos). VR research photos: Greg has them, not in Drive. Client permission to check | Old site (commented out) + Drive WEBSITE Greg |
+| grid | Voto Nacional / Bronx masterplan, ideas competition: Greg led the data and spatial analysis for MOBO Architects | 2016 | With MOBO Architects (always credit them) | Lead with the analysis, not the renders: accessibility maps (pedestrian, vehicular, existing), visual integration (VGA), topological steps from the Bronx, isovists. Also 3 final boards and 14 renders for context. Not a winning entry (Greg collaborated on it, like Paddington). Team list to confirm | Drive WEBSITE Greg + old portfolio PDF |
+| grid | Southbank Centre back-of-house workplace | 2019 | SENSE | Full client deck, Greg's own 6-block web draft (CONFIGURACION INTERNA), Gephi team networks, block plan. Tie to the BRU and SENSE measurement work | Old site (commented out) + Drive WEBSITE Greg |
+| grid | ASOS Studios: relocation options and studio connectivity | Jan 2019 | SENSE | Board deck (5 options, area schedules), studio network PDFs (current vs ideal), Appendix 1 "detailed connectivity" diagram showing J-graph and depth thinking (staged in ../portfolio-material/asos). VR research photo (20 Dec 2018, Drive ASOS folder) staged as ../portfolio-material/asos/vr-test-2018-12-20.jpg; it shows people, so check they are happy to appear | Old site (commented out) + Drive WEBSITE Greg |
 | more | Legal & General Real Assets workspace review | Apr–Jun 2019 | SENSE | Two complete decks, 8 site photos. Lower priority: Southbank and ASOS show the same method better. Decks name client staff: never publish those | Old site (commented out) + Drive WEBSITE Greg |
 | grid | Building Research Unit (BRU): measurement-driven workplace research | To confirm | SENSE | Stub text only. Images from the Wenlock Road desk-preference study (Dec 2019) can support it; that study is not published on its own (decided 6 Dec 2026) | Old site (stub page + index sheet "BRU pipeline @ sense_") |
 | top | Healthy Transport: street segments scored by health outcomes | ongoing | Independent R&D | Live prototype screenshots | CV profile |
@@ -63,9 +63,8 @@ Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not
 - Portrait (avatar_nfi): photographer credit
 - J-Graph: workshop photos: photographer credit, and which workshop each is from (7 Sept, CCU Rogelio Salmona; 1 Oct, MAMBO)
 - J-Graph: Casa Río Frío plan (credited in the embed to Fundación Rogelio Salmona): permission to show it
-- SENSE work (Southbank, ASOS, L&G): the client decks carry the Spacelab brand. How should Spacelab be credited next to SENSE?
-- Tate Modern dissertation: institution and degree name as they should appear
-- Voto Nacional: competition result, team list, MOBO permission to show renders
+- SENSE work (Southbank, ASOS, L&G): exact credit line for SENSE and Spacelab (both part of The LAB)
+- Tate Modern: degree name. The dissertation cover says "MSc Built Environment, Spatial Design: Architecture and Cities"; Greg calls it MSc Space Syntax
+- Voto Nacional: team list (entry, not a winner)
 - Jilin: open the March 2017 alignment report (over 10 MB, not readable by the Drive connector) and export the land value per route map
-- ASOS: VR research photos (Greg has them, outside Drive)
-- Permissions to publish client work: Spacelab/SENSE (Southbank, ASOS) and Space Syntax (Jilin, Blackfriars)
+- ASOS: only one VR research photo found in Drive (20 Dec 2018); more? And are the people in it happy to appear?
