@@ -13,7 +13,7 @@ Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not
 | 50 | grid | Bogotá Atlas: an open population model and viewer | 2026 |
 | 55 | grid | J-Graph: justified graphs for buildings, places and networks | 2019– |
 | 57 | grid | Sense of place at Tate Modern: measuring where a building speaks for itself | 2016 |
-| 58 | grid | Roundabout simplification: one junction, one node (Google Summer of Code 2022) | 2022 |
+| 58 | more | Roundabout simplification: one junction, one node (Google Summer of Code 2022) | 2022 |
 | 60 | grid | Global Expression Report world map | To confirm |
 | 70 | grid | From weekly to under an hour: rebuilding a delivery pipeline | 2021– |
 | 80 | more | Occupancy analytics across 46,000 m² of offices | 2018–2021 |

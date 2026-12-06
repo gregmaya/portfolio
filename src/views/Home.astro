@@ -65,7 +65,7 @@ const quads = ['q1', 'q2', 'q3', 'q4'];
       {more.map(p => (
         <li>
           <a href={href(p.slug)}>
-            <Ph ratio="1 / 1" label="Thumb" vt={`cover-${p.slug}`} src={p.cover?.src} alt="" />
+            <Ph ratio="1 / 1" label="Thumb" vt={`cover-${p.slug}`} src={p.thumb ?? p.cover?.src} alt="" />
             <span class="t">{tr(p.title, lang)}</span>
             <span class="m">{meta(p)}</span>
           </a>
