@@ -8,6 +8,9 @@ export type Tier = 'featured' | 'grid' | 'more';
 type T = string | { en: string; es: string };
 
 export interface Slide { src: string; alt: T; caption: T }
+// An info cell is text, or one or more links (shown as `label ↗`, separated by ·).
+export interface InfoLink { label: T; url: string }
+type Cell = T | InfoLink[];
 
 export interface Project {
   slug: string;
@@ -16,7 +19,7 @@ export interface Project {
   title: T;
   category: T;
   year: string;
-  info: [T, T][];  // each project defines its own rows
+  info: [T, Cell][];  // each project defines its own rows
   ratio: string;   // placeholder cover aspect ratio
   tint: string;    // pale page tint
   // `embed` makes the cover a live tool that loads on click (the home card keeps `src`); `mratio`/`msrc` for phones.
@@ -215,12 +218,12 @@ const raw: Project[] = [
       alt: { en: 'J-Graph: the justified graph of Casa Río Frío, coloured by integration, with the plan beside it. Pick any space to stand in and the graph rearranges around it.', es: 'J-Graph: el grafo justificado de la Casa Río Frío, coloreado por integración, con el plano al lado. Elige cualquier espacio como punto de partida y el grafo se reordena a su alrededor.' },
     },
     // The tool first, then its range, then the checks; the 2019 workshops close as the origin story.
-    // Fig. 1 = free slot (to choose); Fig. 2 = Europe sample; Fig. 3 = space types animation (after the checks); Fig. 4 = workshop photo; pair = the two posters.
+    // Fig. 1 = scenario comparison; Fig. 2 = Europe sample; Fig. 3 = space types animation (after the checks); Fig. 4 = workshop photo; pair = the two posters.
     // Spare: images/j-graph/workshop-2019-b.webp (second workshop photo, darker).
     figures: [
-      { ratio: '16 / 10',
-        alt: { en: 'To add', es: 'Por añadir' },
-        caption: { en: 'To add.', es: 'Por añadir.' } },
+      { src: 'images/j-graph/scenario-comparison.webp', ratio: '1382 / 492', shot: true,
+        alt: { en: 'Two J-graphs of a flat side by side, Base and Option 2, with a summary table comparing their measures', es: 'Dos grafos justificados de una vivienda lado a lado, Base y Opción 2, con una tabla que compara sus medidas' },
+        caption: { en: 'Two versions of a flat compared. Option 2 adds a space between the entrance and the living room and links some of the rooms to each other: dead ends (type A) fall from 75% to 33% of the spaces, rings appear (types C and D), and mean integration drops from 1.454 to 1.043.', es: 'Dos versiones de una vivienda comparadas. La Opción 2 añade un espacio entre la entrada y el salón y conecta algunas estancias entre sí: los fondos de saco (tipo A) bajan del 75 % al 33 % de los espacios, aparecen anillos (tipos C y D) y la integración media baja de 1,454 a 1,043.' } },
       { src: 'images/j-graph/europe-land-borders.webp', ratio: '1410 / 580', shot: true,
         alt: { en: 'J-Graph with the countries of Europe on a map, linked by land borders, and their justified graph from Germany coloured by integration', es: 'J-Graph con los países de Europa sobre un mapa, unidos por fronteras terrestres, y su grafo justificado desde Alemania coloreado por integración' },
         caption: { en: "Europe's countries by land border, hung from Germany. Every country you can reach overland is within five borders; the islands fall outside the graph, with sea crossings drawn as dotted visual links. Map data: Natural Earth.", es: 'Los países de Europa por frontera terrestre, colgados desde Alemania. Todo país al que se llega por tierra está a cinco fronteras o menos; las islas quedan fuera del grafo y los cruces por mar se dibujan como enlaces visuales punteados. Datos: Natural Earth.' } },
@@ -240,6 +243,11 @@ const raw: Project[] = [
         caption: { en: 'MAMBO, Bogotá, 1 October 2019.', es: 'MAMBO, Bogotá, 1 de octubre de 2019.' } },
     ],
     info: [
+      [{ en: 'Links', es: 'Enlaces' }, [
+        { label: { en: 'Open the tool', es: 'Abrir la herramienta' }, url: 'https://gregmaya.github.io/J-Graph/' },
+        { label: { en: 'Notebook (Colab)', es: 'Cuaderno (Colab)' }, url: 'https://colab.research.google.com/github/gregmaya/J-Graph/blob/main/notebooks/jgraph_walkthrough.ipynb' },
+        { label: { en: 'Code', es: 'Código' }, url: 'https://github.com/gregmaya/J-Graph' },
+      ]],
       [{ en: 'Type', es: 'Tipo' }, { en: 'Free, open-source web tool and Python library', es: 'Herramienta web libre y de código abierto, con librería de Python' }],
       [{ en: 'Samples', es: 'Ejemplos' }, { en: '66 in five categories: buildings, flats, territories, metro networks, social networks', es: '66 en cinco categorías: edificios, viviendas, territorios, redes de metro, redes sociales' }],
       [{ en: 'Measures', es: 'Medidas' }, { en: 'Depth, mean depth, RA, RRA, integration, space types A–D', es: 'Profundidad, profundidad media, RA, RRA, integración, tipos de espacio A–D' }],
