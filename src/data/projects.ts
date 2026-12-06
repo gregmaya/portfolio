@@ -215,7 +215,7 @@ const raw: Project[] = [
       alt: { en: 'J-Graph: the justified graph of Casa Río Frío, coloured by integration, with the plan beside it. Pick any space to stand in and the graph rearranges around it.', es: 'J-Graph: el grafo justificado de la Casa Río Frío, coloreado por integración, con el plano al lado. Elige cualquier espacio como punto de partida y el grafo se reordena a su alrededor.' },
     },
     // The tool first, then its range, then the checks; the 2019 workshops close as the origin story.
-    // Fig. 1 = free slot (to choose); Fig. 2 = Europe sample; (none after the checks); Fig. 3 = workshop photo; pair = the two posters.
+    // Fig. 1 = free slot (to choose); Fig. 2 = Europe sample; Fig. 3 = space types animation (after the checks); Fig. 4 = workshop photo; pair = the two posters.
     // Spare: images/j-graph/workshop-2019-b.webp (second workshop photo, darker).
     figures: [
       { ratio: '16 / 10',
@@ -224,7 +224,9 @@ const raw: Project[] = [
       { src: 'images/j-graph/europe-land-borders.webp', ratio: '1410 / 580', shot: true,
         alt: { en: 'J-Graph with the countries of Europe on a map, linked by land borders, and their justified graph from Germany coloured by integration', es: 'J-Graph con los países de Europa sobre un mapa, unidos por fronteras terrestres, y su grafo justificado desde Alemania coloreado por integración' },
         caption: { en: "Europe's countries by land border, hung from Germany. Every country you can reach overland is within five borders; the islands fall outside the graph, with sea crossings drawn as dotted visual links. Map data: Natural Earth.", es: 'Los países de Europa por frontera terrestre, colgados desde Alemania. Todo país al que se llega por tierra está a cinco fronteras o menos; las islas quedan fuera del grafo y los cruces por mar se dibujan como enlaces visuales punteados. Datos: Natural Earth.' } },
-      null,
+      { src: 'images/j-graph/space-types.webp', ratio: '800 / 340',
+        alt: { en: 'Animation building the four space types one after another: A, a dead end; B, a space leading to dead ends; C, a space on a ring; D, a space where rings meet', es: 'Animación que construye los cuatro tipos de espacio uno tras otro: A, un fondo de saco; B, un espacio que lleva a fondos de saco; C, un espacio en un anillo; D, un espacio donde se juntan anillos' },
+        caption: { en: 'The four space types (Hillier, 1996). A: a dead end. B: a space that leads only to dead ends. C: a space on a single ring. D: a space where rings meet.', es: 'Los cuatro tipos de espacio (Hillier, 1996). A: un fondo de saco. B: un espacio que solo lleva a fondos de saco. C: un espacio en un único anillo. D: un espacio donde se juntan anillos.' } },
       { src: 'images/j-graph/workshop-2019-a.webp', ratio: '4 / 3',
         alt: { en: 'Greg presenting a slide titled "How do you measure space?" to workshop participants', es: 'Greg presentando una diapositiva titulada «¿Cómo medir el espacio?» a los participantes del taller' },
         caption: { en: 'One of the 2019 workshops: how do you measure space?', es: 'Uno de los talleres de 2019: ¿cómo medir el espacio?' } },

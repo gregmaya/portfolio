@@ -1,17 +1,21 @@
 ---
-// A live tool that loads only on click: a poster (`src`, and `msrc` on phones) with a "Try it here" label.
-// The script in Project.astro swaps it for an iframe with the same box, classes and view-transition name.
+// A live tool that loads only on click: a poster (`src`, and `msrc` on phones) with a "Try it here" button.
+// The box is a plain div (a <button> as positioning context draws its overlay unreliably in some browsers);
+// the button covers the whole poster (click anywhere), and its label sits in normal flow inside it.
+// The script in Project.astro swaps the box for an iframe with the same classes, size and view-transition name.
 import { asset } from '../lib/link';
 interface Props { url: string; title: string; label: string; ratio: string; mratio?: string; src?: string; msrc?: string; vt?: string; class?: string }
 const { url, title, label, ratio, mratio, src, msrc, vt, class: cls } = Astro.props;
 const style = `--r:${ratio};--mr:${mratio ?? ratio};${vt ? `view-transition-name:${vt};` : ''}`;
 ---
-<button type="button" class:list={['embed', cls]} data-embed={url} data-title={title} style={style} aria-label={`${label}: ${title}`}>
+<div class:list={['embed', cls]} data-embed={url} data-title={title} style={style}>
   {src && (
     <picture>
       {msrc && <source media="(max-width: 680px)" srcset={asset(msrc)} />}
       <img src={asset(src)} alt="" loading="lazy" decoding="async" />
     </picture>
   )}
-  <span class="go" aria-hidden="true">{label}</span>
-</button>
+  <button type="button" class="go" aria-label={`${label}: ${title}`}>
+    <span class="cta" aria-hidden="true"><span class="dot"></span>{label} →</span>
+  </button>
+</div>

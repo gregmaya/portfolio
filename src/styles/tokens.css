@@ -7,6 +7,7 @@
   --ink: #141414;
   --muted: #6b6b6b;
   --rule: #d9d9d9;
+  --live: #e07a1f;   /* marker on a live-tool poster (J-Graph's origin orange) */
   --placeholder: #e6e6e6;
   --placeholder-ink: #9a9a9a;
   --screen-shadow: 0 1px 2px rgb(0 0 0 / .12), 0 8px 24px -6px rgb(0 0 0 / .28);   /* software screenshots only */
