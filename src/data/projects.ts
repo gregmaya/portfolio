@@ -255,7 +255,6 @@ const raw: Project[] = [
       [{ en: 'Stack', es: 'Tecnología' }, 'Svelte · TypeScript · SVG · Python · NetworkX'],
       [{ en: 'Licence', es: 'Licencia' }, 'MIT'],
       [{ en: 'Began', es: 'Inicio' }, { en: 'Salmona Fellowship workshops, British Council, 2019', es: 'Talleres de la Salmona Fellowship, British Council, 2019' }],
-      [{ en: 'Visual links', es: 'Enlaces visuales' }, [{ label: { en: 'Tate Modern, 2016', es: 'Tate Modern, 2016' }, url: 'projects/tate-modern' }]],
       [{ en: 'Status', es: 'Estado' }, { en: 'Ongoing', es: 'En curso' }],
     ],
     body: {
