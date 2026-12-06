@@ -25,6 +25,7 @@ export interface Project {
   tint: string;    // pale page tint
   // `embed` makes the cover a live tool that loads on click (the home card keeps `src`); `mratio`/`msrc` for phones.
   cover?: { src: string; alt: T; embed?: string; mratio?: string; msrc?: string };
+  thumb?: string;  // square thumbnail for the More list; defaults to the cover
   // A figure is one image (`src`) or a slideshow (`slides`), placed after the section with the same index.
   // `embed` (a URL) makes it a live tool that loads only on click, with `src` as its poster;
   // `mratio` and `msrc` are its aspect ratio and poster on phones.
@@ -372,11 +373,12 @@ const raw: Project[] = [
     },
   },
   {
-    slug: 'roundabouts', order: 58, tier: 'grid', ratio: '460 / 448', tint: '#eff0ee', year: '2022',
+    slug: 'roundabouts', order: 58, tier: 'more', ratio: '460 / 448', tint: '#eff0ee', year: '2022',
     title: { en: 'Roundabout simplification: one junction, one node (Google Summer of Code 2022)', es: 'Simplificación de glorietas: un cruce, un nodo (Google Summer of Code 2022)' },
     category: { en: 'Open source', es: 'Código abierto' },
     // Sources: pysal/momepy PRs #371, #392, #396, #465, #727, #777; gregmaya/gsoc2022_network_simpl README.
     // Figures are the 2022 notebook outputs (small originals: kept at native size). Unused: fig1 (input network), flowchart_2.
+    thumb: 'images/roundabouts/thumb.webp',
     cover: {
       src: 'images/roundabouts/chamberi-network.webp',
       alt: { en: 'The street network of Chamberí, Madrid, in black, with the original roundabout geometry showing in red where it was simplified', es: 'La red de calles de Chamberí, Madrid, en negro, con la geometría original de las glorietas en rojo donde se simplificó' },
