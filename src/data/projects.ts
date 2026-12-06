@@ -432,6 +432,89 @@ const raw: Project[] = [
     },
   },
   {
+    slug: 'asos-studios', order: 59, tier: 'grid', ratio: '1800 / 1525', tint: '#f3f1ea', year: '2018–2019',
+    title: { en: 'ASOS Studios: can the studios leave head office?', es: 'ASOS Studios: ¿pueden los estudios dejar la sede?' },
+    category: { en: 'Workplace strategy', es: 'Estrategia de espacios de trabajo' },
+    // Source: Spacelab board deck "Asos Studios", 8 Jan 2019, its Appendix 1 and 2, the studio network PDFs,
+    // the team cluster diagrams and the VR photo of 20 Dec 2018 (Drive: WEBSITE Greg / ASOS; staged in portfolio-material/asos).
+    // Outcome after the board presentation is unknown: leave it out.
+    cover: {
+      src: 'images/asos/network-current.webp',
+      alt: { en: 'Network of the teams that make up ASOS Studios: yellow circles for Studios teams, green for teams outside, sized by headcount and joined by grey lines where they work together', es: 'Red de los equipos de ASOS Studios: círculos amarillos para los equipos de los Estudios, verdes para los de fuera, con tamaño según el número de personas y unidos por líneas grises donde trabajan juntos' },
+    },
+    figures: [
+      null,
+      { slides: [
+          { src: 'images/asos/network-current.webp',
+            alt: { en: 'The current team network, with Quality Control, Model Studios and Shoot Operations at its centre and IT, R&D and the outside teams at the edges', es: 'La red actual de equipos, con Quality Control, Model Studios y Shoot Operations en el centro e IT, R&D y los equipos externos en los bordes' },
+            caption: { en: 'As it was.', es: 'Tal como era.' } },
+          { src: 'images/asos/network-ideal.webp',
+            alt: { en: 'The ideal team network, with IT now coloured as a Studios team and Video & Studio at the centre', es: 'La red ideal de equipos, con IT ya coloreado como equipo de los Estudios y Video & Studio en el centro' },
+            caption: { en: 'The ideal network. IT now counts as part of the Studios.', es: 'La red ideal. IT pasa a contar como parte de los Estudios.' } },
+          { src: 'images/asos/network-current-product-flows.webp',
+            alt: { en: 'The current network in grey with coloured arrows for product moving between Buy The Look, Shoot Operations, Model Studios, the warehouse, the sample sale and retail teams', es: 'La red actual en gris con flechas de colores para el producto que circula entre Buy The Look, Shoot Operations, Model Studios, el almacén, la venta de muestras y los equipos de retail' },
+            caption: { en: 'Product flows over the current network.', es: 'Los flujos de producto sobre la red actual.' } },
+        ],
+        ratio: '1800 / 1525', alt: '',
+        caption: { en: 'Who works with whom, from the staff survey. Circle size is team size; yellow teams belong to the Studios, green ones sit outside.', es: 'Quién trabaja con quién, según la encuesta al personal. El tamaño del círculo es el del equipo; los amarillos pertenecen a los Estudios, los verdes están fuera.' } },
+      { slides: [
+          { src: 'images/asos/team-clusters-flows.webp',
+            alt: { en: 'Studios teams grouped into grey clusters around a central Fluid Studio, with dashed coloured lines for styling garments, scheduled garments and models, and links out to the warehouse, sample management, retail teams and model agencies', es: 'Los equipos de los Estudios agrupados en manchas grises alrededor de un Fluid Studio central, con líneas discontinuas de colores para prendas de estilismo, prendas programadas y modelos, y enlaces hacia el almacén, la gestión de muestras, los equipos de retail y las agencias de modelos' },
+            caption: { en: 'Clusters and the flows between them: styling garments, scheduled garments, models and links outside the Studios.', es: 'Los grupos y los flujos entre ellos: prendas de estilismo, prendas programadas, modelos y enlaces fuera de los Estudios.' } },
+          { src: 'images/asos/home-zones.webp',
+            alt: { en: 'The same clusters as home zones, solid for teams that must stay together and dashed for loose boundaries, labelled with desk ratios of 1:1.2 and 1:1.4', es: 'Los mismos grupos como zonas base, continuas para los equipos que deben estar juntos y discontinuas para los límites flexibles, con ratios de puestos de 1:1,2 y 1:1,4' },
+            caption: { en: 'Home zones, with a suggested headcount-to-desk ratio for each.', es: 'Zonas base, con una ratio sugerida de personas por puesto en cada una.' } },
+        ],
+        ratio: '2000 / 1570', alt: '',
+        caption: { en: 'From network to plan.', es: 'De la red al plano.' } },
+      { src: 'images/asos/detailed-connectivity.webp', ratio: '1800 / 1300',
+        alt: { en: 'Diagram of the Studios brief: four entrances from outside on the left lead through the canteen, atrium, post room and goods in to workspaces, meeting rooms, the salon, the styling wardrobe and a large green block of fluid studios, each space coloured by team', es: 'Diagrama del programa de los Estudios: cuatro entradas desde el exterior a la izquierda llevan por la cafetería, el atrio, la sala de correo y la entrada de mercancías a las zonas de trabajo, salas de reuniones, el salón, el vestuario de estilismo y un gran bloque verde de estudios fluidos, cada espacio coloreado por equipo' },
+        caption: { en: 'Detailed connectivity, from Appendix 1 of the board deck. Boxes are spaces drawn to area, coloured by the team that uses them; lines are the connections each one needs.', es: 'Conectividad detallada, del Apéndice 1 de la presentación al consejo. Las cajas son espacios a escala de su área, coloreados por el equipo que los usa; las líneas, las conexiones que cada uno necesita.' } },
+      { src: 'images/asos/vr-test.webp', ratio: '1200 / 1500',
+        alt: { en: 'A man in a VR headset faces a wall screen showing the inside of a 3D model, while two colleagues stand beside him and watch, one holding notes', es: 'Un hombre con gafas de realidad virtual frente a una pantalla que muestra el interior de un modelo 3D, mientras dos compañeros a su lado observan, una con notas en la mano' },
+        caption: { en: 'A VR session, 20 December 2018.', es: 'Una sesión de realidad virtual, 20 de diciembre de 2018.' } },
+    ],
+    info: [
+      [{ en: 'Client', es: 'Cliente' }, 'ASOS Studios'],
+      [{ en: 'Practice', es: 'Estudio' }, 'Spacelab'],
+      [{ en: 'Role', es: 'Rol' }, { en: 'Network analysis, spatial strategy, area schedules, VR research', es: 'Análisis de redes, estrategia espacial, programas de áreas, investigación con realidad virtual' }],
+      [{ en: 'Options tested', es: 'Opciones estudiadas' }, '5'],
+      [{ en: 'Area to stay', es: 'Área si se quedan' }, '3,601 m² (38,760 sq ft)'],
+      [{ en: 'Area to move', es: 'Área si se mudan' }, '4,913 m² (52,880 sq ft)'],
+      [{ en: 'Tools', es: 'Herramientas' }, 'Gephi · QGIS'],
+      [{ en: 'Board presentation', es: 'Presentación al consejo' }, { en: '8 January 2019', es: '8 de enero de 2019' }],
+    ],
+    body: {
+      standfirst: { en: 'ASOS shot its product photography and video in studios on the second floor of its head office, GLH. The question for the board was whether the Studios could move out, and if so, what a building made for them should look like.', es: 'ASOS hacía la fotografía y el vídeo de sus productos en estudios en la segunda planta de su sede, GLH. La pregunta para el consejo era si los Estudios podían irse de allí y, en ese caso, cómo debía ser un edificio hecho para ellos.' },
+      sections: [
+        { h: { en: 'Five options', es: 'Cinco opciones' }, p: [
+          { en: 'We tested five: move to the fourth floor of GLH, stay and refit the whole second floor, move to the Non-Purple Building at King\'s Cross with a minimal fit-out, do the same with room to grow, or take a Cat A shell somewhere else. Staying needed 3,601 m² (38,760 sq ft). Moving needed 4,913 m² (52,880 sq ft), because a new building would have to provide what GLH already did: a café, a loading bay, a multi-faith room, first aid and meeting rooms.',
+            es: 'Estudiamos cinco: subir a la cuarta planta de GLH, quedarse y reformar toda la segunda, mudarse al Non-Purple Building en King\'s Cross con una adecuación mínima, lo mismo con espacio para crecer, o alquilar un local Cat A en otro sitio. Quedarse requería 3.601 m² (38.760 sq ft). Mudarse, 4.913 m² (52.880 sq ft), porque un edificio nuevo tendría que dar lo que GLH ya daba: cafetería, muelle de carga, sala multiconfesional, primeros auxilios y salas de reuniones.' },
+          { en: 'Each schedule was built up from the rooms each team needed, then storage at 2%, plant and partitions at 3%, primary circulation at 15% and a 15% fit factor. The fourth floor had only 2,604 m² free and no goods lift, so product could not get there. Refitting the second floor gave enough area but not the right layout. Both Non-Purple options met the brief; the Cat A option stayed unknown without a building to test. The answer to the question was yes.',
+            es: 'Cada programa se armó con las salas que necesitaba cada equipo, y después un 2 % de almacenaje, un 3 % de instalaciones y tabiques, un 15 % de circulación principal y un 15 % de factor de encaje. La cuarta planta solo tenía 2.604 m² libres y ningún montacargas, así que el producto no podía llegar. Reformar la segunda planta daba el área pero no la distribución. Las dos opciones del Non-Purple cumplían el encargo; la Cat A quedó sin respuesta, a falta de un edificio que probar. La respuesta a la pregunta fue sí.' },
+        ] },
+        { h: { en: 'Who works with whom', es: 'Quién trabaja con quién' }, p: [
+          { en: 'Before drawing any plan I needed to know how the Studios actually worked. A staff survey asked each team who they worked with, and I drew the answers as a network in Gephi: each team a circle sized by its headcount, each line a working relationship. The shoot teams, Quality Control and Model Studios form a dense core. IT, R&D and the teams outside the Studios hang off the edge.',
+            es: 'Antes de dibujar ningún plano necesitaba saber cómo funcionaban de verdad los Estudios. Una encuesta preguntó a cada equipo con quién trabajaba, y dibujé las respuestas como una red en Gephi: cada equipo, un círculo del tamaño de su plantilla; cada línea, una relación de trabajo. Los equipos de rodaje, Quality Control y Model Studios forman un núcleo denso. IT, R&D y los equipos de fuera de los Estudios cuelgan del borde.' },
+          { en: 'Then I drew product on top. Garments move between Shoot Operations, Buy The Look, the warehouse, the sample sale and the retail teams, and those routes decide where goods in, storage and the styling wardrobe have to sit.',
+            es: 'Después dibujé encima el producto. Las prendas circulan entre Shoot Operations, Buy The Look, el almacén, la venta de muestras y los equipos de retail, y esos recorridos deciden dónde tienen que ir la entrada de mercancías, el almacenaje y el vestuario de estilismo.' },
+        ] },
+        { h: { en: 'Teams that must stay together', es: 'Equipos que deben estar juntos' }, p: [
+          { en: 'The network turned into clusters. Some teams had to sit together; others could split to suit the building. The fluid studio sits in the middle, the deck\'s term for studios that combine stills and video and can merge into larger rooms. Every cluster got a headcount-to-desk ratio, 1:1.2 or 1:1.4.',
+            es: 'La red se convirtió en grupos. Algunos equipos tenían que estar juntos; otros se podían separar según el edificio. En el centro está el estudio fluido, el término de la presentación para estudios que combinan foto fija y vídeo y se pueden unir en salas más grandes. Cada grupo recibió una ratio de personas por puesto, 1:1,2 o 1:1,4.' },
+        ] },
+        { h: { en: 'Detailed connectivity', es: 'Conectividad detallada' }, p: [
+          { en: 'The last diagram puts every space of the brief in one sequence. Four doors from outside, the canteen, the atrium, the post room and goods in, lead through the workspaces and meeting rooms to the salon, the styling wardrobe and the fluid studios at the deep end. It reads like a justified graph laid out as a plan. For the Non-Purple Building the deck tested three studio layouts: six clusters of four studios, three of eight, or five and a half of four.',
+            es: 'El último diagrama pone todos los espacios del programa en una sola secuencia. Cuatro puertas desde el exterior, la cafetería, el atrio, la sala de correo y la entrada de mercancías, llevan por las zonas de trabajo y las salas de reuniones al salón, el vestuario de estilismo y los estudios fluidos al fondo. Se lee como un grafo justificado dispuesto como plano. Para el Non-Purple Building la presentación probó tres distribuciones de estudios: seis grupos de cuatro estudios, tres de ocho, o cinco y medio de cuatro.' },
+        ] },
+        { h: { en: 'Testing in VR', es: 'Probar en realidad virtual' }, p: [
+          { en: 'The brief included a test area and VR room next to the showroom and R&D. Before the board presentation we ran a VR session, with one person walking through a 3D model in a headset while the rest watched the same view on a screen.',
+            es: 'El programa incluía una zona de pruebas y una sala de realidad virtual junto a la sala de exposición y R&D. Antes de la presentación al consejo hicimos una sesión de realidad virtual: una persona recorría un modelo 3D con gafas mientras el resto veía lo mismo en una pantalla.' },
+        ] },
+      ],
+    },
+  },
+  {
     slug: 'global-expression-map', order: 60, tier: 'grid', ratio: '16 / 10', tint: '#f0eff3', year: '',
     title: { en: 'Global Expression Report world map', es: 'Mapa mundial del Global Expression Report' },
     category: { en: 'Data visualisation', es: 'Visualización de datos' },
@@ -548,7 +631,6 @@ export const longlist: LongEntry[] = [
   // SENSE and Spacelab: sister companies under the same parent, The LAB. Projects were shared, and research begun at Spacelab
   // scaled up in Greg's team at SENSE (e.g. the BRU). Credit both; client decks from this period carry the Spacelab brand.
   { title: 'Southbank Centre back-of-house workplace', period: '2019', org: 'SENSE', candidate: 'grid', source: 'Old site (commented out) + Drive WEBSITE Greg', material: 'Full client deck, Greg\'s own 6-block web draft (CONFIGURACION INTERNA), Gephi team networks, block plan. Tie to the BRU and SENSE measurement work' },
-  { title: 'ASOS Studios: relocation options and studio connectivity', period: 'Jan 2019', org: 'SENSE', candidate: 'grid', source: 'Old site (commented out) + Drive WEBSITE Greg', material: 'Board deck (5 options, area schedules), studio network PDFs (current vs ideal), Appendix 1 "detailed connectivity" diagram showing J-graph and depth thinking (staged in ../portfolio-material/asos). VR research photo (20 Dec 2018, Drive ASOS folder) staged as ../portfolio-material/asos/vr-test-2018-12-20.jpg; it shows people, so check they are happy to appear' },
   { title: 'Legal & General Real Assets workspace review', period: 'Apr–Jun 2019', org: 'SENSE', candidate: 'more', source: 'Old site (commented out) + Drive WEBSITE Greg', material: 'Two complete decks, 8 site photos. Lower priority: Southbank and ASOS show the same method better. Decks name client staff: never publish those' },
   { title: 'Building Research Unit (BRU): measurement-driven workplace research', period: 'To confirm', org: 'SENSE', candidate: 'grid', source: 'Old site (stub page + index sheet "BRU pipeline @ sense_")', material: 'Stub text only. Images from the Wenlock Road desk-preference study (Dec 2019) can support it; that study is not published on its own (decided 6 Dec 2026)' },
   // Freelance

@@ -2,7 +2,7 @@
 
 Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not this one.
 
-## Live on the site (15)
+## Live on the site (16)
 
 | Order | Tier | Title | Year |
 | --- | --- | --- | --- |
@@ -14,6 +14,7 @@ Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not
 | 55 | grid | J-Graph: justified graphs for buildings, places and networks | 2019– |
 | 57 | grid | Sense of place at Tate Modern: measuring where a building speaks for itself | 2016 |
 | 58 | more | Roundabout simplification: one junction, one node (Google Summer of Code 2022) | 2022 |
+| 59 | grid | ASOS Studios: can the studios leave head office? | 2018–2019 |
 | 60 | grid | Global Expression Report world map | To confirm |
 | 70 | grid | From weekly to under an hour: rebuilding a delivery pipeline | 2021– |
 | 80 | more | Occupancy analytics across 46,000 m² of offices | 2018–2021 |
@@ -22,7 +23,7 @@ Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not
 | 110 | more | La configuración espacial: el valor agregado de la arquitectura | 2018 |
 | 120 | more | La arquitectura mnemosénica de Salmona | 2015 |
 
-## Longlist, not published (29)
+## Longlist, not published (28)
 
 | Candidate slot | Title | Period | Organisation | Material | Found in |
 | --- | --- | --- | --- | --- | --- |
@@ -40,7 +41,6 @@ Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not
 | more | Bogotá early diagnosis | 2016–2017 | Self-initiated | Do not publish (decided 6 Dec 2026) | Old portfolio PDF + old site |
 | grid | Voto Nacional / Bronx masterplan, ideas competition: Greg led the data and spatial analysis for MOBO Architects | 2016 | With MOBO Architects (always credit them) | Lead with the analysis, not the renders: accessibility maps (pedestrian, vehicular, existing), visual integration (VGA), topological steps from the Bronx, isovists. Also 3 final boards and 14 renders for context. Not a winning entry (Greg collaborated on it, like Paddington). Team list to confirm | Drive WEBSITE Greg + old portfolio PDF |
 | grid | Southbank Centre back-of-house workplace | 2019 | SENSE | Full client deck, Greg's own 6-block web draft (CONFIGURACION INTERNA), Gephi team networks, block plan. Tie to the BRU and SENSE measurement work | Old site (commented out) + Drive WEBSITE Greg |
-| grid | ASOS Studios: relocation options and studio connectivity | Jan 2019 | SENSE | Board deck (5 options, area schedules), studio network PDFs (current vs ideal), Appendix 1 "detailed connectivity" diagram showing J-graph and depth thinking (staged in ../portfolio-material/asos). VR research photo (20 Dec 2018, Drive ASOS folder) staged as ../portfolio-material/asos/vr-test-2018-12-20.jpg; it shows people, so check they are happy to appear | Old site (commented out) + Drive WEBSITE Greg |
 | more | Legal & General Real Assets workspace review | Apr–Jun 2019 | SENSE | Two complete decks, 8 site photos. Lower priority: Southbank and ASOS show the same method better. Decks name client staff: never publish those | Old site (commented out) + Drive WEBSITE Greg |
 | grid | Building Research Unit (BRU): measurement-driven workplace research | To confirm | SENSE | Stub text only. Images from the Wenlock Road desk-preference study (Dec 2019) can support it; that study is not published on its own (decided 6 Dec 2026) | Old site (stub page + index sheet "BRU pipeline @ sense_") |
 | top | Healthy Transport: street segments scored by health outcomes | ongoing | Independent R&D | Live prototype screenshots | CV profile |
