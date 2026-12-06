@@ -9,6 +9,7 @@ type T = string | { en: string; es: string };
 
 export interface Slide { src: string; alt: T; caption: T }
 // An info cell is text, or one or more links (shown as `label ↗`, separated by ·).
+// A url without http(s) is a page on this site, e.g. 'projects/j-graph' (shown as `label →`).
 export interface InfoLink { label: T; url: string }
 type Cell = T | InfoLink[];
 
@@ -254,6 +255,7 @@ const raw: Project[] = [
       [{ en: 'Stack', es: 'Tecnología' }, 'Svelte · TypeScript · SVG · Python · NetworkX'],
       [{ en: 'Licence', es: 'Licencia' }, 'MIT'],
       [{ en: 'Began', es: 'Inicio' }, { en: 'Salmona Fellowship workshops, British Council, 2019', es: 'Talleres de la Salmona Fellowship, British Council, 2019' }],
+      [{ en: 'Visual links', es: 'Enlaces visuales' }, [{ label: { en: 'Tate Modern, 2016', es: 'Tate Modern, 2016' }, url: 'projects/tate-modern' }]],
       [{ en: 'Status', es: 'Estado' }, { en: 'Ongoing', es: 'En curso' }],
     ],
     body: {
@@ -282,6 +284,92 @@ const raw: Project[] = [
         ] },
       ],
       source: { label: { en: 'Open J-Graph', es: 'Abrir J-Graph' }, url: 'https://gregmaya.github.io/J-Graph/' },
+    },
+  },
+  {
+    slug: 'tate-modern', order: 57, tier: 'grid', ratio: '4 / 3', tint: '#f2efec', year: '2016',
+    title: { en: 'Sense of place at Tate Modern: measuring where a building speaks for itself', es: 'El sentido de lugar en la Tate Modern: medir dónde un edificio habla por sí mismo' },
+    category: { en: 'Space Syntax research', es: 'Investigación en Space Syntax' },
+    // Source: Dissertation_Greg_2016.pdf and its figure files (Drive: TATE MODERN _Syntax_Thesis).
+    // Staged but unused: Venn diagram, level 1 convex break-up + J-graph (portfolio-material/tate-modern).
+    cover: {
+      src: 'images/tate-modern/switch-house-chimney.webp',
+      alt: { en: 'Tate Modern against a clear sky: the chimney and the glass Light Beam of the Boiler House, and the stepped brick Switch House on the right', es: 'La Tate Modern contra un cielo despejado: la chimenea y la caja de vidrio de la Boiler House, y a la derecha la Switch House escalonada en ladrillo' },
+    },
+    figures: [
+      { src: 'images/tate-modern/vga-integration-ntm.webp', ratio: '2400 / 1105',
+        alt: { en: 'Six floor plans of Tate Modern coloured by visual integration, from blue (segregated) to red (integrated); the Turbine Hall on level 0 is the reddest area', es: 'Seis plantas de la Tate Modern coloreadas por integración visual, de azul (segregado) a rojo (integrado); la Turbine Hall en el nivel 0 es la zona más roja' },
+        caption: { en: 'Visual integration with the Switch House open, levels 0 to 4 and 10 (VGA, 70 cm grid). Red is most integrated, blue least. The Turbine Hall holds the integration core; the galleries are the most segregated rooms.', es: 'Integración visual con la Switch House abierta, niveles 0 a 4 y 10 (VGA, retícula de 70 cm). El rojo es lo más integrado, el azul lo menos. La Turbine Hall concentra el núcleo de integración; las salas son lo más segregado.' } },
+      { src: 'images/tate-modern/intelligibility-buffer-ntm.webp', ratio: '2400 / 1125',
+        alt: { en: 'The same six plans with small clusters of blue, grey and black cells marking the points closest to the intelligibility regression line', es: 'Las mismas seis plantas con pequeños grupos de celdas azules, grises y negras que marcan los puntos más cercanos a la recta de inteligibilidad' },
+        caption: { en: 'The intelligibility buffer: the 5% (blue), 10% (grey) and 15% (black) of points closest to the regression line. They cluster in concourses, the Turbine Hall and a few views instead of spreading through the building.', es: 'El buffer de inteligibilidad: el 5 % (azul), el 10 % (gris) y el 15 % (negro) de los puntos más cercanos a la recta de regresión. Se agrupan en vestíbulos, la Turbine Hall y algunas visuales en vez de repartirse por el edificio.' } },
+      { src: 'images/tate-modern/intervisibility-level0.webp', ratio: '1772 / 1659',
+        alt: { en: 'Justified graph of level 0 with nodes labelled A to D, Boiler House in blue and Switch House in orange, overlaid with a dense web of dotted lines for every visual link', es: 'Grafo justificado del nivel 0 con nodos etiquetados de A a D, la Boiler House en azul y la Switch House en naranja, cubierto por una red densa de líneas punteadas para cada enlace visual' },
+        caption: { en: 'Level 0 as a justified graph. Solid lines are the ways you can walk between convex spaces; dotted lines are what you can see from one to another. Top left, the visual links alone.', es: 'El nivel 0 como grafo justificado. Las líneas continuas son los pasos entre espacios convexos; las punteadas, lo que se ve de uno a otro. Arriba a la izquierda, solo los enlaces visuales.' } },
+      { src: 'images/tate-modern/in-situ-narratives.webp', ratio: '2400 / 1118',
+        alt: { en: 'Six plans with artworks in grey and the in situ narratives in two shades of orange, concentrated along windows, the bridges and the level 10 viewing platform', es: 'Seis plantas con las obras en gris y las narrativas in situ en dos tonos de naranja, concentradas junto a ventanas, los puentes y el mirador del nivel 10' },
+        caption: { en: 'In situ narratives, strong (dark orange) and weak (light orange), against the artworks (grey) as hung in the first weeks after the extension opened.', es: 'Narrativas in situ, fuertes (naranja oscuro) y débiles (naranja claro), frente a las obras (gris) tal como estaban colgadas en las primeras semanas tras la apertura de la ampliación.' } },
+      { src: 'images/tate-modern/hourly-occupancy.webp', ratio: '2400 / 1574',
+        alt: { en: 'Stacked bars per hour for a weekend and a weekday, Switch House above the axis and Boiler House below, split into adopted, in situ, mixed and neutral areas', es: 'Barras apiladas por hora para un fin de semana y un día laborable, la Switch House sobre el eje y la Boiler House debajo, divididas en zonas adoptadas, in situ, mixtas y neutras' },
+        caption: { en: 'People counted every hour, Switch House above the line and Boiler House below, by type of area. The in situ share (orange) holds steadier through the day than the adopted share (dark grey).', es: 'Personas contadas cada hora, la Switch House sobre la línea y la Boiler House debajo, por tipo de zona. La parte in situ (naranja) se mantiene más estable durante el día que la adoptada (gris oscuro).' } },
+    ],
+    pair: [
+      { src: 'images/tate-modern/intelligibility-scatter-ntm.webp', ratio: '800 / 533',
+        alt: { en: 'Scatter plot of visual integration against connectivity, Boiler House points in blue and Switch House in red, with a regression line, R² 0.535', es: 'Diagrama de dispersión de integración visual frente a conectividad, puntos de la Boiler House en azul y de la Switch House en rojo, con recta de regresión, R² 0,535' },
+        caption: { en: 'Intelligibility with the Switch House: R² 0.535, up from 0.452.', es: 'Inteligibilidad con la Switch House: R² 0,535, frente a 0,452.' } },
+      { src: 'images/tate-modern/b3-b4.webp', ratio: '1599 / 920',
+        alt: { en: 'Two diagrams of a B-type space: B3 with two access links and one dotted visual link; B4 adds a dotted ring for a view outside', es: 'Dos diagramas de un espacio tipo B: B3 con dos enlaces de acceso y uno visual punteado; B4 añade un anillo punteado por una vista al exterior' },
+        caption: { en: 'The suffix: B3 counts one extra space in view, B4 a view outside as well.', es: 'El sufijo: B3 suma un espacio a la vista; B4, además, una vista al exterior.' } },
+    ],
+    info: [
+      [{ en: 'Led to', es: 'Dio lugar a' }, [{ label: 'J-Graph', url: 'projects/j-graph' }]],
+      [{ en: 'Type', es: 'Tipo' }, { en: 'MSc dissertation', es: 'Tesis de máster' }],
+      [{ en: 'Institution', es: 'Institución' }, 'The Bartlett School of Architecture, UCL'],
+      [{ en: 'Degree', es: 'Título' }, 'MSc Built Environment: Spatial Design: Architecture and Cities'],
+      [{ en: 'Building', es: 'Edificio' }, { en: 'Tate Modern, London, with the Switch House extension, 24,700 m² (266,000 sq ft), opened June 2016', es: 'Tate Modern, Londres, con la ampliación de la Switch House, 24.700 m² (266.000 sq ft), abierta en junio de 2016' }],
+      [{ en: 'Methods', es: 'Métodos' }, { en: 'VGA, intelligibility, convex break-up, justified graphs, isovists, snapshot observation', es: 'VGA, inteligibilidad, descomposición convexa, grafos justificados, isovistas, observación por instantáneas' }],
+      [{ en: 'Fieldwork', es: 'Trabajo de campo' }, { en: 'Weekly shifts as a volunteer Visitor Host, from April 2016', es: 'Turnos semanales como anfitrión voluntario de visitantes, desde abril de 2016' }],
+      [{ en: 'Year', es: 'Año' }, '2016'],
+    ],
+    body: {
+      standfirst: {
+        en: 'People talk about a building\'s sense of place as a feeling. For my MSc dissertation I tried to locate it instead: which spaces in Tate Modern refer back to the building itself, and how visitors behave in them. The Switch House opened halfway through the work, so I could measure the same museum before and after its extension.',
+        es: 'Del sentido de lugar de un edificio se suele hablar como de una sensación. En mi tesis de máster intenté localizarlo: qué espacios de la Tate Modern remiten al propio edificio y cómo se comportan los visitantes en ellos. La Switch House abrió a mitad del trabajo, así que pude medir el mismo museo antes y después de su ampliación.',
+      },
+      sections: [
+        { h: { en: 'One museum, measured twice', es: 'Un museo medido dos veces' }, p: [
+          { en: 'Tate Modern was planned for about 1.8 million visitors a year and was getting 5.7 million by 2014. Herzog & de Meuron\'s answer was the Switch House, a ten-storey brick extension over the old oil tanks, joined to the Boiler House at levels 0, 1 and 4. I built two visibility models on the same 70 cm grid, one of the original museum and one with the extension, and compared them.',
+            es: 'La Tate Modern se pensó para unos 1,8 millones de visitantes al año y en 2014 recibía 5,7 millones. La respuesta de Herzog & de Meuron fue la Switch House, una ampliación de ladrillo de diez plantas sobre los antiguos tanques de petróleo, unida a la Boiler House en los niveles 0, 1 y 4. Construí dos modelos de visibilidad sobre la misma retícula de 70 cm, uno del museo original y otro con la ampliación, y los comparé.' },
+          { en: 'From April 2016 I also worked weekly shifts as a volunteer Visitor Host. That gave me hours of watching how people actually moved, and access to some of the museum\'s own figures: 44% of visitors came in by the river entrance and only 13% through the Turbine Hall, which was designed as the main door.',
+            es: 'Desde abril de 2016 hice además turnos semanales como anfitrión voluntario de visitantes. Eso me dio horas de observar cómo se movía la gente de verdad y acceso a algunas cifras del propio museo: el 44 % de los visitantes entraba por la puerta del río y solo el 13 % por la Turbine Hall, que se diseñó como entrada principal.' },
+        ] },
+        { h: { en: 'Where local and global agree', es: 'Donde lo local y lo global coinciden' }, p: [
+          { en: 'Intelligibility compares how connected a point is locally with how integrated it is in the whole building. Adding the Switch House raised it from R² 0.452 to 0.535. Larger buildings stacked over many floors usually lose intelligibility, so the three links between the wings were doing real work.',
+            es: 'La inteligibilidad compara lo conectado que está un punto en su entorno con lo integrado que está en todo el edificio. Con la Switch House subió de R² 0,452 a 0,535. Los edificios grandes apilados en muchas plantas suelen perder inteligibilidad, así que los tres enlaces entre las alas estaban cumpliendo su función.' },
+          { en: 'Then the experiment. If a point sits close to the regression line, what you see from it matches its place in the whole. I drew a buffer around the line and took the 5%, 10% and 15% of points closest to it, expecting them to scatter evenly through the building. They clustered instead, and stayed in the same kinds of space at every threshold. After the extension, the share falling in weakly programmed areas such as concourses and foyers rose by more than 10%, while over 75% of the points stayed in the old building.',
+            es: 'Después, el experimento. Si un punto está cerca de la recta de regresión, lo que se ve desde él coincide con su lugar en el conjunto. Tracé un buffer alrededor de la recta y tomé el 5 %, el 10 % y el 15 % de los puntos más cercanos, esperando que se repartieran por todo el edificio. En cambio se agruparon, y en los mismos tipos de espacio con cualquier umbral. Tras la ampliación, la parte que caía en zonas poco programadas, como vestíbulos y recorridos, subió más de un 10 %, mientras que más del 75 % de los puntos seguía en el edificio antiguo.' },
+        ] },
+        { h: { en: 'Counting what each space can see', es: 'Contar lo que cada espacio ve' }, p: [
+          { en: 'I broke every public floor into convex spaces and drew a justified graph for each level. Both wings are built on rings of C-type spaces, in the galleries and in the circulation. The difference is order: the gallery rings have one start, one end and one direction, and the rings outside them don\'t.',
+            es: 'Dividí cada planta pública en espacios convexos y dibujé un grafo justificado por nivel. Las dos alas se apoyan en anillos de espacios tipo C, tanto en las salas como en la circulación. La diferencia está en el orden: los anillos de las salas tienen un principio, un final y una dirección, y los de fuera no.' },
+          { en: 'The standard A–D types only count the ways in and out, so I added a suffix for what a space can see. A B space with its two doorways and one other space in view becomes B3; if it also sees outside, B4. With the visual links drawn, the C and D spaces turned out to gather most of the views on every floor, and the Switch House looked outward much more than the Boiler House. Those dotted visual links are where the visibility layer in J-Graph comes from.',
+            es: 'Los tipos A–D habituales solo cuentan las entradas y salidas, así que añadí un sufijo para lo que un espacio ve. Un espacio B con sus dos accesos y otro espacio a la vista pasa a ser B3; si además ve el exterior, B4. Con los enlaces visuales dibujados, resultó que los espacios C y D concentran la mayoría de las visuales en todas las plantas, y que la Switch House mira hacia fuera mucho más que la Boiler House. De esos enlaces visuales punteados viene la capa de visibilidad de J-Graph.' },
+        ] },
+        { h: { en: 'Two kinds of narrative', es: 'Dos tipos de narrativa' }, p: [
+          { en: 'A museum tells two stories at once. I called the artworks\' story adopted, and the building\'s own in situ: a view out through the façade, the bridge over the Turbine Hall, the viewing platform on level 10. I mapped every artwork hung in the first weeks after the opening, and every element that stops you walking but lets you see, each with an isovist and a strength. The overlaps, where art and architecture share a space without drowning each other out, happened mostly in the concourses, on level 4 and in the Turbine Hall, exactly where the two wings meet.',
+            es: 'Un museo cuenta dos historias a la vez. A la de las obras la llamé adoptada, y a la del propio edificio, in situ: una vista a través de la fachada, el puente sobre la Turbine Hall, el mirador del nivel 10. Mapeé cada obra expuesta en las primeras semanas tras la apertura, y cada elemento que impide el paso pero deja ver, cada uno con una isovista y una intensidad. Los solapes, donde el arte y la arquitectura comparten un espacio sin taparse, se dieron sobre todo en los vestíbulos, en el nivel 4 y en la Turbine Hall, justo donde se tocan las dos alas.' },
+        ] },
+        { h: { en: 'Counting people', es: 'Contar personas' }, p: [
+          { en: 'Two snapshot rounds covered the whole building, and two days of hourly snapshots, one weekday and one weekend, added 18 more. 86% of the people recorded were standing or walking, so the place was busy and on the move. Over 39% stood in neutral areas reached by neither kind of narrative. The in situ areas held similar densities wherever they were and the steadiest numbers through the day, and with the adopted areas they had the most even mix of sitting, standing and walking. Rhythm differed by wing too: the Switch House\'s lifts release visitors in pulses, while the Boiler House escalators keep them flowing.',
+            es: 'Dos rondas de instantáneas cubrieron todo el edificio, y dos días de instantáneas cada hora, uno laborable y otro de fin de semana, sumaron 18 más. El 86 % de las personas registradas estaba de pie o caminando: un lugar concurrido y en movimiento. Más del 39 % estaba en zonas neutras, sin ningún tipo de narrativa. Las zonas in situ tenían densidades parecidas estuvieran donde estuvieran y las cifras más estables durante el día, y junto con las adoptadas, la mezcla más pareja de gente sentada, de pie y caminando. El ritmo también cambiaba según el ala: los ascensores de la Switch House sueltan a los visitantes a oleadas, y las escaleras mecánicas de la Boiler House los mantienen en flujo continuo.' },
+        ] },
+        { h: { en: 'What it found', es: 'Qué encontró' }, p: [
+          { en: 'Sense of place at Tate Modern is not everywhere. It gathers in the weakly programmed spaces, where the building is free to refer back to itself, and it shows up as low density, a varied mix of activity and steady occupancy. The galleries, tightly sequenced by the curators, have little of it.',
+            es: 'El sentido de lugar en la Tate Modern no está en todas partes. Se concentra en los espacios poco programados, donde el edificio puede remitir a sí mismo, y se manifiesta en densidades bajas, actividades variadas y una ocupación estable. Las salas, con su secuencia muy marcada por los curadores, tienen poco.' },
+          { en: 'The methods mattered more than the answer. Reading a regression as a filter, adding what a space can see to what it connects to, and mapping narratives as areas were all small changes to standard Space Syntax tools. The visual links are the one that stayed with me.',
+            es: 'Los métodos importaron más que la respuesta. Leer una regresión como un filtro, sumar lo que un espacio ve a lo que conecta y mapear las narrativas como áreas fueron pequeños cambios a herramientas habituales de Space Syntax. De todo eso, los enlaces visuales son lo que me quedó.' },
+        ] },
+      ],
     },
   },
   {
@@ -394,14 +482,14 @@ export const longlist: LongEntry[] = [
   { title: 'Blackfriars foreshore: pedestrian agent-based model (client Thames Tideway, with TfL)', period: '2018', org: 'Space Syntax', candidate: 'top', source: 'CV profile + old portfolio PDF (2 pages)', material: 'Drive folder is empty. Figures exist only inside Portfolio_GMP.pdf (low resolution); need originals' },
   { title: 'UK national multimodal connectivity model', period: '2016–2018', org: 'Space Syntax', candidate: 'top', source: 'CV profile', material: 'Network maps' },
   { title: 'Jilin monorail: line alignment, land value per route, and four station squares (one commission, two stages)', period: '2016–2017', org: 'Space Syntax', candidate: 'top', source: 'CV profile + old portfolio PDF + Drive WEBSITE Greg', material: 'Show the design and the analysis. Have: Dadongmen square plan (day, night), station renders, workshop photos (staged in ../portfolio-material/jilin). Want: the land value map comparing two line routes, probably in 2445_Jilin_Metro_Line_Alignment_Assessment_Report_20170305.pptx (Drive, over 10 MB, open by hand). Squares: 2466_Jilin_Metro_Public_Squares_Report_13072017.pptx' },
-  { title: 'Paddington wayfinding competition ("Vibrant Paths", Stage 2)', period: 'June 2019', org: 'Competition team (to confirm)', candidate: 'more', source: 'Drive WEBSITE Greg', material: 'Stage 2 PDF credits Maria Rugeles, Dino Zhao, Yaatzil Ceballos, not Greg. Publish only if Greg\'s role is clear' },
+  { title: 'Paddington wayfinding competition ("Vibrant Paths", Stage 2)', period: 'June 2019', org: 'Competition team (to confirm)', candidate: 'more', source: 'Drive WEBSITE Greg', material: 'An entry Greg collaborated on; not a winner. Stage 2 PDF credits Maria Rugeles, Dino Zhao, Yaatzil Ceballos. Describe Greg\'s part before publishing' },
   { title: 'Bogotá early diagnosis', period: '2016–2017', org: 'Self-initiated', candidate: 'more', source: 'Old portfolio PDF + old site', material: 'Do not publish (decided 6 Dec 2026)' },
   // Competitions with others
-  { title: 'Voto Nacional / Bronx masterplan, ideas competition: Greg led the data and spatial analysis for MOBO Architects', period: '2016', org: 'With MOBO Architects (always credit them)', candidate: 'grid', source: 'Drive WEBSITE Greg + old portfolio PDF', material: 'Lead with the analysis, not the renders: accessibility maps (pedestrian, vehicular, existing), visual integration (VGA), topological steps from the Bronx, isovists. Also 3 final boards and 14 renders for context. Result of the competition and team list to confirm' },
-  // SENSE (client decks from this period carry the Spacelab brand)
-  { title: 'Sense of place at Tate Modern (MSc dissertation; no relation to the company SENSE)', period: '2016', org: 'MSc Space Syntax (institution to confirm)', candidate: 'grid', source: 'Drive WEBSITE Greg', material: 'Rich: dissertation PDF, 70-slide deck, ~60 figures (VGA, intelligibility buffer, intervisibility J-graphs, observation density maps). Lead with the experimental data methods. Link both ways with the J-Graph page: the intervisibility J-graphs here are the origin of the tool\'s visual connectivity' },
-  { title: 'Southbank Centre back-of-house workplace', period: '2019', org: 'SENSE', candidate: 'grid', source: 'Old site (commented out) + Drive WEBSITE Greg', material: 'Full client deck, Greg\'s own 6-block web draft (CONFIGURACION INTERNA), Gephi team networks, block plan. Tie to the BRU and SENSE measurement work. Client permission to check' },
-  { title: 'ASOS Studios: relocation options and studio connectivity', period: 'Jan 2019', org: 'SENSE', candidate: 'grid', source: 'Old site (commented out) + Drive WEBSITE Greg', material: 'Board deck (5 options, area schedules), studio network PDFs (current vs ideal), Appendix 1 "detailed connectivity" diagram showing J-graph and depth thinking (staged in ../portfolio-material/asos). VR research photos: Greg has them, not in Drive. Client permission to check' },
+  { title: 'Voto Nacional / Bronx masterplan, ideas competition: Greg led the data and spatial analysis for MOBO Architects', period: '2016', org: 'With MOBO Architects (always credit them)', candidate: 'grid', source: 'Drive WEBSITE Greg + old portfolio PDF', material: 'Lead with the analysis, not the renders: accessibility maps (pedestrian, vehicular, existing), visual integration (VGA), topological steps from the Bronx, isovists. Also 3 final boards and 14 renders for context. Not a winning entry (Greg collaborated on it, like Paddington). Team list to confirm' },
+  // SENSE and Spacelab: sister companies under the same parent, The LAB. Projects were shared, and research begun at Spacelab
+  // scaled up in Greg's team at SENSE (e.g. the BRU). Credit both; client decks from this period carry the Spacelab brand.
+  { title: 'Southbank Centre back-of-house workplace', period: '2019', org: 'SENSE', candidate: 'grid', source: 'Old site (commented out) + Drive WEBSITE Greg', material: 'Full client deck, Greg\'s own 6-block web draft (CONFIGURACION INTERNA), Gephi team networks, block plan. Tie to the BRU and SENSE measurement work' },
+  { title: 'ASOS Studios: relocation options and studio connectivity', period: 'Jan 2019', org: 'SENSE', candidate: 'grid', source: 'Old site (commented out) + Drive WEBSITE Greg', material: 'Board deck (5 options, area schedules), studio network PDFs (current vs ideal), Appendix 1 "detailed connectivity" diagram showing J-graph and depth thinking (staged in ../portfolio-material/asos). VR research photo (20 Dec 2018, Drive ASOS folder) staged as ../portfolio-material/asos/vr-test-2018-12-20.jpg; it shows people, so check they are happy to appear' },
   { title: 'Legal & General Real Assets workspace review', period: 'Apr–Jun 2019', org: 'SENSE', candidate: 'more', source: 'Old site (commented out) + Drive WEBSITE Greg', material: 'Two complete decks, 8 site photos. Lower priority: Southbank and ASOS show the same method better. Decks name client staff: never publish those' },
   { title: 'Building Research Unit (BRU): measurement-driven workplace research', period: 'To confirm', org: 'SENSE', candidate: 'grid', source: 'Old site (stub page + index sheet "BRU pipeline @ sense_")', material: 'Stub text only. Images from the Wenlock Road desk-preference study (Dec 2019) can support it; that study is not published on its own (decided 6 Dec 2026)' },
   // Freelance
@@ -428,10 +516,9 @@ export const toCheck: string[] = [
   'Portrait (avatar_nfi): photographer credit',
   'J-Graph: workshop photos: photographer credit, and which workshop each is from (7 Sept, CCU Rogelio Salmona; 1 Oct, MAMBO)',
   'J-Graph: Casa Río Frío plan (credited in the embed to Fundación Rogelio Salmona): permission to show it',
-  'SENSE work (Southbank, ASOS, L&G): the client decks carry the Spacelab brand. How should Spacelab be credited next to SENSE?',
-  'Tate Modern dissertation: institution and degree name as they should appear',
-  'Voto Nacional: competition result, team list, MOBO permission to show renders',
+  'SENSE work (Southbank, ASOS, L&G): exact credit line for SENSE and Spacelab (both part of The LAB)',
+  'Tate Modern: degree name. The dissertation cover says "MSc Built Environment, Spatial Design: Architecture and Cities"; Greg calls it MSc Space Syntax',
+  'Voto Nacional: team list (entry, not a winner)',
   'Jilin: open the March 2017 alignment report (over 10 MB, not readable by the Drive connector) and export the land value per route map',
-  'ASOS: VR research photos (Greg has them, outside Drive)',
-  'Permissions to publish client work: Spacelab/SENSE (Southbank, ASOS) and Space Syntax (Jilin, Blackfriars)',
+  'ASOS: only one VR research photo found in Drive (20 Dec 2018); more? And are the people in it happy to appear?',
 ];
