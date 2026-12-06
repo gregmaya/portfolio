@@ -391,19 +391,19 @@ export const longlist: LongEntry[] = [
   // Space Syntax Ltd
   { title: 'Bogotá connectivity model', period: '2016–2018', org: 'Space Syntax', candidate: 'top', source: 'CV profile', material: 'Still used in municipal planning; find maps' },
   { title: 'Astana (Nur-Sultan) connectivity-led masterplan, competition win', period: '2016–2018', org: 'Space Syntax', candidate: 'top', source: 'CV profile', material: 'Competition boards?' },
-  { title: 'Blackfriars pedestrian agent-based model (TfL, Thames Water, Arup)', period: '2016–2018', org: 'Space Syntax', candidate: 'top', source: 'CV profile', material: 'Simulation stills or video' },
+  { title: 'Blackfriars foreshore: pedestrian agent-based model (client Thames Tideway, with TfL)', period: '2018', org: 'Space Syntax', candidate: 'top', source: 'CV profile + old portfolio PDF (2 pages)', material: 'Drive folder is empty. Figures exist only inside Portfolio_GMP.pdf (low resolution); need originals' },
   { title: 'UK national multimodal connectivity model', period: '2016–2018', org: 'Space Syntax', candidate: 'top', source: 'CV profile', material: 'Network maps' },
-  { title: 'Jilin Metro: route options and land value impact', period: '2016–2018', org: 'Space Syntax', candidate: 'grid', source: 'CV profile', material: 'Maps' },
-  { title: 'Jilin squares', period: '2016–2018', org: 'Space Syntax', candidate: 'more', source: 'Old site (commented out)', material: 'None found' },
-  { title: 'Paddington navigation and placemaking', period: '2016–2018', org: 'Space Syntax', candidate: 'more', source: 'Old site (commented out)', material: 'None found' },
-  { title: 'Roundabout simplification', period: 'To confirm', org: 'To confirm', candidate: 'more', source: 'Old site (stub page)', material: 'Stub text only' },
-  { title: 'Bogotá early diagnosis', period: 'To confirm', org: 'To confirm', candidate: 'more', source: 'Old site (commented out)', material: 'None found' },
-  // SENSE
-  { title: 'Sense of Place @ Tate Modern', period: '2018–2021', org: 'SENSE', candidate: 'grid', source: 'Old site (commented out)', material: 'None found' },
-  { title: 'ASOS Studios', period: '2018–2021', org: 'SENSE', candidate: 'more', source: 'Old site (commented out)', material: 'Check client permission' },
-  { title: 'Legal & General', period: '2018–2021', org: 'SENSE', candidate: 'more', source: 'Old site (commented out)', material: 'Check client permission' },
-  { title: 'Southbank Centre workplace', period: '2018–2021', org: 'SENSE', candidate: 'more', source: 'Old site (commented out)', material: 'Check client permission' },
-  { title: 'Building Research Unit (BRU)', period: 'To confirm', org: 'To confirm', candidate: 'more', source: 'Old site (stub page)', material: 'Stub text only' },
+  { title: 'Jilin monorail: line alignment, land value per route, and four station squares (one commission, two stages)', period: '2016–2017', org: 'Space Syntax', candidate: 'top', source: 'CV profile + old portfolio PDF + Drive WEBSITE Greg', material: 'Show the design and the analysis. Have: Dadongmen square plan (day, night), station renders, workshop photos (staged in ../portfolio-material/jilin). Want: the land value map comparing two line routes, probably in 2445_Jilin_Metro_Line_Alignment_Assessment_Report_20170305.pptx (Drive, over 10 MB, open by hand). Squares: 2466_Jilin_Metro_Public_Squares_Report_13072017.pptx' },
+  { title: 'Paddington wayfinding competition ("Vibrant Paths", Stage 2)', period: 'June 2019', org: 'Competition team (to confirm)', candidate: 'more', source: 'Drive WEBSITE Greg', material: 'Stage 2 PDF credits Maria Rugeles, Dino Zhao, Yaatzil Ceballos, not Greg. Publish only if Greg\'s role is clear' },
+  { title: 'Bogotá early diagnosis', period: '2016–2017', org: 'Self-initiated', candidate: 'more', source: 'Old portfolio PDF + old site', material: 'Do not publish (decided 6 Dec 2026)' },
+  // Competitions with others
+  { title: 'Voto Nacional / Bronx masterplan, ideas competition: Greg led the data and spatial analysis for MOBO Architects', period: '2016', org: 'With MOBO Architects (always credit them)', candidate: 'grid', source: 'Drive WEBSITE Greg + old portfolio PDF', material: 'Lead with the analysis, not the renders: accessibility maps (pedestrian, vehicular, existing), visual integration (VGA), topological steps from the Bronx, isovists. Also 3 final boards and 14 renders for context. Result of the competition and team list to confirm' },
+  // SENSE (client decks from this period carry the Spacelab brand)
+  { title: 'Sense of place at Tate Modern (MSc dissertation; no relation to the company SENSE)', period: '2016', org: 'MSc Space Syntax (institution to confirm)', candidate: 'grid', source: 'Drive WEBSITE Greg', material: 'Rich: dissertation PDF, 70-slide deck, ~60 figures (VGA, intelligibility buffer, intervisibility J-graphs, observation density maps). Lead with the experimental data methods. Link both ways with the J-Graph page: the intervisibility J-graphs here are the origin of the tool\'s visual connectivity' },
+  { title: 'Southbank Centre back-of-house workplace', period: '2019', org: 'SENSE', candidate: 'grid', source: 'Old site (commented out) + Drive WEBSITE Greg', material: 'Full client deck, Greg\'s own 6-block web draft (CONFIGURACION INTERNA), Gephi team networks, block plan. Tie to the BRU and SENSE measurement work. Client permission to check' },
+  { title: 'ASOS Studios: relocation options and studio connectivity', period: 'Jan 2019', org: 'SENSE', candidate: 'grid', source: 'Old site (commented out) + Drive WEBSITE Greg', material: 'Board deck (5 options, area schedules), studio network PDFs (current vs ideal), Appendix 1 "detailed connectivity" diagram showing J-graph and depth thinking (staged in ../portfolio-material/asos). VR research photos: Greg has them, not in Drive. Client permission to check' },
+  { title: 'Legal & General Real Assets workspace review', period: 'Apr–Jun 2019', org: 'SENSE', candidate: 'more', source: 'Old site (commented out) + Drive WEBSITE Greg', material: 'Two complete decks, 8 site photos. Lower priority: Southbank and ASOS show the same method better. Decks name client staff: never publish those' },
+  { title: 'Building Research Unit (BRU): measurement-driven workplace research', period: 'To confirm', org: 'SENSE', candidate: 'grid', source: 'Old site (stub page + index sheet "BRU pipeline @ sense_")', material: 'Stub text only. Images from the Wenlock Road desk-preference study (Dec 2019) can support it; that study is not published on its own (decided 6 Dec 2026)' },
   // Freelance
   { title: 'Healthy Transport: street segments scored by health outcomes', period: 'ongoing', org: 'Independent R&D', candidate: 'top', source: 'CV profile', material: 'Live prototype screenshots' },
   { title: 'Tertiary road quality index, ~700 Colombian municipalities', period: '2021–', org: 'Harvard Business School (BGIE)', candidate: 'grid', source: 'CV profile', material: 'Satellite and index maps' },
@@ -413,10 +413,11 @@ export const longlist: LongEntry[] = [
   { title: 'Tableau pipelines for 120+ post-sales managers', period: '2021–', org: 'Accenture (end client JLR)', candidate: 'more', source: 'CV profile', material: 'Likely confidential' },
   // Personal, open source, writing, talks
   { title: 'OpenMapping (Space Syntax open source)', period: 'To confirm', org: 'Open source', candidate: 'more', source: 'CV profile', material: 'GitHub repo' },
+  { title: 'Roundabout simplification for street networks (Google Summer of Code 2022, momepy, mentored by Martin Fleischmann)', period: 'Jul–Sep 2022', org: 'Open source (PySAL / momepy)', candidate: 'grid', source: 'Greg, 6 Dec 2026 + GitHub', material: 'momepy PR #371 (roundabout_simplification, merged 9 Sep 2022) and #392 (example notebook, merged 14 Sep 2022); drafts #396, #465; repo gregmaya/gsoc2022_network_simpl (README, flowcharts). Deprecated in momepy (PR #696, 2025) as the street simplification work moved to neatnet. Notebook figures and flowcharts staged in ../portfolio-material/roundabouts' },
   { title: 'momepy contributions', period: 'To confirm', org: 'Open source', candidate: 'more', source: 'CV profile', material: 'GitHub' },
   { title: 'Exploring Salmona (isovists.org, Salmona Fellowship)', period: '2019–2020', org: 'British Council', candidate: 'more', source: 'Old site (articles)', material: 'Published article online' },
-  { title: 'Talk: FADU, Universidad Nacional del Litoral', period: 'June 2023', org: 'FADU-UNL', candidate: 'more', source: 'Old site (talks)', material: 'Remote talk; slides?' },
-  { title: 'Talks and workshops at Universidad de los Andes', period: '2017–2020', org: 'Uniandes', candidate: 'more', source: 'Old site (talks) + CV profile', material: 'Video of 2017 talk on Vimeo' },
+  { title: 'Talk: "Introducción a Space Syntax y la Topología Espacial", FADU, Universidad Nacional del Litoral', period: 'June 2023', org: 'FADU-UNL', candidate: 'more', source: 'Old site (talks) + Website index sheet', material: 'Include (decided 6 Dec 2026). Video: https://www.youtube.com/watch?v=1yZJfC19vVY (FADU-UNL postgraduate channel). Long: link to key moments if possible' },
+  { title: 'Talks and workshops at Universidad de los Andes', period: '2017–2020', org: 'Uniandes', candidate: 'more', source: 'Old site (talks) + CV profile', material: 'Video of 2017 talk on Vimeo. 2020 open virtual course "PRINCIPIOS": little material, mention only' },
   { title: 'Child Development Centres, design fellow', period: '2013', org: 'Presidency of Colombia', candidate: 'more', source: 'CV profile', material: 'Drawings?' },
 ];
 
@@ -427,4 +428,10 @@ export const toCheck: string[] = [
   'Portrait (avatar_nfi): photographer credit',
   'J-Graph: workshop photos: photographer credit, and which workshop each is from (7 Sept, CCU Rogelio Salmona; 1 Oct, MAMBO)',
   'J-Graph: Casa Río Frío plan (credited in the embed to Fundación Rogelio Salmona): permission to show it',
+  'SENSE work (Southbank, ASOS, L&G): the client decks carry the Spacelab brand. How should Spacelab be credited next to SENSE?',
+  'Tate Modern dissertation: institution and degree name as they should appear',
+  'Voto Nacional: competition result, team list, MOBO permission to show renders',
+  'Jilin: open the March 2017 alignment report (over 10 MB, not readable by the Drive connector) and export the land value per route map',
+  'ASOS: VR research photos (Greg has them, outside Drive)',
+  'Permissions to publish client work: Spacelab/SENSE (Southbank, ASOS) and Space Syntax (Jilin, Blackfriars)',
 ];
