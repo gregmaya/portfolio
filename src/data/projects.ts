@@ -432,15 +432,15 @@ const raw: Project[] = [
     },
   },
   {
-    slug: 'asos-studios', order: 59, tier: 'grid', ratio: '1800 / 1525', tint: '#f3f1ea', year: '2018–2019',
+    slug: 'asos-studios', order: 59, tier: 'grid', ratio: '1397 / 817', tint: '#f3f1ea', year: '2018–2019',
     title: { en: 'ASOS Studios: can the studios leave head office?', es: 'ASOS Studios: ¿pueden los estudios dejar la sede?' },
     category: { en: 'Workplace strategy', es: 'Estrategia de espacios de trabajo' },
     // Source: Spacelab board deck "Asos Studios", 8 Jan 2019, its Appendix 1 and 2, the studio network PDFs,
     // the team cluster diagrams and the VR photo of 20 Dec 2018 (Drive: WEBSITE Greg / ASOS; staged in portfolio-material/asos).
     // Outcome after the board presentation is unknown: leave it out.
     cover: {
-      src: 'images/asos/network-current.webp',
-      alt: { en: 'Network of the teams that make up ASOS Studios: yellow circles for Studios teams, green for teams outside, sized by headcount and joined by grey lines where they work together', es: 'Red de los equipos de ASOS Studios: círculos amarillos para los equipos de los Estudios, verdes para los de fuera, con tamaño según el número de personas y unidos por líneas grises donde trabajan juntos' },
+      src: 'images/asos/non-purple-axo.webp',
+      alt: { en: 'Axonometric of the Non-Purple Building at King\'s Cross in red among its neighbours, with the studio programme stacked beside it floor by floor: loading, atrium, fluid studios and workspace on the ground floor, fluid studios, styling storage and workspace on the first, workspace and additional space on the second', es: 'Axonometría del Non-Purple Building en King\'s Cross, en rojo entre sus vecinos, con el programa de los estudios apilado al lado planta por planta: carga, atrio, estudios fluidos y zona de trabajo en planta baja; estudios fluidos, almacén de estilismo y zona de trabajo en la primera; zona de trabajo y espacio adicional en la segunda' },
     },
     figures: [
       null,
@@ -467,9 +467,9 @@ const raw: Project[] = [
         ],
         ratio: '2000 / 1570', alt: '',
         caption: { en: 'From network to plan.', es: 'De la red al plano.' } },
-      { src: 'images/asos/detailed-connectivity.webp', ratio: '1800 / 1300',
+      { src: 'images/asos/detailed-connectivity.webp', ratio: '1012 / 1036',
         alt: { en: 'Diagram of the Studios brief: four entrances from outside on the left lead through the canteen, atrium, post room and goods in to workspaces, meeting rooms, the salon, the styling wardrobe and a large green block of fluid studios, each space coloured by team', es: 'Diagrama del programa de los Estudios: cuatro entradas desde el exterior a la izquierda llevan por la cafetería, el atrio, la sala de correo y la entrada de mercancías a las zonas de trabajo, salas de reuniones, el salón, el vestuario de estilismo y un gran bloque verde de estudios fluidos, cada espacio coloreado por equipo' },
-        caption: { en: 'Detailed connectivity, from Appendix 1 of the board deck. Boxes are spaces drawn to area, coloured by the team that uses them; lines are the connections each one needs.', es: 'Conectividad detallada, del Apéndice 1 de la presentación al consejo. Las cajas son espacios a escala de su área, coloreados por el equipo que los usa; las líneas, las conexiones que cada uno necesita.' } },
+        caption: { en: 'Detailed connectivity. Boxes are spaces drawn to area, coloured by the team that uses them; lines are the connections each one needs.', es: 'Conectividad detallada. Las cajas son espacios a escala de su área, coloreados por el equipo que los usa; las líneas, las conexiones que cada uno necesita.' } },
       { src: 'images/asos/vr-test.webp', ratio: '1200 / 1500',
         alt: { en: 'A man in a VR headset faces a wall screen showing the inside of a 3D model, while two colleagues stand beside him and watch, one holding notes', es: 'Un hombre con gafas de realidad virtual frente a una pantalla que muestra el interior de un modelo 3D, mientras dos compañeros a su lado observan, una con notas en la mano' },
         caption: { en: 'A VR session, 20 December 2018.', es: 'Una sesión de realidad virtual, 20 de diciembre de 2018.' } },
@@ -492,6 +492,8 @@ const raw: Project[] = [
             es: 'Estudiamos cinco: subir a la cuarta planta de GLH, quedarse y reformar toda la segunda, mudarse al Non-Purple Building en King\'s Cross con una adecuación mínima, lo mismo con espacio para crecer, o alquilar un local Cat A en otro sitio. Quedarse requería 3.601 m² (38.760 sq ft). Mudarse, 4.913 m² (52.880 sq ft), porque un edificio nuevo tendría que dar lo que GLH ya daba: cafetería, muelle de carga, sala multiconfesional, primeros auxilios y salas de reuniones.' },
           { en: 'Each schedule was built up from the rooms each team needed, then storage at 2%, plant and partitions at 3%, primary circulation at 15% and a 15% fit factor. The fourth floor had only 2,604 m² free and no goods lift, so product could not get there. Refitting the second floor gave enough area but not the right layout. Both Non-Purple options met the brief; the Cat A option stayed unknown without a building to test. The answer to the question was yes.',
             es: 'Cada programa se armó con las salas que necesitaba cada equipo, y después un 2 % de almacenaje, un 3 % de instalaciones y tabiques, un 15 % de circulación principal y un 15 % de factor de encaje. La cuarta planta solo tenía 2.604 m² libres y ningún montacargas, así que el producto no podía llegar. Reformar la segunda planta daba el área pero no la distribución. Las dos opciones del Non-Purple cumplían el encargo; la Cat A quedó sin respuesta, a falta de un edificio que probar. La respuesta a la pregunta fue sí.' },
+          { en: 'Option 4 assumed the Non-Purple Building could grow taller along with the new buildings around it. The axonometric stacks the brief into it: loading and the atrium at street level, fluid studios on the ground and first floors, styling storage on the first, workspace on every floor, and the extra floor marked as additional space.',
+            es: 'La opción 4 suponía que el Non-Purple Building podía crecer en altura junto con los edificios nuevos de alrededor. La axonometría apila el programa dentro: carga y atrio a nivel de calle, estudios fluidos en planta baja y primera, almacén de estilismo en la primera, zona de trabajo en todas las plantas, y la planta extra marcada como espacio adicional.' },
         ] },
         { h: { en: 'Who works with whom', es: 'Quién trabaja con quién' }, p: [
           { en: 'Before drawing any plan I needed to know how the Studios actually worked. A staff survey asked each team who they worked with, and I drew the answers as a network in Gephi: each team a circle sized by its headcount, each line a working relationship. The shoot teams, Quality Control and Model Studios form a dense core. IT, R&D and the teams outside the Studios hang off the edge.',
