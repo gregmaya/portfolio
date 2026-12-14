@@ -50,7 +50,11 @@ export interface Project {
 // Article text: paragraphs (*word* = italic, ^n = footnote mark) and figures, in the original language and in translation.
 export interface ArticleFig { src: string; ratio: string; alt: T; caption: T }
 export type Block = string | ArticleFig;
-export interface Article { original: Lang; es: Block[]; en: Block[]; notes?: { es: string[]; en: string[] } }
+// A printed page of the journal. n = printed page number; label = what to call a page without one.
+export interface PrintPage { src: string; n?: number; label?: T; alt: T }
+// pages: the printed pages in reading order, shown as a magazine you turn. The first
+// page opens the book on its own (a right-hand page); the rest go in facing pairs.
+export interface Article { original: Lang; es: Block[]; en: Block[]; notes?: { es: string[]; en: string[] }; pages?: PrintPage[]; pageRatio?: string; source?: T; pdf?: string }
 
 export const tr = (v: T, lang: Lang) => (typeof v === 'string' ? v : v[lang]);
 

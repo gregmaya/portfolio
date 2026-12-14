@@ -6,6 +6,7 @@ import Embed from '../components/Embed.astro';
 import Loop from '../components/Loop.astro';
 import Compare from '../components/Compare.astro';
 import ArticleText from '../components/ArticleText.astro';
+import Magazine from '../components/Magazine.astro';
 import { projects, tr, isToAdd, type Lang, type Project } from '../data/projects';
 import { link, depthOf, asset } from '../lib/link';
 import { t } from '../i18n/ui';
@@ -48,7 +49,6 @@ const tryIt = es ? 'Pruébalo aquí' : 'Try it here';
       {p.body ? (
         <div class="body">
           <p class="standfirst">{tr(p.body.standfirst, lang)}</p>
-          {p.article && <ArticleText article={p.article} lang={lang} />}
           {p.body.sections.map((sec, i) => (
             <>
               <h2>{tr(sec.h, lang)}</h2>
@@ -123,6 +123,21 @@ const tryIt = es ? 'Pruébalo aquí' : 'Try it here';
         : <Ph ratio={p.ratio} label="Cover" vt={vt} src={p.cover?.src} alt={p.cover ? tr(p.cover.alt, lang) : undefined} />}
     </aside>
   </article>
+
+  {p.article?.pages && (
+    <section class="mag-row grid" aria-label={es ? 'El artículo impreso' : 'The printed article'}>
+      <p class="label">{es ? 'Artículo' : 'Article'}</p>
+      <Magazine pages={p.article.pages} ratio={p.article.pageRatio ?? '1 / 1.41'} source={p.article.source} pdf={p.article.pdf && import.meta.env.BASE_URL.replace(/\/?$/, '/') + p.article.pdf} lang={lang} />
+    </section>
+  )}
+  {p.article && (
+    <section class="article-after grid">
+      <div class="p-left">
+        <p class="label">{es ? 'Traducción' : 'Translation'}</p>
+        <div class="body"><ArticleText article={p.article} lang={lang} /></div>
+      </div>
+    </section>
+  )}
 
   <script>
     // Video slots show our own poster; YouTube loads only when someone presses play,

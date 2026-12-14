@@ -17,6 +17,25 @@ const squares = {
 
 export const configuracionEspacial: Article = {
   original: 'es',
+  pageRatio: '623.622 / 850.394',
+  pdf: 'files/configuracion-espacial-ideas20.pdf',
+  source: { en: 'Proyectos #20, "Espacio social". Department of Architecture, Universidad de los Andes', es: 'Proyectos #20, "Espacio social". Departamento de Arquitectura, Universidad de los Andes' },
+  pages: [
+    { src: 'images/configuracion-espacial/pages/contents.webp', label: { en: 'Contents', es: 'Contenido' },
+      alt: { en: 'Contents page of Proyectos #20, listing "La configuración espacial: el valor agregado de la arquitectura" by Gregorio Maya at page 58', es: 'Página de contenido de Proyectos #20, con "La configuración espacial: el valor agregado de la arquitectura" de Gregorio Maya en la página 58' } },
+    { src: 'images/configuracion-espacial/pages/divider.webp', label: { en: 'Ideas section', es: 'Sección Ideas' },
+      alt: { en: 'Plain yellow page marked P20', es: 'Página amarilla con la marca P20' } },
+    { src: 'images/configuracion-espacial/pages/ideas.webp', label: { en: 'Ideas section', es: 'Sección Ideas' },
+      alt: { en: 'Opening page of the Ideas section: a black and white photo of a courtyard with a tree and café chairs, and the word IDEAS in yellow', es: 'Portadilla de la sección Ideas: foto en blanco y negro de un patio con un árbol y sillas de café, y la palabra IDEAS en amarillo' } },
+    { src: 'images/configuracion-espacial/pages/p58.webp', n: 58,
+      alt: { en: 'Page 58: the title running up the margin and the start of the article', es: 'Página 58: el título en vertical al margen y el comienzo del artículo' } },
+    { src: 'images/configuracion-espacial/pages/p59.webp', n: 59,
+      alt: { en: 'Page 59: the text continues, with the diagram of what follows from spatial configuration', es: 'Página 59: sigue el texto, con el diagrama de lo que se deriva de la configuración espacial' } },
+    { src: 'images/configuracion-espacial/pages/p60.webp', n: 60,
+      alt: { en: 'Page 60: the text continues', es: 'Página 60: sigue el texto' } },
+    { src: 'images/configuracion-espacial/pages/p61.webp', n: 61,
+      alt: { en: 'Page 61: the Barbican photo, the two squares diagram and a pull quote on spatial configuration and the social fabric', es: 'Página 61: la foto del Barbican, el diagrama de las dos plazas y una cita destacada sobre la configuración espacial y el tejido social' } },
+  ],
   es: [
     'Con la intención de mantener en este artículo la naturaleza libre de esta publicación, buscaré proponer unas líneas de aproximación al que considero es el valor agregado de la arquitectura: la configuración espacial. A pesar de tener un gran eco en las esferas académicas (a las que espero no traicionar), liberaré el texto de referencias específicas. Resaltaré aspectos fundamentales de la composición espacial en el desarrollo social y espero hacer evidente el riesgo cultural que significa habitar ciudades, barrios y edificios mal diseñados. Esto con el fin de despertar interés tanto en urbanistas y arquitectos como en antropólogos, sociólogos, economistas, geógrafos, artistas, políticos y, en general, todo aquel que quiera entender el poder social del espacio.',
     'Es común que durante los años de estudio de arquitectura se nos enseñe una docena de principios que definen teóricamente la buena práctica de la profesión, desde ejemplos altamente divulgados como la tríada de Vitrubio o “los cinco puntos de la arquitectura moderna” de Le Corbusier, hasta principios según tendencias regionales, culturales o ideológicas (como fenomenología o sostenibilidad ambiental, por ejemplo). Sin embargo, es claro que cuando llega el momento de priorizar, todos tenemos matices que, por fortuna, resultan en un rico abanico de expresiones arquitectónicas. Distintos principios han sido priorizados según el contexto histórico, pero desde inicios del siglo XX se comenzó a enfatizar en que la arquitectura debía preocuparse por el espacio entre los elementos más que por sus elementos en sí. Esto pone al arquitecto en un rol fundamental^1: el de diseñar y promover relaciones sociales. Es entonces cuando la configuración espacial cobra vida y embarca uno de los mayores retos de la arquitectura.',

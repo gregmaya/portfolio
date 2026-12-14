@@ -1,0 +1,168 @@
+---
+// The printed article as a magazine you turn: facing pages on a wide screen, one page
+// at a time on a phone. Arrows, keys, a click on either page, or a swipe turn it.
+// Without JavaScript the first spread shows and the PDF link still works.
+import { tr, type Lang, type PrintPage, type T } from '../data/projects';
+
+interface Props { pages: PrintPage[]; ratio: string; source?: T; pdf?: string; lang: Lang }
+const { pages, ratio, source, pdf, lang } = Astro.props;
+const es = lang === 'es';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const data = pages.map(p => ({ src: base + p.src, alt: tr(p.alt, lang), n: p.n ?? null, label: p.label ? tr(p.label, lang) : null }));
+const t = {
+  prev: es ? 'Página anterior' : 'Previous page',
+  next: es ? 'Página siguiente' : 'Next page',
+  full: es ? 'Pantalla completa' : 'Full screen',
+  exit: es ? 'Salir de pantalla completa' : 'Exit full screen',
+  pdf: es ? 'PDF' : 'PDF',
+  name: es ? 'El artículo impreso' : 'The printed article',
+};
+---
+<figure class="mag" data-mag data-pages={JSON.stringify(data)} data-t={JSON.stringify(t)} style={`--pr: ${ratio}`} aria-roledescription={es ? 'revista' : 'magazine'} aria-label={t.name}>
+  <div class="mag-stage" tabindex="0">
+    <div class="mag-book">
+      <div class="mag-page l" aria-hidden="true"></div>
+      <div class="mag-page r"><img src={data[0].src} alt={data[0].alt} decoding="async" /></div>
+    </div>
+  </div>
+  <div class="mag-bar">
+    <button type="button" class="mag-prev" aria-label={t.prev} disabled>←</button>
+    <span class="mag-where" aria-live="polite">{data[0].label}</span>
+    <button type="button" class="mag-next" aria-label={t.next}>→</button>
+    <span class="mag-tools">
+      <button type="button" class="mag-full" hidden>{t.full}</button>
+      {pdf && <a href={pdf}>{t.pdf} ↗</a>}
+    </span>
+  </div>
+  {source && <figcaption class="cap">{tr(source, lang)}</figcaption>}
+</figure>
+
+<script>
+  type P = { src: string; alt: string; n: number | null; label: string | null };
+  const DUR = 700;
+  document.querySelectorAll<HTMLElement>('[data-mag]').forEach(mag => {
+    const pages: P[] = JSON.parse(mag.dataset.pages!);
+    const t = JSON.parse(mag.dataset.t!);
+    const stage = mag.querySelector<HTMLElement>('.mag-stage')!;
+    const book = mag.querySelector<HTMLElement>('.mag-book')!;
+    const L = book.querySelector<HTMLElement>('.mag-page.l')!;
+    const R = book.querySelector<HTMLElement>('.mag-page.r')!;
+    const prev = mag.querySelector<HTMLButtonElement>('.mag-prev')!;
+    const next = mag.querySelector<HTMLButtonElement>('.mag-next')!;
+    const where = mag.querySelector<HTMLElement>('.mag-where')!;
+    const full = mag.querySelector<HTMLButtonElement>('.mag-full')!;
+    const narrow = matchMedia('(max-width: 680px)');
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+    // Wide: the first page alone on the right, then facing pairs. Narrow: one page per view.
+    const views = (): (P | null)[][] => {
+      if (narrow.matches) return pages.map(p => [p]);
+      const v: (P | null)[][] = [[null, pages[0]]];
+      for (let i = 1; i < pages.length; i += 2) v.push([pages[i], pages[i + 1] ?? null]);
+      return v;
+    };
+    let V = views();
+    let at = 0;
+    let busy = false;
+
+    // Pages are decoded before they are shown, so a turning leaf never flashes blank.
+    const img = (p: P, alt = true) => {
+      const i = new Image(); i.decoding = 'sync'; i.src = p.src; i.alt = alt ? p.alt : '';
+      return i;
+    };
+    const put = (el: HTMLElement, p: P | null) => {
+      el.replaceChildren(...(p ? [img(p)] : []));
+      el.classList.toggle('empty', !p);
+      el.setAttribute('aria-hidden', p ? 'false' : 'true');
+    };
+    const name = (v: (P | null)[]) => {
+      const ps = v.filter(Boolean) as P[];
+      const ns = ps.map(p => p.n).filter((n): n is number => n !== null);
+      if (ns.length === 2) return `pp. ${ns[0]}–${ns[1]}`;
+      if (ns.length === 1) return `p. ${ns[0]}`;
+      return ps.find(p => p.label)?.label ?? '';
+    };
+    const preload = (i: number) => V[i]?.forEach(p => { if (p) img(p).decode().catch(() => {}); });
+    const show = () => {
+      const v = V[at];
+      mag.classList.toggle('single', narrow.matches);
+      if (narrow.matches) { put(R, v[0]); put(L, null); }
+      else { put(L, v[0]); put(R, v[1]); }
+      prev.disabled = at === 0;
+      next.disabled = at === V.length - 1;
+      where.textContent = name(v);
+      preload(at + 1); preload(at - 1);
+    };
+
+    // A leaf with a front and a back, turned about the spine.
+    const leaf = (front: P | null, back: P | null, side: 'l' | 'r') => {
+      const el = document.createElement('div');
+      el.className = `mag-leaf ${side}`;
+      const f = document.createElement('div'); f.className = 'face front';
+      const b = document.createElement('div'); b.className = 'face back';
+      if (front) f.append(img(front, false)); else f.classList.add('empty');
+      if (back) b.append(img(back, false)); else b.classList.add('empty');
+      el.setAttribute('aria-hidden', 'true');
+      el.append(f, b);
+      book.append(el);
+      return el;
+    };
+
+    const go = (d: 1 | -1) => {
+      const to = at + d;
+      if (busy || to < 0 || to >= V.length) return;
+      if (still.matches) { at = to; show(); return; }
+      busy = true;
+      const cur = V[at], nxt = V[to];
+      let el: HTMLElement;
+      if (narrow.matches) {
+        // One page: going on, the page lifts away to the left; going back, the earlier page lands on top.
+        if (d === 1) { el = leaf(cur[0], null, 'r'); put(R, nxt[0]); }
+        else { el = leaf(nxt[0], null, 'r'); el.classList.add('from'); }
+      } else if (d === 1) {
+        el = leaf(cur[1], nxt[0], 'r'); put(R, nxt[1]);
+      } else {
+        el = leaf(cur[0], nxt[1], 'l'); put(L, nxt[0]);
+      }
+      requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('turn')));
+      setTimeout(() => { at = to; show(); el.remove(); busy = false; }, DUR);
+    };
+
+    prev.addEventListener('click', () => go(-1));
+    next.addEventListener('click', () => go(1));
+    // A click on the left half goes back, on the right half goes on.
+    book.addEventListener('click', e => {
+      const r = book.getBoundingClientRect();
+      go((e as MouseEvent).clientX < r.left + r.width / 2 ? -1 : 1);
+    });
+    stage.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+    });
+    let x0: number | null = null;
+    stage.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') x0 = e.clientX; });
+    stage.addEventListener('pointerup', e => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+    });
+    narrow.addEventListener('change', () => {
+      // Keep the same page in view when the layout switches.
+      const first = V[at].find(Boolean) as P;
+      V = views();
+      at = Math.max(0, V.findIndex(v => v.includes(first)));
+      show();
+    });
+
+    if (document.fullscreenEnabled) {
+      full.hidden = false;
+      full.addEventListener('click', () => document.fullscreenElement ? document.exitFullscreen() : mag.requestFullscreen());
+      document.addEventListener('fullscreenchange', () => {
+        full.textContent = document.fullscreenElement === mag ? t.exit : t.full;
+        if (document.fullscreenElement === mag) stage.focus();
+      });
+    }
+    mag.classList.add('live');
+    show();
+  });
+</script>

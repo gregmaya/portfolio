@@ -199,6 +199,56 @@ figure .img, figure .ph { margin: 0; }
 .article-body sup a { text-decoration: none; color: var(--muted); }
 .article-body .notes { margin-top: 2em; padding-left: 1.2em; font-size: var(--t-s); color: var(--muted); }
 .article-body .notes li + li { margin-top: .5em; }
+
+/* The printed article as a magazine you turn (Magazine.astro) */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.mag-row { margin-top: 32px; align-items: start; }
+.mag-row > .label { grid-column: 1; font-size: var(--t-s); color: var(--muted); text-transform: uppercase; padding-top: 9px; }
+.mag-row > .mag { grid-column: 2 / 13; }
+.mag { margin: 0; --avail: calc(100svh - var(--header-h) - 150px); --bw: min(100%, calc(var(--avail) * 2 * var(--pr))); }
+.mag.single { --bw: min(100%, calc(var(--avail) * var(--pr))); }
+.mag-stage { perspective: 2800px; outline: none; }
+.mag-stage:focus-visible .mag-book { outline: 1px solid var(--ink); outline-offset: 6px; }
+.mag-book { position: relative; display: grid; grid-template-columns: 1fr 1fr; width: var(--bw); aspect-ratio: calc(2 * var(--pr)); margin-inline: auto; }
+.mag.live .mag-book { cursor: pointer; }
+.mag.single .mag-book { grid-template-columns: 1fr; aspect-ratio: var(--pr); }
+.mag.single .mag-page.l { display: none; }
+.mag-page, .mag-leaf .face { position: relative; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / .1), 0 12px 28px -14px rgb(0 0 0 / .3); }
+.mag-page.empty, .mag-leaf .face.empty { background: none; box-shadow: none; }
+.mag-page img, .mag-leaf img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* A soft fold at the spine, so two pages read as one open magazine */
+.mag-page.l:not(.empty)::after, .mag-page.r:not(.empty)::after { content: ''; position: absolute; top: 0; bottom: 0; width: 6%; pointer-events: none; }
+.mag-page.l::after { right: 0; background: linear-gradient(to left, rgb(0 0 0 / .14), transparent); }
+.mag-page.r::after { left: 0; background: linear-gradient(to right, rgb(0 0 0 / .14), transparent); }
+.mag.single .mag-page.r::after { width: 3%; }
+.mag-leaf { position: absolute; top: 0; bottom: 0; width: 50%; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.45, .05, .3, 1); z-index: 2; }
+.mag-leaf.r { left: 50%; transform-origin: left center; }
+.mag-leaf.l { left: 0; transform-origin: right center; }
+.mag-leaf.r.turn { transform: rotateY(-180deg); }
+.mag-leaf.l.turn { transform: rotateY(180deg); }
+.mag.single .mag-leaf.r { left: 0; width: 100%; }
+.mag.single .mag-leaf.from { transform: rotateY(-180deg); }
+.mag.single .mag-leaf.from.turn { transform: rotateY(0); }
+.mag-leaf .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.mag-leaf .back { transform: rotateY(180deg); }
+.mag-bar { display: flex; align-items: center; gap: 4px; width: var(--bw); margin: 14px auto 0; font-size: var(--t-s); }
+.mag-bar button { font: inherit; color: var(--ink); background: none; border: 0; padding: 6px 10px; cursor: pointer; }
+.mag-bar .mag-prev { margin-left: -10px; }
+.mag-bar button:disabled { color: var(--rule); cursor: default; }
+.mag-bar button:not(:disabled):hover, .mag-tools a:hover { text-decoration: underline; }
+.mag-where { min-width: 7em; text-align: center; color: var(--muted); font-variant-numeric: tabular-nums; }
+.mag-tools { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.mag-tools a { border-bottom: 1px solid var(--ink); }
+.mag-tools a:hover { text-decoration: none; }
+.mag > .cap { width: var(--bw); margin: 6px auto 0; font-size: var(--t-s); color: var(--muted); }
+.mag:fullscreen { --avail: calc(100svh - 120px); background: var(--bg); display: flex; flex-direction: column; justify-content: center; padding: 24px; }
+.article-after { margin-top: 56px; }
+@media (prefers-reduced-motion: reduce) { .mag-leaf { transition: none; } }
+@media (max-width: 680px) {
+  .mag-row > .label { display: none; }
+  .mag-row > .mag { grid-column: 1 / 13; }
+  .mag { --avail: calc(100svh - var(--header-h) - 120px); }
+}
 .body .source a { border-bottom: 1px solid var(--ink); }
 .ghost, .ghost-body p:not(.cap) { color: var(--placeholder-ink); }
 
