@@ -567,8 +567,12 @@ const raw: Project[] = [
     ],
   },
   {
+    // The Building Research Unit at SENSE: the occupancy measurement (the problem) and the research unit
+    // built around it (the solution) on one page (Greg, Dec 2026). Absorbs the longlist BRU entry: old-site stub
+    // text and the index sheet "BRU pipeline @ sense_"; the Wenlock Road desk-preference study (Dec 2019) can
+    // support it as a section. Slug kept so the live link stays.
     slug: 'sense-occupancy', order: 80, tier: 'more', ratio: '1 / 1', tint: '#eeeff1', year: '2018–2021',
-    title: { en: 'Occupancy analytics across 46,000 m² of offices', es: 'Analítica de ocupación en 46.000 m² de oficinas' },
+    title: { en: 'BRU: Building Research Unit', es: 'BRU: Building Research Unit' },
     category: { en: 'Spatial analytics', es: 'Analítica espacial' },
     info: [
       [{ en: 'Company', es: 'Empresa' }, 'SENSE, London'],
@@ -599,7 +603,7 @@ const raw: Project[] = [
     ],
   },
   {
-    slug: 'configuracion-espacial', order: 110, tier: 'more', ratio: '2400 / 1350', tint: '#f1f1ef', year: '2018',
+    slug: 'configuracion-espacial', order: 55, tier: 'more', ratio: '2400 / 1350', tint: '#f1f1ef', year: '2018',
     title: { en: 'Spatial configuration: the added value of architecture', es: 'La configuración espacial: el valor agregado de la arquitectura' },
     category: { en: 'Article', es: 'Artículo' },
     // Source: Config_espacial_GMP.pdf (Drive: Artículo IDEAS_2018), the Google Drawing "Diagrama Configuración" and co-presencia.jpg.
@@ -677,7 +681,6 @@ export const longlist: LongEntry[] = [
   // scaled up in Greg's team at SENSE (e.g. the BRU). Credit both; client decks from this period carry the Spacelab brand.
   { title: 'Southbank Centre back-of-house workplace', period: '2019', org: 'SENSE', candidate: 'grid', source: 'Old site (commented out) + Drive WEBSITE Greg', material: 'Full client deck, Greg\'s own 6-block web draft (CONFIGURACION INTERNA), Gephi team networks, block plan. Tie to the BRU and SENSE measurement work' },
   { title: 'Legal & General Real Assets workspace review', period: 'Apr–Jun 2019', org: 'SENSE', candidate: 'more', source: 'Old site (commented out) + Drive WEBSITE Greg', material: 'Two complete decks, 8 site photos. Lower priority: Southbank and ASOS show the same method better. Decks name client staff: never publish those' },
-  { title: 'Building Research Unit (BRU): measurement-driven workplace research', period: 'To confirm', org: 'SENSE', candidate: 'grid', source: 'Old site (stub page + index sheet "BRU pipeline @ sense_")', material: 'Stub text only. Images from the Wenlock Road desk-preference study (Dec 2019) can support it; that study is not published on its own (decided 6 Dec 2026)' },
   // Freelance
   { title: 'Healthy Transport: street segments scored by health outcomes', period: 'ongoing', org: 'Independent R&D', candidate: 'top', source: 'CV profile', material: 'Live prototype screenshots' },
   { title: 'Tertiary road quality index, ~700 Colombian municipalities', period: '2021–', org: 'Harvard Business School (BGIE)', candidate: 'grid', source: 'CV profile', material: 'Satellite and index maps' },

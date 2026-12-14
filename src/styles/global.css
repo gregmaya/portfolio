@@ -201,7 +201,6 @@ figure .img, figure .ph { margin: 0; }
 .article-body .notes li + li { margin-top: .5em; }
 
 /* The printed article as a magazine you turn (Magazine.astro) */
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .mag-row { margin-top: 32px; align-items: start; }
 .mag-row > .label { grid-column: 1; font-size: var(--t-s); color: var(--muted); text-transform: uppercase; padding-top: 9px; }
 .mag-row > .mag { grid-column: 2 / 13; }

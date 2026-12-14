@@ -1,7 +1,6 @@
 ---
 // A published article in full: the original text and its translation, each in a
-// section that opens on click so the page stays short (only the translation when the
-// printed pages are shown). Figures sit where they
+// section that opens on click so the page stays short. Figures sit where they
 // were in print; footnotes follow each text.
 import Ph from './Ph.astro';
 import { tr, type Article, type Lang } from '../data/projects';
@@ -11,14 +10,14 @@ const { article, lang } = Astro.props;
 const es = lang === 'es';
 const other = article.original === 'es' ? 'en' : 'es';
 const name = { es: { es: 'español', en: 'inglés' }, en: { es: 'Spanish', en: 'English' } }[lang];
-const all = [
-  { v: article.original, label: es ? `Leer el artículo (original en ${name[article.original]})` : `Read the article (${name[article.original]} original)` },
+// With the printed pages above (Magazine.astro), the original here is the same text set for reading.
+const printed = !!article.pages?.length;
+const versions = [
+  { v: article.original, label: printed
+      ? (es ? `Leer el texto en ${name[article.original]}` : `Read the ${name[article.original]} text`)
+      : (es ? `Leer el artículo (original en ${name[article.original]})` : `Read the article (${name[article.original]} original)`) },
   { v: other, label: es ? `Leer la traducción al ${name[other]}` : `Read it in ${name[other]}` },
 ] as const;
-// When the printed pages are shown (Magazine.astro), they are the original: only the
-// translation opens here, and the original text stays for screen readers and search.
-const printed = !!article.pages?.length;
-const versions = printed ? all.slice(1) : all;
 
 // Paragraph text is our own data: escape it, then turn *x* into italics and ^n into footnote marks.
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -26,11 +25,6 @@ const html = (s: string, v: string) => esc(s)
   .replace(/\*([^*]+)\*/g, '<em>$1</em>')
   .replace(/\^(\d+)/g, (_, n) => `<sup><a href="#note-${v}-${n}" id="ref-${v}-${n}">${n}</a></sup>`);
 ---
-{printed && (
-  <div class="sr-only" lang={article.original}>
-    {article[article.original].map(b => typeof b === 'string' && <p set:html={html(b.replace(/\^\d+/g, ''), 'sr')} />)}
-  </div>
-)}
 <div class="article-text">
   {versions.map(({ v, label }) => (
     <details lang={v}>

@@ -12,18 +12,18 @@ Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not
 | 40 | grid | City Reports: Melilla, Freetown, Cape Town | 2026 |
 | 50 | grid | Bogotá Atlas: an open population model and viewer | 2026 |
 | 55 | grid | J-Graph: justified graphs for buildings, places and networks | 2019– |
+| 55 | more | Spatial configuration: the added value of architecture | 2018 |
 | 57 | grid | Sense of place at Tate Modern: measuring where a building speaks for itself | 2016 |
 | 58 | more | Roundabout simplification: one junction, one node (Google Summer of Code 2022) | 2022 |
 | 59 | grid | ASOS Studios: can the studios leave head office? | 2018–2019 |
 | 60 | grid | Global Expression Report world map | To confirm |
 | 70 | grid | From weekly to under an hour: rebuilding a delivery pipeline | 2021– |
-| 80 | more | Occupancy analytics across 46,000 m² of offices | 2018–2021 |
+| 80 | more | BRU: Building Research Unit | 2018–2021 |
 | 90 | more | ZPAE licence checker for Madrid | 2026 |
 | 100 | more | Teaching Space Syntax and geospatial Python | 2025– |
-| 110 | more | Spatial configuration: the added value of architecture | 2018 |
 | 120 | more | La arquitectura mnemosénica de Salmona | 2015 |
 
-## Longlist, not published (28)
+## Longlist, not published (27)
 
 | Candidate slot | Title | Period | Organisation | Material | Found in |
 | --- | --- | --- | --- | --- | --- |
@@ -42,7 +42,6 @@ Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not
 | grid | Voto Nacional / Bronx masterplan, ideas competition: Greg led the data and spatial analysis for MOBO Architects | 2016 | With MOBO Architects (always credit them) | Lead with the analysis, not the renders: accessibility maps (pedestrian, vehicular, existing), visual integration (VGA), topological steps from the Bronx, isovists. Also 3 final boards and 14 renders for context. Not a winning entry (Greg collaborated on it, like Paddington). Team list to confirm | Drive WEBSITE Greg + old portfolio PDF |
 | grid | Southbank Centre back-of-house workplace | 2019 | SENSE | Full client deck, Greg's own 6-block web draft (CONFIGURACION INTERNA), Gephi team networks, block plan. Tie to the BRU and SENSE measurement work | Old site (commented out) + Drive WEBSITE Greg |
 | more | Legal & General Real Assets workspace review | Apr–Jun 2019 | SENSE | Two complete decks, 8 site photos. Lower priority: Southbank and ASOS show the same method better. Decks name client staff: never publish those | Old site (commented out) + Drive WEBSITE Greg |
-| grid | Building Research Unit (BRU): measurement-driven workplace research | To confirm | SENSE | Stub text only. Images from the Wenlock Road desk-preference study (Dec 2019) can support it; that study is not published on its own (decided 6 Dec 2026) | Old site (stub page + index sheet "BRU pipeline @ sense_") |
 | top | Healthy Transport: street segments scored by health outcomes | ongoing | Independent R&D | Live prototype screenshots | CV profile |
 | grid | Tertiary road quality index, ~700 Colombian municipalities | 2021– | Harvard Business School (BGIE) | Satellite and index maps | CV profile |
 | grid | People counting at the National Center for the Arts, ~1M visitors/year | 2021– | CNA Bogotá | Dashboards, photos | CV profile |
