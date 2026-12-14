@@ -473,13 +473,13 @@ const raw: Project[] = [
     pair: [
       { src: 'images/asos/vr-setup.webp', ratio: '3 / 4',
         alt: { en: 'An empty room with a pegboard wall, a screen showing a white 3D corridor in Enscape, two tracking sensors on tripods and a VR headset on a stool', es: 'Una sala vacía con pared perforada, una pantalla con un pasillo 3D blanco en Enscape, dos sensores de seguimiento en trípodes y unas gafas de realidad virtual sobre un taburete' },
-        caption: { en: 'Setting up, 08:42.', es: 'Preparando la sala, 8:42.' } },
+        caption: { en: 'Setting up.', es: 'Preparando la sala.' } },
       { src: 'images/asos/vr-session.webp', ratio: '3 / 4',
         alt: { en: 'A man in a VR headset holds a controller in front of the screen while a colleague explains and another takes notes', es: 'Un hombre con gafas de realidad virtual sostiene un mando frente a la pantalla mientras un compañero explica y otra toma notas' },
         caption: { en: 'In the model.', es: 'Dentro del modelo.' } },
       { src: 'images/asos/vr-second-room.webp', ratio: '3 / 4',
         alt: { en: 'Two people in VR headsets in a second room with concrete walls and hanging bulbs, with others watching a screen behind them', es: 'Dos personas con gafas de realidad virtual en una segunda sala de paredes de hormigón y bombillas colgantes, con otras mirando una pantalla detrás' },
-        caption: { en: 'The second room, 16:07.', es: 'La segunda sala, 16:07.' } },
+        caption: { en: 'The second room.', es: 'La segunda sala.' } },
     ],
     info: [
       [{ en: 'Client', es: 'Cliente' }, 'ASOS Studios'],
@@ -525,8 +525,8 @@ const raw: Project[] = [
             es: 'Una segunda red mostraba la forma ideal de trabajar. Video & Studio pasa al centro, e IT se dibuja como parte de los Estudios en vez de como un equipo de fuera.' },
         ] },
         { h: { en: 'Testing in VR', es: 'Probar en realidad virtual' }, p: [
-          { en: 'The brief included a test area and VR room next to the showroom and R&D. On 20 December 2018 we ran VR sessions in two rooms with an Enscape model on an HTC Vive: one person walked through the model in the headset while the others watched the same view on a screen.',
-            es: 'El programa incluía una zona de pruebas y una sala de realidad virtual junto a la sala de exposición y R&D. El 20 de diciembre de 2018 hicimos sesiones de realidad virtual en dos salas con un modelo de Enscape en unas HTC Vive: una persona recorría el modelo con las gafas mientras los demás veían lo mismo en una pantalla.' },
+          { en: 'The brief included a test area and VR room next to the showroom and R&D. We ran VR sessions in two rooms with an Enscape model on an HTC Vive: one person walked through the model in the headset while the others watched the same view on a screen.',
+            es: 'El programa incluía una zona de pruebas y una sala de realidad virtual junto a la sala de exposición y R&D. Hicimos sesiones de realidad virtual en dos salas con un modelo de Enscape en unas HTC Vive: una persona recorría el modelo con las gafas mientras los demás veían lo mismo en una pantalla.' },
         ] },
       ],
     },
