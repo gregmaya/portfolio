@@ -3,6 +3,8 @@
 // Areas: always m² first, sq ft in brackets.
 // `order` sets the sequence on the home page (lower = earlier); it is never shown.
 
+import { configuracionEspacial } from './articles/configuracion-espacial.ts';
+
 export type Lang = 'en' | 'es';
 export type Tier = 'featured' | 'grid' | 'more';
 type T = string | { en: string; es: string };
@@ -41,7 +43,14 @@ export interface Project {
   // Written case study. Without it the page shows placeholder text.
   // Text paraphrases public sources in Greg's voice; never paste third-party text.
   body?: { standfirst: T; sections: { h: T; p: T[] }[]; source?: { label: T; url: string } };
+  // A published article shown in full: the original text and a translation, each in a section that opens on click.
+  article?: Article;
 }
+
+// Article text: paragraphs (*word* = italic, ^n = footnote mark) and figures, in the original language and in translation.
+export interface ArticleFig { src: string; ratio: string; alt: T; caption: T }
+export type Block = string | ArticleFig;
+export interface Article { original: Lang; es: Block[]; en: Block[]; notes?: { es: string[]; en: string[] } }
 
 export const tr = (v: T, lang: Lang) => (typeof v === 'string' ? v : v[lang]);
 
@@ -586,7 +595,7 @@ const raw: Project[] = [
     ],
   },
   {
-    slug: 'configuracion-espacial', order: 56, tier: 'grid', ratio: '2400 / 1350', tint: '#f1f1ef', year: '2018',
+    slug: 'configuracion-espacial', order: 110, tier: 'more', ratio: '2400 / 1350', tint: '#f1f1ef', year: '2018',
     title: { en: 'Spatial configuration: the added value of architecture', es: 'La configuración espacial: el valor agregado de la arquitectura' },
     category: { en: 'Article', es: 'Artículo' },
     // Source: Config_espacial_GMP.pdf (Drive: Artículo IDEAS_2018), the Google Drawing "Diagrama Configuración" and co-presencia.jpg.
@@ -595,16 +604,8 @@ const raw: Project[] = [
       src: 'images/configuracion-espacial/barbican-copresence.webp',
       alt: { en: 'Black and white photo at the Barbican, London: people sit on the curved brick edge of a pool, and their reflections and the towers above sit in the rain-rippled water', es: 'Foto en blanco y negro en el Barbican, Londres: gente sentada en el borde curvo de ladrillo de un estanque, con sus reflejos y las torres en el agua rizada por la lluvia' },
     },
-    figures: [
-      { src: 'images/configuracion-espacial/configuration-diagram.webp', ratio: '1950 / 1200',
-        alt: { en: 'Diagram in Spanish: configuration means relations, spatial and social. Spatial relations lead to movement and scale, which lead to co-presence; co-presence leads to encounter, interaction and transaction, which also hang from the social side', es: 'Diagrama: la configuración son relaciones, espaciales y sociales. Las espaciales llevan al movimiento y la escala, que llevan a la copresencia; la copresencia lleva al encuentro, la interacción y la transacción, que también cuelgan de lo social' },
-        caption: { en: 'What follows from configuration. Spatial relations produce movement and scale, both feed co-presence, and co-presence opens a chain of encounter, interaction and transaction. Image 1 in the article.', es: 'Lo que se desprende de la configuración. Las relaciones espaciales producen movimiento y escala, ambas alimentan la copresencia, y la copresencia abre una cadena de encuentro, interacción y transacción. Imagen 1 del artículo.' } },
-      null,
-      { src: 'images/configuracion-espacial/two-squares.webp', ratio: '917 / 538',
-        alt: { en: 'Two figure-ground diagrams of a square of the same size: on the left it is reached by a single street, on the right by five', es: 'Dos diagramas de lleno y vacío de una plaza del mismo tamaño: a la izquierda se llega por una sola calle, a la derecha por cinco' },
-        caption: { en: 'Two squares of the same size. One street in, or five. Image 2 in the article.', es: 'Dos plazas del mismo tamaño. Una calle de acceso, o cinco. Imagen 2 del artículo.' } },
-      null,
-    ],
+    thumb: 'images/configuracion-espacial/thumb.webp',
+    article: configuracionEspacial,
     info: [
       [{ en: 'Published in', es: 'Publicado en' }, { en: 'Proyectos #20, "Espacio social"', es: 'Proyectos #20, "Espacio social"' }],
       [{ en: 'Section', es: 'Sección' }, 'Ideas'],
@@ -616,35 +617,7 @@ const raw: Project[] = [
     ],
     body: {
       standfirst: { en: 'A short essay for the architecture journal at Universidad de los Andes, written for architects and for people outside the profession: anthropologists, economists, geographers, politicians. It argues that what architecture adds is the way spaces relate to each other, and that this has social consequences. Most of the work on this site starts from that idea.', es: 'Un ensayo corto para la revista de arquitectura de la Universidad de los Andes, escrito para arquitectos y para gente de fuera de la profesión: antropólogos, economistas, geógrafos, políticos. Sostiene que lo que aporta la arquitectura es la manera en que los espacios se relacionan entre sí, y que eso tiene consecuencias sociales. Casi todo el trabajo de este sitio parte de esa idea.' },
-      sections: [
-        { h: { en: 'Systems of spaces', es: 'Sistemas de espacios' }, p: [
-          { en: 'Spatial configuration is the structure of relations between a set of spaces. That means thinking in systems, not in rooms or streets on their own. What happens in a street affects the square it leads to, and through it the corner, the neighbourhood and the city. Design is about textures, materials and proportions, but above all it is about relations: topology.',
-            es: 'La configuración espacial es la estructura de las relaciones entre una serie de espacios. Eso obliga a pensar en sistemas, no en salas o calles aisladas. Lo que pasa en una calle afecta a la plaza a la que lleva, y a través de ella a la esquina, el barrio y la ciudad. El diseño tiene que ver con texturas, materiales y proporciones, pero sobre todo con relaciones: con topología.' },
-          { en: 'When we ask what makes a street special, much of the answer turns out to be its place in the system, not its own features. Street markets show it well. Whether they thrive depends on where in the city they set up, far more than on the street itself.',
-            es: 'Cuando preguntamos qué hace especial a una calle, buena parte de la respuesta resulta ser su lugar en el sistema y no sus propias características. Los mercados callejeros lo muestran bien: su éxito depende de en qué lugar de la ciudad se instalan, mucho más que de la calle en sí.' },
-          { en: 'Three things follow from configuration: movement, scale and co-presence.',
-            es: 'De la configuración se desprenden tres cosas: el movimiento, la escala y la copresencia.' },
-        ] },
-        { h: { en: 'Movement', es: 'Movimiento' }, p: [
-          { en: 'However hard we try to design open, unrestrictive spaces, architecture decides where people can go and what they pass on the way. Given dozens of possible routes, people favour a few, and a hierarchy of routes and spaces forms. Over time configuration turns into patterns of movement, and those into habits, personal and collective.',
-            es: 'Por mucho que intentemos diseñar espacios abiertos y poco restrictivos, la arquitectura decide por dónde puede ir la gente y qué encuentra en el camino. Entre docenas de rutas posibles, la gente prefiere unas pocas, y se forma una jerarquía de rutas y de espacios. Con el tiempo la configuración se convierte en patrones de movimiento, y estos en costumbres, personales y colectivas.' },
-          { en: 'When movement is tightly curated from the start, connectivity is lost. Buildings, neighbourhoods and cities that depend on a few connections are less flexible and less resilient. Many Colombian cities grew this way, keeping communities apart and cut by highways that leave two neighbourhoods unable to reach each other. Even at high density, the barriers produce ghettos.',
-            es: 'Cuando el movimiento se conduce de forma muy curada desde el principio, se pierde conectividad. Los edificios, barrios y ciudades que dependen de pocas conexiones son menos flexibles y menos resilientes. Muchas ciudades colombianas crecieron así, aislando comunidades y cortadas por autopistas que dejan a dos barrios sin poder alcanzarse. Incluso con alta densidad, las barreras producen guetos.' },
-        ] },
-        { h: { en: 'Scale comes from connections', es: 'La escala viene de las conexiones' }, p: [
-          { en: 'Take two squares of the same size. If one street is the only way into the first, closing that street cuts it off, and whatever happens there stays local. If the second has five streets, closing one barely matters, and what happens in it spreads across a larger part of the city. Same size, very different character: the first is almost residential, the second belongs to the neighbourhood or the city.',
-            es: 'Tomemos dos plazas del mismo tamaño. Si a la primera solo se llega por una calle, cerrarla la deja aislada, y lo que pase allí se queda en lo local. Si la segunda tiene cinco calles, cerrar una apenas importa, y lo que pase en ella se reparte por una parte mayor de la ciudad. Mismo tamaño, carácter muy distinto: la primera es casi residencial, la segunda es del barrio o de la ciudad.' },
-          { en: 'So scale is set by connections, configuration and movement, not by size alone.',
-            es: 'La escala, entonces, la marcan las conexiones, la configuración y el movimiento, no solo el tamaño.' },
-        ] },
-        { h: { en: 'Co-presence', es: 'Copresencia' }, p: [
-          { en: 'Co-presence is the capacity of a space to bring two strangers into the same place. If configuration sets movement, and movement sets the routines, scale and character of places, then configuration also sets the odds of sharing a space with others. The way we design the relations in a city keeps testing our tolerance of the other people who live in it.',
-            es: 'La copresencia es la capacidad de un espacio de reunir a dos extraños en el mismo lugar. Si la configuración marca el movimiento, y el movimiento marca las rutinas, la escala y el carácter de los lugares, la configuración también marca la probabilidad de compartir un espacio con otros. La manera en que diseñamos las relaciones de una ciudad pone a prueba constantemente la tolerancia hacia el otro habitante.' },
-          { en: 'More co-presence means more chances of encounter, then interaction, then transaction. For Colombia, at a time of reconciliation, that makes spaces of encounter a political matter as much as a design one. Architecture can be inclusive and even teach tolerance, or, by underrating configuration, it can deepen division and isolation.',
-            es: 'A mayor copresencia, más posibilidades de encuentro, luego de interacción y luego de transacción. Para Colombia, en tiempos de reconciliación, eso hace de los espacios de encuentro una cuestión tan política como de diseño. La arquitectura puede ser incluyente e incluso enseñar tolerancia o, si subestima la configuración, puede ahondar la división y el aislamiento.' },
-        ] },
-      ],
-      source: { label: { en: 'Read the article (PDF, Spanish)', es: 'Leer el artículo (PDF)' }, url: 'https://gregmaya.github.io/portfolio/files/configuracion-espacial-ideas20.pdf' },
+      sections: [],
     },
   },
   {

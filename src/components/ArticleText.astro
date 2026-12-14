@@ -1,0 +1,40 @@
+---
+// A published article in full: the original text and its translation, each in a
+// section that opens on click so the page stays short. Figures sit where they
+// were in print; footnotes follow each text.
+import Ph from './Ph.astro';
+import { tr, type Article, type Lang } from '../data/projects';
+
+interface Props { article: Article; lang: Lang }
+const { article, lang } = Astro.props;
+const es = lang === 'es';
+const other = article.original === 'es' ? 'en' : 'es';
+const name = { es: { es: 'español', en: 'inglés' }, en: { es: 'Spanish', en: 'English' } }[lang];
+const versions = [
+  { v: article.original, label: es ? `Leer el artículo (original en ${name[article.original]})` : `Read the article (${name[article.original]} original)` },
+  { v: other, label: es ? `Leer la traducción al ${name[other]}` : `Read it in ${name[other]}` },
+] as const;
+
+// Paragraph text is our own data: escape it, then turn *x* into italics and ^n into footnote marks.
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const html = (s: string, v: string) => esc(s)
+  .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+  .replace(/\^(\d+)/g, (_, n) => `<sup><a href="#note-${v}-${n}" id="ref-${v}-${n}">${n}</a></sup>`);
+---
+<div class="article-text">
+  {versions.map(({ v, label }) => (
+    <details lang={v}>
+      <summary>{label}</summary>
+      <div class="article-body">
+        {article[v].map(b => typeof b === 'string'
+          ? <p set:html={html(b, v)} />
+          : <figure><Ph ratio={b.ratio} label="" src={b.src} alt={tr(b.alt, lang)} /><figcaption class="cap">{tr(b.caption, v)}</figcaption></figure>)}
+        {article.notes && (
+          <ol class="notes">
+            {article.notes[v].map((n, k) => <li id={`note-${v}-${k + 1}`} set:html={`${esc(n)} <a href="#ref-${v}-${k + 1}" aria-label="${es ? 'Volver' : 'Back'}">↩</a>`} />)}
+          </ol>
+        )}
+      </div>
+    </details>
+  ))}
+</div>

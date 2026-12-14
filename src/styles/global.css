@@ -185,6 +185,20 @@ figure .img, figure .ph { margin: 0; }
 .body .ph { margin-block: 1.6em; }
 .body .cap { font-size: var(--t-s); color: var(--muted); margin-top: -0.9em; }
 .body .source { margin-top: 2em; font-size: var(--t-s); }
+/* Article shown in full: original and translation, each closed until clicked */
+.article-text { margin-top: 2em; border-bottom: 1px solid var(--rule); }
+.article-text details { border-top: 1px solid var(--rule); }
+.article-text summary { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; padding: .9em 0; cursor: pointer; list-style: none; font-weight: 600; }
+.article-text summary::-webkit-details-marker { display: none; }
+.article-text summary::after { content: '+'; font-weight: 400; color: var(--muted); }
+.article-text details[open] summary::after { content: '−'; }
+.article-text summary:hover, .article-text summary:focus-visible { text-decoration: underline; }
+.article-body { padding-bottom: 1.6em; }
+.article-body > p + p, .article-body > figure + p, .article-body > p + figure { margin-top: 1em; }
+.article-body figure { margin-block: 1.6em; }
+.article-body sup a { text-decoration: none; color: var(--muted); }
+.article-body .notes { margin-top: 2em; padding-left: 1.2em; font-size: var(--t-s); color: var(--muted); }
+.article-body .notes li + li { margin-top: .5em; }
 .body .source a { border-bottom: 1px solid var(--ink); }
 .ghost, .ghost-body p:not(.cap) { color: var(--placeholder-ink); }
 

@@ -5,6 +5,7 @@ import Slides from '../components/Slides.astro';
 import Embed from '../components/Embed.astro';
 import Loop from '../components/Loop.astro';
 import Compare from '../components/Compare.astro';
+import ArticleText from '../components/ArticleText.astro';
 import { projects, tr, isToAdd, type Lang, type Project } from '../data/projects';
 import { link, depthOf, asset } from '../lib/link';
 import { t } from '../i18n/ui';
@@ -47,6 +48,7 @@ const tryIt = es ? 'Pruébalo aquí' : 'Try it here';
       {p.body ? (
         <div class="body">
           <p class="standfirst">{tr(p.body.standfirst, lang)}</p>
+          {p.article && <ArticleText article={p.article} lang={lang} />}
           {p.body.sections.map((sec, i) => (
             <>
               <h2>{tr(sec.h, lang)}</h2>
