@@ -2,7 +2,7 @@
 
 Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not this one.
 
-## Live on the site (17)
+## Live on the site (16)
 
 | Order | Tier | Title | Year |
 | --- | --- | --- | --- |
@@ -18,7 +18,6 @@ Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not
 | 61 | grid | City Reports: Melilla, Freetown, Cape Town | 2026 |
 | 62 | grid | Bogotá Atlas: an open population model and viewer | 2026 |
 | 63 | grid | Athens 2024: a heat diagnosis for the city | 2025 |
-| 70 | grid | From weekly to under an hour: rebuilding a delivery pipeline | 2021– |
 | 80 | more | BRU: Building Research Unit | 2018–2021 |
 | 90 | more | ZPAE licence checker for Madrid | 2026 |
 | 100 | more | Teaching Space Syntax and geospatial Python | 2025– |

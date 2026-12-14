@@ -620,17 +620,6 @@ const raw: Project[] = [
     ],
   },
   {
-    slug: 'acasa-pipeline', order: 70, tier: 'grid', ratio: '3 / 4', tint: '#eff0ec', year: '2021–',
-    title: { en: 'From weekly to under an hour: rebuilding a delivery pipeline', es: 'De semanal a menos de una hora: rediseño de un flujo de entrega' },
-    category: { en: 'Data engineering', es: 'Ingeniería de datos' },
-    info: [
-      [{ en: 'Client', es: 'Cliente' }, 'ACASA'],
-      [{ en: 'Role', es: 'Rol' }, { en: 'Geospatial data architect', es: 'Arquitecto de datos geoespaciales' }],
-      [{ en: 'Result', es: 'Resultado' }, { en: 'Delivery cut from weekly to under one hour', es: 'Entrega reducida de semanal a menos de una hora' }],
-      [{ en: 'Stack', es: 'Tecnología' }, TO_ADD],
-    ],
-  },
-  {
     // The Building Research Unit at SENSE: the occupancy measurement (the problem) and the research unit
     // built around it (the solution) on one page (Greg, Dec 2026). Absorbs the longlist BRU entry: old-site stub
     // text and the index sheet "BRU pipeline @ sense_"; the Wenlock Road desk-preference study (Dec 2019) can
