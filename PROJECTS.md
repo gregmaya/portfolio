@@ -9,14 +9,14 @@ Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not
 | 10 | featured | The City Science Lab: a room for building and testing tools with the people who run cities | 2023–2025 |
 | 20 | featured | Athens 2030 Climate Neutrality Action Plan | 2024 |
 | 30 | featured | Athens 2024: a heat diagnosis for the city | 2025 |
-| 40 | grid | City Reports: Melilla, Freetown, Cape Town | 2026 |
-| 50 | grid | Bogotá Atlas: an open population model and viewer | 2026 |
 | 55 | grid | J-Graph: justified graphs for buildings, places and networks | 2019– |
 | 55 | more | Spatial configuration: the added value of architecture | 2018 |
 | 57 | grid | Sense of place at Tate Modern: measuring where a building speaks for itself | 2016 |
 | 58 | more | Roundabout simplification: one junction, one node (Google Summer of Code 2022) | 2022 |
 | 59 | grid | ASOS Studios: can the studios leave head office? | 2018–2019 |
 | 60 | grid | Global Expression Report world map | To confirm |
+| 61 | grid | City Reports: Melilla, Freetown, Cape Town | 2026 |
+| 62 | grid | Bogotá Atlas: an open population model and viewer | 2026 |
 | 70 | grid | From weekly to under an hour: rebuilding a delivery pipeline | 2021– |
 | 80 | more | BRU: Building Research Unit | 2018–2021 |
 | 90 | more | ZPAE licence checker for Madrid | 2026 |

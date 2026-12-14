@@ -192,7 +192,7 @@ const raw: Project[] = [
     },
   },
   {
-    slug: 'city-reports', order: 40, tier: 'grid', ratio: '3 / 4', tint: '#eef0f2', year: '2026',
+    slug: 'city-reports', order: 61, tier: 'grid', ratio: '3 / 4', tint: '#eef0f2', year: '2026',
     title: { en: 'City Reports: Melilla, Freetown, Cape Town', es: 'Informes de ciudad: Melilla, Freetown, Ciudad del Cabo' },
     category: { en: 'Spatial planning', es: 'Planificación espacial' },
     info: [
@@ -203,7 +203,7 @@ const raw: Project[] = [
     ],
   },
   {
-    slug: 'bogota-atlas', order: 50, tier: 'grid', ratio: '4 / 3', tint: '#edf0ee', year: '2026',
+    slug: 'bogota-atlas', order: 62, tier: 'grid', ratio: '4 / 3', tint: '#edf0ee', year: '2026',
     title: { en: 'Bogotá Atlas: an open population model and viewer', es: 'Atlas de Bogotá: modelo y visor abiertos de población' },
     category: { en: 'Spatial data', es: 'Datos espaciales' },
     info: [
