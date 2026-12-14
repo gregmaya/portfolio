@@ -63,7 +63,7 @@ Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not
 - Portrait (avatar_nfi): photographer credit
 - J-Graph: workshop photos: photographer credit, and which workshop each is from (7 Sept, CCU Rogelio Salmona; 1 Oct, MAMBO)
 - J-Graph: Casa Río Frío plan (credited in the embed to Fundación Rogelio Salmona): permission to show it
-- SENSE work (Southbank, ASOS, L&G): exact credit line for SENSE and Spacelab (both part of The LAB)
+- SENSE work (Southbank, L&G): exact credit line. ASOS uses "Spacelab (later SENSE)" (Greg, Dec 2026); likely the same pattern
 - Tate Modern: degree name. The dissertation cover says "MSc Built Environment, Spatial Design: Architecture and Cities"; Greg calls it MSc Space Syntax
 - Voto Nacional: team list (entry, not a winner)
 - Jilin: open the March 2017 alignment report (over 10 MB, not readable by the Drive connector) and export the land value per route map

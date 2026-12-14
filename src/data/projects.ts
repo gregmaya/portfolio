@@ -483,7 +483,7 @@ const raw: Project[] = [
     ],
     info: [
       [{ en: 'Client', es: 'Cliente' }, 'ASOS Studios'],
-      [{ en: 'Practice', es: 'Estudio' }, 'Spacelab'],
+      [{ en: 'Practice', es: 'Estudio' }, { en: 'Spacelab (later SENSE)', es: 'Spacelab (después SENSE)' }],
       [{ en: 'Role', es: 'Rol' }, { en: 'Network analysis, spatial strategy, area schedules, VR research', es: 'Análisis de redes, estrategia espacial, programas de áreas, investigación con realidad virtual' }],
       [{ en: 'Options tested', es: 'Opciones estudiadas' }, '5'],
       [{ en: 'Area to stay', es: 'Área si se quedan' }, '3,601 m² (38,760 sq ft)'],
@@ -673,7 +673,7 @@ export const toCheck: string[] = [
   'Portrait (avatar_nfi): photographer credit',
   'J-Graph: workshop photos: photographer credit, and which workshop each is from (7 Sept, CCU Rogelio Salmona; 1 Oct, MAMBO)',
   'J-Graph: Casa Río Frío plan (credited in the embed to Fundación Rogelio Salmona): permission to show it',
-  'SENSE work (Southbank, ASOS, L&G): exact credit line for SENSE and Spacelab (both part of The LAB)',
+  'SENSE work (Southbank, L&G): exact credit line. ASOS uses "Spacelab (later SENSE)" (Greg, Dec 2026); likely the same pattern',
   'Tate Modern: degree name. The dissertation cover says "MSc Built Environment, Spatial Design: Architecture and Cities"; Greg calls it MSc Space Syntax',
   'Voto Nacional: team list (entry, not a winner)',
   'Jilin: open the March 2017 alignment report (over 10 MB, not readable by the Drive connector) and export the land value per route map',
