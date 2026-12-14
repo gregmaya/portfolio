@@ -82,6 +82,23 @@ figure .img, figure .ph { margin: 0; }
 .fig-pair figure, .body .fig-pair .ph { margin: 0; }
 .fig-pair figure .img { width: 100%; max-height: none; }
 .loop + .fig-pair.stills { margin-top: -.4em; }
+/* Before/after figure: the "before" image is clipped at --x; a transparent range input on top takes the drag */
+.compare-frame { position: relative; overflow: hidden; background: #fff; user-select: none; touch-action: pan-y; }
+.compare-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.compare-before { clip-path: inset(0 calc(100% - var(--x)) 0 0); }
+.compare-line { position: absolute; top: 0; bottom: 0; left: var(--x); width: 1px; background: var(--ink); pointer-events: none; }
+.compare-knob { position: absolute; top: 50%; left: 0; transform: translate(-50%, -50%); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 15px; line-height: 1; }
+.compare-tag { position: absolute; top: 10px; padding: 3px 7px; background: rgb(255 255 255 / .85); font-size: var(--t-s); color: var(--ink); pointer-events: none; }
+.compare-tag.l { left: 10px; }
+.compare-tag.r { right: 10px; }
+.compare-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; -webkit-appearance: none; appearance: none; background: none; }
+/* A tall, wide invisible thumb so a finger anywhere on the divider catches it (iOS only drags from the thumb) */
+.compare-range::-webkit-slider-thumb { -webkit-appearance: none; width: 48px; height: 100vh; cursor: ew-resize; }
+.compare-range::-moz-range-thumb { width: 48px; height: 100vh; border: 0; cursor: ew-resize; }
+.compare-frame:has(.compare-range:focus-visible) .compare-knob { outline: 2px solid var(--ink); outline-offset: 3px; }
+.compare-frame.hint .compare-before, .compare-frame.hint .compare-line { animation: compare-hint 1.6s var(--ease); }
+@keyframes compare-hint { 0%, 100% { --x: 50%; } 35% { --x: 30%; } 70% { --x: 70%; } }
+@property --x { syntax: '<percentage>'; inherits: true; initial-value: 50%; }
 /* Slideshow figure */
 .slides-frame { position: relative; overflow: hidden; background: var(--placeholder); box-shadow: var(--screen-shadow); }
 .slides .slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .7s var(--ease); }

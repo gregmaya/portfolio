@@ -1,0 +1,40 @@
+---
+// Before/after figure: two images with the same layout, stacked. Drag the
+// divider (or use the arrow keys on it) to wipe from one to the other.
+import { asset } from '../lib/link';
+import { tr, type Lang, type T } from '../data/projects';
+
+interface Side { src: string; alt: T; label: T }
+interface Props { before: Side; after: Side; ratio: string; caption: T; lang: Lang }
+const { before, after, ratio, caption, lang } = Astro.props;
+const es = lang === 'es';
+---
+<figure class="compare">
+  <div class="compare-frame" style={`aspect-ratio:${ratio};--x:50%`}>
+    <img class="compare-after" src={asset(after.src)} alt={tr(after.alt, lang)} loading="lazy" decoding="async" />
+    <img class="compare-before" src={asset(before.src)} alt={tr(before.alt, lang)} loading="lazy" decoding="async" />
+    <span class="compare-line" aria-hidden="true"><span class="compare-knob">↔</span></span>
+    <span class="compare-tag l" aria-hidden="true">{tr(before.label, lang)}</span>
+    <span class="compare-tag r" aria-hidden="true">{tr(after.label, lang)}</span>
+    <input class="compare-range" type="range" min="0" max="100" value="50" step="1"
+           aria-label={es ? `Deslizar entre ${tr(before.label, lang)} y ${tr(after.label, lang)}` : `Slide between ${tr(before.label, lang)} and ${tr(after.label, lang)}`} />
+  </div>
+  <figcaption class="cap">{tr(caption, lang)}</figcaption>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.compare-frame').forEach(frame => {
+    const range = frame.querySelector<HTMLInputElement>('.compare-range')!;
+    const set = () => frame.style.setProperty('--x', `${range.value}%`);
+    range.addEventListener('input', set);
+    // A first sweep hints that the image can be dragged; skipped with reduced motion.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      frame.classList.add('hint');
+      setTimeout(() => frame.classList.remove('hint'), 1600);
+    }, { threshold: 0.6 });
+    io.observe(frame);
+  });
+</script>

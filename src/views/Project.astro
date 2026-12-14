@@ -4,6 +4,7 @@ import Ph from '../components/Ph.astro';
 import Slides from '../components/Slides.astro';
 import Embed from '../components/Embed.astro';
 import Loop from '../components/Loop.astro';
+import Compare from '../components/Compare.astro';
 import { projects, tr, isToAdd, type Lang, type Project } from '../data/projects';
 import { link, depthOf, asset } from '../lib/link';
 import { t } from '../i18n/ui';
@@ -53,6 +54,9 @@ const tryIt = es ? 'Pruébalo aquí' : 'Try it here';
               {p.figures?.[i]?.slides && (
                 <Slides slides={p.figures[i].slides!} ratio={p.figures[i].ratio} caption={p.figures[i].caption} lang={lang} />
               )}
+              {p.figures?.[i]?.compare && (
+                <Compare before={p.figures[i].compare![0]} after={p.figures[i].compare![1]} ratio={p.figures[i].ratio} caption={p.figures[i].caption} lang={lang} />
+              )}
               {p.figures?.[i]?.youtube && (
                 <Loop youtube={p.figures[i].youtube!} rate={p.figures[i].rate} src={p.figures[i].src} ratio={p.figures[i].ratio} alt={p.figures[i].alt} caption={p.figures[i].caption} lang={lang} />
               )}
@@ -69,7 +73,7 @@ const tryIt = es ? 'Pruébalo aquí' : 'Try it here';
                   <figcaption class="cap">{tr(p.figures[i].caption, lang)}</figcaption>
                 </figure>
               )}
-              {p.figures?.[i] && !p.figures[i].slides && !p.figures[i].embed && !p.figures[i].youtube && (
+              {p.figures?.[i] && !p.figures[i].slides && !p.figures[i].embed && !p.figures[i].youtube && !p.figures[i].compare && (
                 <figure><Ph ratio={p.figures[i].ratio} label={`Fig. ${i + 1}`} src={p.figures[i].src} alt={tr(p.figures[i].alt, lang)} class={p.figures[i].shot ? 'shot' : undefined} /><figcaption class="cap">{tr(p.figures[i].caption, lang)}</figcaption></figure>
               )}
             </>

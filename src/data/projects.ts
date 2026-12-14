@@ -8,6 +8,7 @@ export type Tier = 'featured' | 'grid' | 'more';
 type T = string | { en: string; es: string };
 
 export interface Slide { src: string; alt: T; caption: T }
+export interface Side { src: string; alt: T; label: T }
 // An info cell is text, or one or more links (shown as `label ↗`, separated by ·).
 // A url without http(s) is a page on this site, e.g. 'projects/j-graph' (shown as `label →`).
 export interface InfoLink { label: T; url: string }
@@ -30,9 +31,10 @@ export interface Project {
   // `embed` (a URL) makes it a live tool that loads only on click, with `src` as its poster;
   // `mratio` and `msrc` are its aspect ratio and poster on phones.
   // `youtube` (a video id) makes it a silent loop that plays on its own, `rate` its speed (max 2), `src` its poster.
+  // `compare` (two images with the same layout: before, after) makes a drag-to-wipe figure.
   // `stills` puts two small screenshots side by side under it.
   // `shot` marks a software screenshot (gets the screen shadow). `null` leaves a section without a figure.
-  figures?: ({ src?: string; slides?: Slide[]; embed?: string; youtube?: string; rate?: number; stills?: { src: string; ratio: string; alt: T; caption: T }[]; mratio?: string; msrc?: string; shot?: boolean; ratio: string; alt: T; caption: T } | null)[];
+  figures?: ({ src?: string; slides?: Slide[]; compare?: [Side, Side]; embed?: string; youtube?: string; rate?: number; stills?: { src: string; ratio: string; alt: T; caption: T }[]; mratio?: string; msrc?: string; shot?: boolean; ratio: string; alt: T; caption: T } | null)[];
   // Two small figures side by side after the text, sized so both come out the same height. `youtube` (a video id) puts a video in the slot,
   // with `src` as its poster; YouTube loads only on play.
   pair?: { src?: string; youtube?: string; ratio: string; alt: T; caption: T }[];
@@ -436,7 +438,7 @@ const raw: Project[] = [
     title: { en: 'ASOS Studios: can the studios leave head office?', es: 'ASOS Studios: ¿pueden los estudios dejar la sede?' },
     category: { en: 'Workplace strategy', es: 'Estrategia de espacios de trabajo' },
     // Source: Spacelab board deck "Asos Studios", 8 Jan 2019, its Appendix 1 and 2, the studio network PDFs,
-    // the team cluster diagrams and the VR photo of 20 Dec 2018 (Drive: WEBSITE Greg / ASOS; staged in portfolio-material/asos).
+    // the team cluster diagrams and VR photos of 20 Dec 2018 (Drive: WEBSITE Greg / ASOS, plus photos Greg sent; staged in portfolio-material/asos).
     // Outcome after the board presentation is unknown: leave it out.
     cover: {
       src: 'images/asos/non-purple-axo.webp',
@@ -444,35 +446,40 @@ const raw: Project[] = [
     },
     figures: [
       null,
-      { slides: [
-          { src: 'images/asos/network-current.webp',
-            alt: { en: 'The current team network, with Quality Control, Model Studios and Shoot Operations at its centre and IT, R&D and the outside teams at the edges', es: 'La red actual de equipos, con Quality Control, Model Studios y Shoot Operations en el centro e IT, R&D y los equipos externos en los bordes' },
-            caption: { en: 'As it was.', es: 'Tal como era.' } },
-          { src: 'images/asos/network-ideal.webp',
-            alt: { en: 'The ideal team network, with IT now coloured as a Studios team and Video & Studio at the centre', es: 'La red ideal de equipos, con IT ya coloreado como equipo de los Estudios y Video & Studio en el centro' },
-            caption: { en: 'The ideal network. IT now counts as part of the Studios.', es: 'La red ideal. IT pasa a contar como parte de los Estudios.' } },
-          { src: 'images/asos/network-current-product-flows.webp',
-            alt: { en: 'The current network in grey with coloured arrows for product moving between Buy The Look, Shoot Operations, Model Studios, the warehouse, the sample sale and retail teams', es: 'La red actual en gris con flechas de colores para el producto que circula entre Buy The Look, Shoot Operations, Model Studios, el almacén, la venta de muestras y los equipos de retail' },
-            caption: { en: 'Product flows over the current network.', es: 'Los flujos de producto sobre la red actual.' } },
+      { compare: [
+          { src: 'images/asos/network-current.webp', label: { en: 'Teams', es: 'Equipos' },
+            alt: { en: 'The current team network: yellow circles for Studios teams and green for teams outside, sized by headcount, with Quality Control, Model Studios and Shoot Operations at the centre', es: 'La red actual de equipos: círculos amarillos para los equipos de los Estudios y verdes para los de fuera, con tamaño según la plantilla, y Quality Control, Model Studios y Shoot Operations en el centro' } },
+          { src: 'images/asos/network-current-product-flows.webp', label: { en: 'Product', es: 'Producto' },
+            alt: { en: 'The same network in grey with coloured arrows for product moving between Buy The Look, Shoot Operations, Model Studios, the warehouse, the sample sale and retail teams', es: 'La misma red en gris con flechas de colores para el producto que circula entre Buy The Look, Shoot Operations, Model Studios, el almacén, la venta de muestras y los equipos de retail' } },
         ],
         ratio: '1800 / 1525', alt: '',
-        caption: { en: 'Who works with whom, from the staff survey. Circle size is team size; yellow teams belong to the Studios, green ones sit outside.', es: 'Quién trabaja con quién, según la encuesta al personal. El tamaño del círculo es el del equipo; los amarillos pertenecen a los Estudios, los verdes están fuera.' } },
-      { slides: [
-          { src: 'images/asos/team-clusters-flows.webp',
-            alt: { en: 'Studios teams grouped into grey clusters around a central Fluid Studio, with dashed coloured lines for styling garments, scheduled garments and models, and links out to the warehouse, sample management, retail teams and model agencies', es: 'Los equipos de los Estudios agrupados en manchas grises alrededor de un Fluid Studio central, con líneas discontinuas de colores para prendas de estilismo, prendas programadas y modelos, y enlaces hacia el almacén, la gestión de muestras, los equipos de retail y las agencias de modelos' },
-            caption: { en: 'Clusters and the flows between them: styling garments, scheduled garments, models and links outside the Studios.', es: 'Los grupos y los flujos entre ellos: prendas de estilismo, prendas programadas, modelos y enlaces fuera de los Estudios.' } },
-          { src: 'images/asos/home-zones.webp',
-            alt: { en: 'The same clusters as home zones, solid for teams that must stay together and dashed for loose boundaries, labelled with desk ratios of 1:1.2 and 1:1.4', es: 'Los mismos grupos como zonas base, continuas para los equipos que deben estar juntos y discontinuas para los límites flexibles, con ratios de puestos de 1:1,2 y 1:1,4' },
-            caption: { en: 'Home zones, with a suggested headcount-to-desk ratio for each.', es: 'Zonas base, con una ratio sugerida de personas por puesto en cada una.' } },
+        caption: { en: 'Drag to compare. Who works with whom, from the staff survey, against how product moves over the same network. Circle size is team size; yellow teams belong to the Studios, green ones sit outside.', es: 'Desliza para comparar. Quién trabaja con quién, según la encuesta al personal, frente a cómo circula el producto sobre la misma red. El tamaño del círculo es el del equipo; los amarillos pertenecen a los Estudios, los verdes están fuera.' } },
+      { src: 'images/asos/network-ideal.webp', ratio: '1800 / 1525',
+        alt: { en: 'The ideal team network, with Video & Studio as the largest circle at the centre and IT coloured as a Studios team', es: 'La red ideal de equipos, con Video & Studio como el círculo más grande en el centro e IT coloreado como equipo de los Estudios' },
+        caption: { en: 'The ideal network.', es: 'La red ideal.' } },
+      { compare: [
+          { src: 'images/asos/team-clusters-flows.webp', label: { en: 'Flows', es: 'Flujos' },
+            alt: { en: 'Studios teams grouped into grey clusters around a central Fluid Studio, with dashed coloured lines for styling garments, scheduled garments and models, and links out to the warehouse, sample management, retail teams and model agencies', es: 'Los equipos de los Estudios agrupados en manchas grises alrededor de un Fluid Studio central, con líneas discontinuas de colores para prendas de estilismo, prendas programadas y modelos, y enlaces hacia el almacén, la gestión de muestras, los equipos de retail y las agencias de modelos' } },
+          { src: 'images/asos/home-zones.webp', label: { en: 'Home zones', es: 'Zonas base' },
+            alt: { en: 'The same clusters as home zones, solid for teams that must stay together and dashed for loose boundaries, labelled with desk ratios of 1:1.2 and 1:1.4', es: 'Los mismos grupos como zonas base, continuas para los equipos que deben estar juntos y discontinuas para los límites flexibles, con ratios de puestos de 1:1,2 y 1:1,4' } },
         ],
         ratio: '2000 / 1570', alt: '',
-        caption: { en: 'From network to plan.', es: 'De la red al plano.' } },
+        caption: { en: 'Drag to compare. The clusters with the flows between them: styling garments, scheduled garments, models and links outside the Studios. Then the same clusters as home zones, with a suggested headcount-to-desk ratio for each.', es: 'Desliza para comparar. Los grupos con los flujos entre ellos: prendas de estilismo, prendas programadas, modelos y enlaces fuera de los Estudios. Después, los mismos grupos como zonas base, con una ratio sugerida de personas por puesto en cada una.' } },
       { src: 'images/asos/detailed-connectivity.webp', ratio: '1012 / 1036',
         alt: { en: 'Diagram of the Studios brief: four entrances from outside on the left lead through the canteen, atrium, post room and goods in to workspaces, meeting rooms, the salon, the styling wardrobe and a large green block of fluid studios, each space coloured by team', es: 'Diagrama del programa de los Estudios: cuatro entradas desde el exterior a la izquierda llevan por la cafetería, el atrio, la sala de correo y la entrada de mercancías a las zonas de trabajo, salas de reuniones, el salón, el vestuario de estilismo y un gran bloque verde de estudios fluidos, cada espacio coloreado por equipo' },
         caption: { en: 'Detailed connectivity. Boxes are spaces drawn to area, coloured by the team that uses them; lines are the connections each one needs.', es: 'Conectividad detallada. Las cajas son espacios a escala de su área, coloreados por el equipo que los usa; las líneas, las conexiones que cada uno necesita.' } },
-      { src: 'images/asos/vr-test.webp', ratio: '1200 / 1500',
-        alt: { en: 'A man in a VR headset faces a wall screen showing the inside of a 3D model, while two colleagues stand beside him and watch, one holding notes', es: 'Un hombre con gafas de realidad virtual frente a una pantalla que muestra el interior de un modelo 3D, mientras dos compañeros a su lado observan, una con notas en la mano' },
-        caption: { en: 'A VR session, 20 December 2018.', es: 'Una sesión de realidad virtual, 20 de diciembre de 2018.' } },
+      null,
+    ],
+    pair: [
+      { src: 'images/asos/vr-setup.webp', ratio: '3 / 4',
+        alt: { en: 'An empty room with a pegboard wall, a screen showing a white 3D corridor in Enscape, two tracking sensors on tripods and a VR headset on a stool', es: 'Una sala vacía con pared perforada, una pantalla con un pasillo 3D blanco en Enscape, dos sensores de seguimiento en trípodes y unas gafas de realidad virtual sobre un taburete' },
+        caption: { en: 'Setting up, 08:42.', es: 'Preparando la sala, 8:42.' } },
+      { src: 'images/asos/vr-session.webp', ratio: '3 / 4',
+        alt: { en: 'A man in a VR headset holds a controller in front of the screen while a colleague explains and another takes notes', es: 'Un hombre con gafas de realidad virtual sostiene un mando frente a la pantalla mientras un compañero explica y otra toma notas' },
+        caption: { en: 'In the model.', es: 'Dentro del modelo.' } },
+      { src: 'images/asos/vr-second-room.webp', ratio: '3 / 4',
+        alt: { en: 'Two people in VR headsets in a second room with concrete walls and hanging bulbs, with others watching a screen behind them', es: 'Dos personas con gafas de realidad virtual en una segunda sala de paredes de hormigón y bombillas colgantes, con otras mirando una pantalla detrás' },
+        caption: { en: 'The second room, 16:07.', es: 'La segunda sala, 16:07.' } },
     ],
     info: [
       [{ en: 'Client', es: 'Cliente' }, 'ASOS Studios'],
@@ -481,7 +488,7 @@ const raw: Project[] = [
       [{ en: 'Options tested', es: 'Opciones estudiadas' }, '5'],
       [{ en: 'Area to stay', es: 'Área si se quedan' }, '3,601 m² (38,760 sq ft)'],
       [{ en: 'Area to move', es: 'Área si se mudan' }, '4,913 m² (52,880 sq ft)'],
-      [{ en: 'Tools', es: 'Herramientas' }, 'Gephi · QGIS'],
+      [{ en: 'Tools', es: 'Herramientas' }, 'Gephi · QGIS · Enscape'],
       [{ en: 'Board presentation', es: 'Presentación al consejo' }, { en: '8 January 2019', es: '8 de enero de 2019' }],
     ],
     body: {
@@ -498,20 +505,26 @@ const raw: Project[] = [
         { h: { en: 'Who works with whom', es: 'Quién trabaja con quién' }, p: [
           { en: 'Before drawing any plan I needed to know how the Studios actually worked. A staff survey asked each team who they worked with, and I drew the answers as a network in Gephi: each team a circle sized by its headcount, each line a working relationship. The shoot teams, Quality Control and Model Studios form a dense core. IT, R&D and the teams outside the Studios hang off the edge.',
             es: 'Antes de dibujar ningún plano necesitaba saber cómo funcionaban de verdad los Estudios. Una encuesta preguntó a cada equipo con quién trabajaba, y dibujé las respuestas como una red en Gephi: cada equipo, un círculo del tamaño de su plantilla; cada línea, una relación de trabajo. Los equipos de rodaje, Quality Control y Model Studios forman un núcleo denso. IT, R&D y los equipos de fuera de los Estudios cuelgan del borde.' },
-          { en: 'Then I drew product on top. Garments move between Shoot Operations, Buy The Look, the warehouse, the sample sale and the retail teams, and those routes decide where goods in, storage and the styling wardrobe have to sit.',
-            es: 'Después dibujé encima el producto. Las prendas circulan entre Shoot Operations, Buy The Look, el almacén, la venta de muestras y los equipos de retail, y esos recorridos deciden dónde tienen que ir la entrada de mercancías, el almacenaje y el vestuario de estilismo.' },
+          { en: 'People are only half of it. Garments move between Shoot Operations, Buy The Look, the warehouse, the sample sale and the retail teams, so I drew product over the same network. Those routes decide where goods in, storage and the styling wardrobe have to sit.',
+            es: 'Las personas son solo la mitad. Las prendas circulan entre Shoot Operations, Buy The Look, el almacén, la venta de muestras y los equipos de retail, así que dibujé el producto sobre la misma red. Esos recorridos deciden dónde tienen que ir la entrada de mercancías, el almacenaje y el vestuario de estilismo.' },
         ] },
-        { h: { en: 'Teams that must stay together', es: 'Equipos que deben estar juntos' }, p: [
-          { en: 'The network turned into clusters. Some teams had to sit together; others could split to suit the building. The fluid studio sits in the middle, the deck\'s term for studios that combine stills and video and can merge into larger rooms. Every cluster got a headcount-to-desk ratio, 1:1.2 or 1:1.4.',
-            es: 'La red se convirtió en grupos. Algunos equipos tenían que estar juntos; otros se podían separar según el edificio. En el centro está el estudio fluido, el término de la presentación para estudios que combinan foto fija y vídeo y se pueden unir en salas más grandes. Cada grupo recibió una ratio de personas por puesto, 1:1,2 o 1:1,4.' },
+        { h: { en: 'The network they wanted', es: 'La red que querían' }, p: [
+          { en: 'A second network showed the ideal. Video & Studio moves to the centre, and IT is drawn as part of the Studios instead of a team outside.',
+            es: 'Una segunda red mostraba el ideal. Video & Studio pasa al centro, e IT se dibuja como parte de los Estudios en vez de como un equipo de fuera.' },
         ] },
-        { h: { en: 'Detailed connectivity', es: 'Conectividad detallada' }, p: [
+        { h: { en: 'From network to zones', es: 'De la red a las zonas' }, p: [
+          { en: 'This is where the social network turns into a spatial one. The teams the network shows working most closely are grouped into clusters, and the clusters become home zones: solid where teams must stay together, dashed where a group can be split to suit the building. The product and model flows stay on the drawing, because those are the trips the plan has to keep short.',
+            es: 'Aquí es donde la red social se convierte en una espacial. Los equipos que la red muestra trabajando más de cerca se agrupan, y los grupos pasan a ser zonas base: continuas donde los equipos deben estar juntos, discontinuas donde un grupo se puede separar según el edificio. Los flujos de producto y de modelos siguen en el dibujo, porque son los recorridos que el plano tiene que mantener cortos.' },
+          { en: 'The fluid studio sits in the middle, the deck\'s term for studios that combine stills and video and can merge into larger rooms. Every zone got a headcount-to-desk ratio, 1:1.2 or 1:1.4.',
+            es: 'En el centro está el estudio fluido, el término de la presentación para estudios que combinan foto fija y vídeo y se pueden unir en salas más grandes. Cada zona recibió una ratio de personas por puesto, 1:1,2 o 1:1,4.' },
+        ] },
+        { h: { en: 'Zones into rooms', es: 'De zonas a salas' }, p: [
           { en: 'The last diagram puts every space of the brief in one sequence. Four doors from outside, the canteen, the atrium, the post room and goods in, lead through the workspaces and meeting rooms to the salon, the styling wardrobe and the fluid studios at the deep end. It reads like a justified graph laid out as a plan. For the Non-Purple Building the deck tested three studio layouts: six clusters of four studios, three of eight, or five and a half of four.',
             es: 'El último diagrama pone todos los espacios del programa en una sola secuencia. Cuatro puertas desde el exterior, la cafetería, el atrio, la sala de correo y la entrada de mercancías, llevan por las zonas de trabajo y las salas de reuniones al salón, el vestuario de estilismo y los estudios fluidos al fondo. Se lee como un grafo justificado dispuesto como plano. Para el Non-Purple Building la presentación probó tres distribuciones de estudios: seis grupos de cuatro estudios, tres de ocho, o cinco y medio de cuatro.' },
         ] },
         { h: { en: 'Testing in VR', es: 'Probar en realidad virtual' }, p: [
-          { en: 'The brief included a test area and VR room next to the showroom and R&D. Before the board presentation we ran a VR session, with one person walking through a 3D model in a headset while the rest watched the same view on a screen.',
-            es: 'El programa incluía una zona de pruebas y una sala de realidad virtual junto a la sala de exposición y R&D. Antes de la presentación al consejo hicimos una sesión de realidad virtual: una persona recorría un modelo 3D con gafas mientras el resto veía lo mismo en una pantalla.' },
+          { en: 'The brief included a test area and VR room next to the showroom and R&D. On 20 December 2018 we ran VR sessions in two rooms with an Enscape model on an HTC Vive: one person walked through the model in the headset while the others watched the same view on a screen.',
+            es: 'El programa incluía una zona de pruebas y una sala de realidad virtual junto a la sala de exposición y R&D. El 20 de diciembre de 2018 hicimos sesiones de realidad virtual en dos salas con un modelo de Enscape en unas HTC Vive: una persona recorría el modelo con las gafas mientras los demás veían lo mismo en una pantalla.' },
         ] },
       ],
     },
@@ -662,5 +675,4 @@ export const toCheck: string[] = [
   'Tate Modern: degree name. The dissertation cover says "MSc Built Environment, Spatial Design: Architecture and Cities"; Greg calls it MSc Space Syntax',
   'Voto Nacional: team list (entry, not a winner)',
   'Jilin: open the March 2017 alignment report (over 10 MB, not readable by the Drive connector) and export the land value per route map',
-  'ASOS: only one VR research photo found in Drive (20 Dec 2018); are there more?',
 ];
