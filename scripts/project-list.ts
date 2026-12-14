@@ -12,7 +12,7 @@ const out = [
   '',
   row(['Order', 'Tier', 'Title', 'Year']),
   row(['---', '---', '---', '---']),
-  ...projects.map(p => row([String(p.order), p.tier, tr(p.title, 'en'), p.year || 'To confirm'])),
+  ...projects.map(p => row([String(p.order), p.tier + (p.cardOnly ? ' (card only, no page)' : ''), tr(p.title, 'en'), p.year || 'To confirm'])),
   '',
   `## Longlist, not published (${longlist.length})`,
   '',

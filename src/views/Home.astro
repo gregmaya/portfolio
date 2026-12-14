@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Ph from '../components/Ph.astro';
-import { projects, tr, type Lang } from '../data/projects';
+import { projects, hasPage, tr, type Lang } from '../data/projects';
 import { link, depthOf } from '../lib/link';
 import { t } from '../i18n/ui';
 
@@ -10,6 +10,9 @@ const { lang } = Astro.props;
 const u = t(lang);
 const depth = depthOf(lang, '');
 const href = (slug: string) => link(`projects/${slug}`, lang, depth);
+// A card-only project shows its card without a link (see `cardOnly` in the data file).
+const tag = (p: (typeof projects)[number]) => hasPage(p) ? 'a' : 'div';
+const to = (p: (typeof projects)[number]) => hasPage(p) ? href(p.slug) : undefined;
 const meta = (p: (typeof projects)[number]) => [tr(p.category, lang), p.year].filter(Boolean).join(' · ');
 
 const featured = projects.filter(p => p.tier === 'featured');
@@ -26,34 +29,34 @@ const quads = ['q1', 'q2', 'q3', 'q4'];
   </section>
 
   <section class="row grid" aria-label="Featured">
-    <a class="card lead" href={href(lead.slug)}>
+    {(() => { const T = tag(lead); return <T class="card lead" href={to(lead)}>
       <div class="head">
         <h2>{tr(lead.title, lang)}</h2>
         <p class="meta">{meta(lead)}</p>
       </div>
       <Ph ratio={lead.ratio} label="Cover" vt={`cover-${lead.slug}`} src={lead.cover?.src} alt={lead.cover ? tr(lead.cover.alt, lang) : undefined} />
-    </a>
-    {rest.map((p, i) => (
-      <a class:list={['card', slots[i]]} href={href(p.slug)}>
+    </T>; })()}
+    {rest.map((p, i) => { const T = tag(p); return (
+      <T class:list={['card', slots[i]]} href={to(p)}>
         <div class="head">
           <h2>{tr(p.title, lang)}</h2>
           <p class="meta">{meta(p)}</p>
         </div>
         <Ph ratio={p.ratio} label="Cover" vt={`cover-${p.slug}`} src={p.cover?.src} alt={p.cover ? tr(p.cover.alt, lang) : undefined} />
-      </a>
-    ))}
+      </T>
+    ); })}
   </section>
 
   <section class="row grid" aria-label="Selected">
-    {grid.map((p, i) => (
-      <a class:list={['card', quads[i % 4]]} href={href(p.slug)}>
+    {grid.map((p, i) => { const T = tag(p); return (
+      <T class:list={['card', quads[i % 4]]} href={to(p)}>
         <div class="head">
           <h2>{tr(p.title, lang)}</h2>
           <p class="meta">{meta(p)}</p>
         </div>
         <Ph ratio={p.ratio} label="Cover" vt={`cover-${p.slug}`} src={p.cover?.src} alt={p.cover ? tr(p.cover.alt, lang) : undefined} />
-      </a>
-    ))}
+      </T>
+    ); })}
   </section>
 
   <section class="more grid" aria-labelledby="more-title">
@@ -64,11 +67,11 @@ const quads = ['q1', 'q2', 'q3', 'q4'];
     <ul class="more-list">
       {more.map(p => (
         <li>
-          <a href={href(p.slug)}>
+          {(() => { const T = tag(p); return <T class="more-item" href={to(p)}>
             <Ph ratio="1 / 1" label="Thumb" vt={`cover-${p.slug}`} src={p.thumb ?? p.cover?.src} alt="" />
             <span class="t">{tr(p.title, lang)}</span>
             <span class="m">{meta(p)}</span>
-          </a>
+          </T>; })()}
         </li>
       ))}
     </ul>

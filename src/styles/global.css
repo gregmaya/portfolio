@@ -144,6 +144,7 @@ figure .img, figure .ph { margin: 0; }
 .card { display: block; }
 .card:hover { text-decoration: none; }
 .card:hover h2 { text-decoration: underline; text-underline-offset: 3px; }
+div.card:hover h2 { text-decoration: none; }   /* card-only project: nothing to click */
 .card .head { min-height: 5.2em; margin-bottom: 18px; }
 .card h2 { font-size: var(--t-l); line-height: 1.2; font-weight: 500; letter-spacing: -0.01em; }
 .lead { grid-column: 1 / 7; }
@@ -158,7 +159,7 @@ figure .img, figure .ph { margin: 0; }
 .more-head h2 { font-size: var(--t-l); font-weight: 500; }
 .more-list { grid-column: 4 / 13; list-style: none; margin: 0; padding: 0; }
 .more-list li { border-bottom: 1px solid var(--rule); }
-.more-list a { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 18px; align-items: center; padding-block: 12px; }
+.more-list .more-item { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 18px; align-items: center; padding-block: 12px; }
 .more-list .ph { padding: 0; }
 .more-list .ph span { display: none; }
 .more-list .t { font-weight: 500; }
@@ -293,7 +294,7 @@ figure .img, figure .ph { margin: 0; }
   .row { row-gap: 48px; }
 
   .more-head, .more-list { grid-column: 1 / 13; }
-  .more-list a { grid-template-columns: 56px minmax(0, 1fr); }
+  .more-list .more-item { grid-template-columns: 56px minmax(0, 1fr); }
   .more-list .m { grid-column: 2; margin-top: -14px; }
 
   .p-left { grid-column: 1 / 13; grid-template-columns: minmax(0, 1fr); }

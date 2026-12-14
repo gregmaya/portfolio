@@ -7,7 +7,7 @@ Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not
 | Order | Tier | Title | Year |
 | --- | --- | --- | --- |
 | 10 | featured | The City Science Lab: a room for building and testing tools with the people who run cities | 2023–2025 |
-| 15 | featured | Healthy Transport: where a bus stop does the most good | 2026– |
+| 15 | featured (card only, no page) | Healthy Transport: where a bus stop does the most good | 2026– |
 | 20 | featured | Athens 2030 Climate Neutrality Action Plan | 2024 |
 | 55 | grid | J-Graph: justified graphs for buildings, places and networks | 2019– |
 | 55 | more | Spatial configuration: the added value of architecture | 2018 |

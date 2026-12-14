@@ -20,6 +20,9 @@ export interface Project {
   slug: string;
   order: number;
   tier: Tier;
+  // Card only: the card and its image show on the home page, but the published site has no page
+  // behind it (no link). The page still builds on the local dev server, to keep working on it.
+  cardOnly?: boolean;
   title: T;
   category: T;
   year: string;
@@ -131,7 +134,8 @@ const raw: Project[] = [
     // repo README (github.com/gregmaya/healthy-transport). Images: the tool's own narrative illustrations
     // (web/images/narrative, base + layer composites) and its "sweet spot" chart. The live map views carry
     // "API KEY REQUIRED" basemap watermarks, so none are used here until that is fixed.
-    slug: 'healthy-transport', order: 15, tier: 'featured', ratio: '1 / 1', tint: '#eef2f5', year: '2026–',
+    slug: 'healthy-transport', order: 15, tier: 'featured', cardOnly: true, // page still in progress (Greg, Dec 2026)
+    ratio: '1 / 1', tint: '#eef2f5', year: '2026–',
     title: { en: 'Healthy Transport: where a bus stop does the most good', es: 'Healthy Transport: dónde una parada de bus hace más bien' },
     category: { en: 'Transport and health', es: 'Transporte y salud' },
     cover: {
@@ -695,6 +699,9 @@ const raw: Project[] = [
 ];
 
 export const projects = [...raw].sort((a, b) => a.order - b.order);
+// Whether a project has a page to link to: always on the dev server, never for a card-only project when published.
+export const hasPage = (p: Project) => !p.cardOnly || !!import.meta.env?.DEV;
+export const withPages = () => projects.filter(hasPage);
 export const isToAdd = (v: T) => v === TO_ADD;
 
 // ---------------------------------------------------------------------------
