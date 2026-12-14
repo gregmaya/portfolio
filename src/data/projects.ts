@@ -127,6 +127,70 @@ const raw: Project[] = [
     },
   },
   {
+    // Greg's own ongoing R&D (CV: "Healthy Transport, ongoing R&D prototype"). Facts from the live tool's text and the
+    // repo README (github.com/gregmaya/healthy-transport). Images: the tool's own narrative illustrations
+    // (web/images/narrative, base + layer composites) and its "sweet spot" chart. The live map views carry
+    // "API KEY REQUIRED" basemap watermarks, so none are used here until that is fixed.
+    slug: 'healthy-transport', order: 15, tier: 'featured', ratio: '1 / 1', tint: '#eef2f5', year: '2026–',
+    title: { en: 'Healthy Transport: where a bus stop does the most good', es: 'Healthy Transport: dónde una parada de bus hace más bien' },
+    category: { en: 'Transport and health', es: 'Transporte y salud' },
+    cover: {
+      src: 'images/healthy-transport/cover.webp',
+      alt: { en: 'Axonometric of a Nørrebro street block in white, with a park in green: two homes marked in orange and the dashed walk from each to a bus stop marked in blue', es: 'Axonometría de unas manzanas de Nørrebro en blanco, con un parque en verde: dos viviendas marcadas en naranja y el recorrido a pie de cada una hasta una parada de bus marcada en azul' },
+    },
+    figures: [
+      { src: 'images/healthy-transport/walking-times.webp', ratio: '1252 / 848',
+        alt: { en: 'The same Nørrebro blocks with the areas within 5, 10 and 15 minutes’ walk of the bus stop shaded in deepening blue', es: 'Las mismas manzanas de Nørrebro con las zonas a 5, 10 y 15 minutos a pie de la parada sombreadas en azul cada vez más intenso' },
+        caption: { en: 'Five, ten and fifteen minutes’ walk from one stop, along the streets.', es: 'Cinco, diez y quince minutos a pie desde una parada, por las calles.' } },
+      { src: 'images/healthy-transport/sweet-spot.webp', ratio: '1140 / 830',
+        alt: { en: 'Chart of health benefit against walking time to a stop: three bell curves for children, elderly and working-age people, falling to zero at 7, 8 and 10 minutes; walks that are too short give no benefit, walks that are too long put people off', es: 'Gráfico del beneficio para la salud según el tiempo de caminata hasta una parada: tres curvas de campana para niños, mayores y población en edad de trabajar, que llegan a cero a los 7, 8 y 10 minutos; las caminatas muy cortas no aportan beneficio y las muy largas disuaden' },
+        caption: { en: 'One benefit curve per group. Children’s benefit ends at about 7 minutes, the elderly’s at 8, working-age adults’ at 10.', es: 'Una curva de beneficio por grupo. El de los niños termina hacia los 7 minutos, el de los mayores a los 8 y el de los adultos en edad de trabajar a los 10.' } },
+      null,
+      null,
+      null,
+    ],
+    info: [
+      [{ en: 'Type', es: 'Tipo' }, { en: 'Independent R&D, ongoing prototype', es: 'I+D independiente, prototipo en curso' }],
+      [{ en: 'Place', es: 'Lugar' }, { en: 'Nørrebro, Copenhagen', es: 'Nørrebro, Copenhague' }],
+      [{ en: 'Working now', es: 'Funciona ya' }, { en: 'Bus stops', es: 'Paradas de bus' }],
+      [{ en: 'In progress', es: 'En curso' }, { en: 'Rail, cycling, green spaces', es: 'Tren, bicicleta, zonas verdes' }],
+      [{ en: 'Tools', es: 'Herramientas' }, 'Python (pandas, GeoPandas, scikit-learn) · CitySeer · MapLibre GL JS'],
+      [{ en: 'Data', es: 'Datos' }, { en: 'SDFI (Dataforsyningen) · Open Data DK · Statistics Denmark · City of Copenhagen · OpenStreetMap', es: 'SDFI (Dataforsyningen) · Open Data DK · Estadísticas de Dinamarca · Ayuntamiento de Copenhague · OpenStreetMap' }],
+      [{ en: 'Links', es: 'Enlaces' }, [
+        { label: { en: 'Open the tool', es: 'Abrir la herramienta' }, url: 'https://gregmaya.github.io/healthy-transport/' },
+        { label: { en: 'Code', es: 'Código' }, url: 'https://github.com/gregmaya/healthy-transport' },
+      ]],
+    ],
+    body: {
+      standfirst: {
+        en: 'Where a bus stop sits on a street decides how far people walk to reach it, and that walk is exercise. Healthy Transport is a prototype that scores every stretch of Nørrebro’s bus routes by the health benefit a stop there would bring to the people who live around it, so planners can weigh health alongside the usual criteria.',
+        es: 'El lugar de una parada de bus en la calle decide cuánto camina la gente para llegar a ella, y esa caminata es ejercicio. Healthy Transport es un prototipo que puntúa cada tramo de las rutas de bus de Nørrebro según el beneficio para la salud que una parada allí traería a quienes viven alrededor, para que la salud pese junto a los criterios de siempre.',
+      },
+      sections: [
+        { h: { en: 'Ten minutes, twice a day', es: 'Diez minutos, dos veces al día' }, p: [
+          { en: 'The WHO asks for 150 minutes of moderate activity a week. Ten minutes of brisk walking to a stop and back, twice a day, gets most people there. A stop placed too close gives too little walking to count; one placed too far and people stop taking the bus. And the route between home and stop matters too: walking through green space adds to the benefit.',
+            es: 'La OMS pide 150 minutos de actividad moderada a la semana. Diez minutos de caminata a buen paso hasta una parada y de vuelta, dos veces al día, llevan a la mayoría hasta ahí. Una parada demasiado cerca da muy poca caminata para contar; demasiado lejos y la gente deja de usar el bus. Y el camino entre la casa y la parada también importa: caminar por zonas verdes suma beneficio.' },
+        ] },
+        { h: { en: 'Different people, different distances', es: 'Distintas personas, distintas distancias' }, p: [
+          { en: 'A retired resident and a commuter do not walk the same distance happily. The model gives children, the elderly and working-age adults each their own benefit curve, peaking at a different walking time and falling to zero at a different threshold. So the answer is a band of good locations rather than a single best point: the question becomes where the most people benefit the most.',
+            es: 'Un jubilado y alguien que va a trabajar no caminan a gusto la misma distancia. El modelo da a niños, mayores y adultos en edad de trabajar su propia curva de beneficio, con el máximo en un tiempo de caminata distinto y el final en un umbral distinto. Así la respuesta es una franja de buenos lugares y no un único punto óptimo: la pregunta pasa a ser dónde se beneficia más gente, y más.' },
+        ] },
+        { h: { en: 'Streets, not addresses', es: 'Calles, no direcciones' }, p: [
+          { en: 'Planners act on the street, so the score sits on the street: every 20 m segment of the pedestrian network that lies on a bus route. Behind it, population is placed at building level, at more than 11,000 entrances, using dwelling types and sub-district figures instead of census-zone averages. A coloured street network is something a transport planner can read and act on; a ranked list of addresses is not.',
+            es: 'Los planificadores actúan sobre la calle, así que la puntuación está en la calle: cada tramo de 20 m de la red peatonal que pasa por una ruta de bus. Detrás, la población se ubica a nivel de edificio, en más de 11.000 portales, a partir de tipologías de vivienda y cifras por barrio en lugar de promedios por zona censal. Una red de calles coloreada es algo que un planificador de transporte puede leer y usar; una lista ordenada de direcciones, no.' },
+        ] },
+        { h: { en: 'Two scores, side by side', es: 'Dos puntuaciones, una junto a otra' }, p: [
+          { en: 'Each segment carries two scores. The catchment score is network geometry alone: how much street can be reached from that point. The health score weights that reach by who actually lives nearby, with low, mid and high population scenarios. Neither is enough on its own to move a stop. A low health score near a university or a hospital can still be the right place, because those serve people who do not live next door.',
+            es: 'Cada tramo lleva dos puntuaciones. La de cobertura es solo geometría de la red: cuánta calle se alcanza desde ese punto. La de salud pondera ese alcance por quién vive realmente cerca, con escenarios de población bajo, medio y alto. Ninguna basta por sí sola para mover una parada. Una puntuación de salud baja junto a una universidad o un hospital puede seguir siendo el lugar correcto, porque sirven a gente que no vive al lado.' },
+        ] },
+        { h: { en: 'Next', es: 'Lo que sigue' }, p: [
+          { en: 'Bus stops are working. Rail comes next, scored at each station entrance, since a station cannot move along its line the way a bus stop can. Cycling and access to green space follow.',
+            es: 'Las paradas de bus ya funcionan. Sigue el tren, puntuado en cada acceso de estación, porque una estación no puede moverse a lo largo de su línea como una parada de bus. Después vienen la bicicleta y el acceso a zonas verdes.' },
+        ] },
+      ],
+    },
+  },
+  {
     slug: 'athens-2030', order: 20, tier: 'featured', ratio: '1 / 1', tint: '#f2efe9', year: '2024',
     title: { en: 'Athens 2030 Climate Neutrality Action Plan', es: 'Plan de Acción de Neutralidad Climática 2030 de Atenas' },
     category: { en: 'Climate policy', es: 'Política climática' },
@@ -157,7 +221,7 @@ const raw: Project[] = [
     },
   },
   {
-    slug: 'athens-2024-report', order: 30, tier: 'featured', ratio: '1 / 1', tint: '#f4eeea', year: '2025',
+    slug: 'athens-2024-report', order: 63, tier: 'grid', ratio: '1 / 1', tint: '#f4eeea', year: '2025',
     title: { en: 'Athens 2024: a heat diagnosis for the city', es: 'Atenas 2024: un diagnóstico del calor para la ciudad' },
     category: { en: 'Spatial planning', es: 'Planificación espacial' },
     info: [
@@ -682,7 +746,6 @@ export const longlist: LongEntry[] = [
   { title: 'Southbank Centre back-of-house workplace', period: '2019', org: 'SENSE', candidate: 'grid', source: 'Old site (commented out) + Drive WEBSITE Greg', material: 'Full client deck, Greg\'s own 6-block web draft (CONFIGURACION INTERNA), Gephi team networks, block plan. Tie to the BRU and SENSE measurement work' },
   { title: 'Legal & General Real Assets workspace review', period: 'Apr–Jun 2019', org: 'SENSE', candidate: 'more', source: 'Old site (commented out) + Drive WEBSITE Greg', material: 'Two complete decks, 8 site photos. Lower priority: Southbank and ASOS show the same method better. Decks name client staff: never publish those' },
   // Freelance
-  { title: 'Healthy Transport: street segments scored by health outcomes', period: 'ongoing', org: 'Independent R&D', candidate: 'top', source: 'CV profile', material: 'Live prototype screenshots' },
   { title: 'Tertiary road quality index, ~700 Colombian municipalities', period: '2021–', org: 'Harvard Business School (BGIE)', candidate: 'grid', source: 'CV profile', material: 'Satellite and index maps' },
   { title: 'People counting at the National Center for the Arts, ~1M visitors/year', period: '2021–', org: 'CNA Bogotá', candidate: 'grid', source: 'CV profile', material: 'Dashboards, photos' },
   { title: 'End Child Poverty spatial analysis', period: '2021–', org: 'End Child Poverty', candidate: 'grid', source: 'Old site (stub page)', material: 'Stub text only' },

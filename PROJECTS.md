@@ -2,13 +2,13 @@
 
 Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not this one.
 
-## Live on the site (16)
+## Live on the site (17)
 
 | Order | Tier | Title | Year |
 | --- | --- | --- | --- |
 | 10 | featured | The City Science Lab: a room for building and testing tools with the people who run cities | 2023–2025 |
+| 15 | featured | Healthy Transport: where a bus stop does the most good | 2026– |
 | 20 | featured | Athens 2030 Climate Neutrality Action Plan | 2024 |
-| 30 | featured | Athens 2024: a heat diagnosis for the city | 2025 |
 | 55 | grid | J-Graph: justified graphs for buildings, places and networks | 2019– |
 | 55 | more | Spatial configuration: the added value of architecture | 2018 |
 | 57 | grid | Sense of place at Tate Modern: measuring where a building speaks for itself | 2016 |
@@ -17,13 +17,14 @@ Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not
 | 60 | grid | Global Expression Report world map | To confirm |
 | 61 | grid | City Reports: Melilla, Freetown, Cape Town | 2026 |
 | 62 | grid | Bogotá Atlas: an open population model and viewer | 2026 |
+| 63 | grid | Athens 2024: a heat diagnosis for the city | 2025 |
 | 70 | grid | From weekly to under an hour: rebuilding a delivery pipeline | 2021– |
 | 80 | more | BRU: Building Research Unit | 2018–2021 |
 | 90 | more | ZPAE licence checker for Madrid | 2026 |
 | 100 | more | Teaching Space Syntax and geospatial Python | 2025– |
 | 120 | more | La arquitectura mnemosénica de Salmona | 2015 |
 
-## Longlist, not published (27)
+## Longlist, not published (26)
 
 | Candidate slot | Title | Period | Organisation | Material | Found in |
 | --- | --- | --- | --- | --- | --- |
@@ -42,7 +43,6 @@ Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not
 | grid | Voto Nacional / Bronx masterplan, ideas competition: Greg led the data and spatial analysis for MOBO Architects | 2016 | With MOBO Architects (always credit them) | Lead with the analysis, not the renders: accessibility maps (pedestrian, vehicular, existing), visual integration (VGA), topological steps from the Bronx, isovists. Also 3 final boards and 14 renders for context. Not a winning entry (Greg collaborated on it, like Paddington). Team list to confirm | Drive WEBSITE Greg + old portfolio PDF |
 | grid | Southbank Centre back-of-house workplace | 2019 | SENSE | Full client deck, Greg's own 6-block web draft (CONFIGURACION INTERNA), Gephi team networks, block plan. Tie to the BRU and SENSE measurement work | Old site (commented out) + Drive WEBSITE Greg |
 | more | Legal & General Real Assets workspace review | Apr–Jun 2019 | SENSE | Two complete decks, 8 site photos. Lower priority: Southbank and ASOS show the same method better. Decks name client staff: never publish those | Old site (commented out) + Drive WEBSITE Greg |
-| top | Healthy Transport: street segments scored by health outcomes | ongoing | Independent R&D | Live prototype screenshots | CV profile |
 | grid | Tertiary road quality index, ~700 Colombian municipalities | 2021– | Harvard Business School (BGIE) | Satellite and index maps | CV profile |
 | grid | People counting at the National Center for the Arts, ~1M visitors/year | 2021– | CNA Bogotá | Dashboards, photos | CV profile |
 | grid | End Child Poverty spatial analysis | 2021– | End Child Poverty | Stub text only | Old site (stub page) |
