@@ -12,6 +12,7 @@ Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not
 | 40 | grid | City Reports: Melilla, Freetown, Cape Town | 2026 |
 | 50 | grid | Bogotá Atlas: an open population model and viewer | 2026 |
 | 55 | grid | J-Graph: justified graphs for buildings, places and networks | 2019– |
+| 56 | grid | Spatial configuration: the added value of architecture | 2018 |
 | 57 | grid | Sense of place at Tate Modern: measuring where a building speaks for itself | 2016 |
 | 58 | more | Roundabout simplification: one junction, one node (Google Summer of Code 2022) | 2022 |
 | 59 | grid | ASOS Studios: can the studios leave head office? | 2018–2019 |
@@ -20,7 +21,6 @@ Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not
 | 80 | more | Occupancy analytics across 46,000 m² of offices | 2018–2021 |
 | 90 | more | ZPAE licence checker for Madrid | 2026 |
 | 100 | more | Teaching Space Syntax and geospatial Python | 2025– |
-| 110 | more | La configuración espacial: el valor agregado de la arquitectura | 2018 |
 | 120 | more | La arquitectura mnemosénica de Salmona | 2015 |
 
 ## Longlist, not published (28)
