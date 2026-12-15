@@ -9,6 +9,7 @@ export type Lang = 'en' | 'es';
 export type Tier = 'featured' | 'grid' | 'more';
 type T = string | { en: string; es: string };
 
+export type Figure = { src?: string; slides?: Slide[]; compare?: [Side, Side]; embed?: string; youtube?: string; rate?: number; stills?: { src: string; ratio: string; alt: T; caption: T }[]; mratio?: string; msrc?: string; shot?: boolean; ratio: string; alt: T; caption: T };
 export interface Slide { src: string; alt: T; caption: T }
 export interface Side { src: string; alt: T; label: T }
 // An info cell is text, or one or more links (shown as `label ↗`, separated by ·).
@@ -39,7 +40,8 @@ export interface Project {
   // `compare` (two images with the same layout: before, after) makes a drag-to-wipe figure.
   // `stills` puts two small screenshots side by side under it.
   // `shot` marks a software screenshot (gets the screen shadow). `null` leaves a section without a figure.
-  figures?: ({ src?: string; slides?: Slide[]; compare?: [Side, Side]; embed?: string; youtube?: string; rate?: number; stills?: { src: string; ratio: string; alt: T; caption: T }[]; mratio?: string; msrc?: string; shot?: boolean; ratio: string; alt: T; caption: T } | null)[];
+  // An array in place of a figure puts several figures after one section.
+  figures?: (Figure | Figure[] | null)[];
   // Two small figures side by side after the text, sized so both come out the same height. `youtube` (a video id) puts a video in the slot,
   // with `src` as its poster; YouTube loads only on play.
   pair?: { src?: string; youtube?: string; ratio: string; alt: T; caption: T }[];
@@ -515,6 +517,104 @@ const raw: Project[] = [
     },
   },
   {
+    slug: 'southbank-centre', order: 58, tier: 'grid', ratio: '1284 / 950', tint: '#eef2f3', year: '2019',
+    title: { en: 'Southbank Centre: from team network to floor plan', es: 'Southbank Centre: de la red de equipos a la planta' },
+    category: { en: 'Workplace strategy', es: 'Estrategia de espacios de trabajo' },
+    // Source: Spacelab client deck "Southbank Centre: Discovery, analysis and strategy", Nov 2019 (figures are crops of its slides
+    // 9, 22, 41, 47, 48, 49, 28, 60, 57), Greg's CONFIGURACION INTERNA draft (cover collage, slide 1) and the Gephi files
+    // SBC_current / SBC_desired (Workspace 4 = current, 6 = desired). Staged in portfolio-material/southbank.
+    // The yellow stairs in the cover photos are outdoor stairs on the Southbank site, the precedent for the design (Greg).
+    // Whether any of it was built is unknown: leave it out.
+    cover: {
+      src: 'images/southbank/cover-collage.webp',
+      alt: { en: 'Exploded axonometric of levels 3 and 4 of the Liner Building and level 5 of the Royal Festival Hall, with the proposed interventions in yellow, beside photos of the yellow outdoor stairs on the Southbank site', es: 'Axonometría despiezada de los niveles 3 y 4 del Liner Building y el nivel 5 del Royal Festival Hall, con las intervenciones propuestas en amarillo, junto a fotos de las escaleras exteriores amarillas del recinto del Southbank' },
+    },
+    figures: [
+      { src: 'images/southbank/vga-current-axo.webp', ratio: '1150 / 1135',
+        alt: { en: 'Visibility graph analysis of the office floors drawn as exploded plans: the Liner Building floors in greens and blues, level 5 of the Royal Festival Hall in dark blue, and the artists\' entrance between them in pale yellow', es: 'Análisis de grafos de visibilidad de las plantas de oficina dibujado como plantas despiezadas: las plantas del Liner Building en verdes y azules, el nivel 5 del Royal Festival Hall en azul oscuro y la entrada de artistas entre ambos en amarillo pálido' },
+        caption: { en: 'Visibility graph analysis of the three office floors as they were. Pale is integrated, dark blue secluded.', es: 'Análisis de grafos de visibilidad de las tres plantas de oficina en su estado de entonces. Lo pálido está integrado; el azul oscuro, aislado.' } },
+      { src: 'images/southbank/day-in-the-life.webp', ratio: '1260 / 956',
+        alt: { en: 'Four timelines from 7 am to 11 pm, one per staff profile, with a dark line stepping between settings such as bench workpoint, meeting room, kitchenette and on site', es: 'Cuatro líneas de tiempo de 7 a 23 h, una por perfil, con una línea oscura que salta entre espacios como el puesto, la sala de reuniones, la cocina y el recinto' },
+        caption: { en: 'Four typical days, drawn from the observations and interviews. The dark line is where each profile spends its time; settings in yellow are strongly programmed.', es: 'Cuatro días típicos, a partir de las observaciones y las entrevistas. La línea oscura es dónde pasa el tiempo cada perfil; los espacios en amarillo son muy programados.' } },
+      [
+        { compare: [
+            { src: 'images/southbank/network-current.webp', label: { en: 'Now', es: 'Actual' },
+              alt: { en: 'The current team network: fifteen circles coloured by division, with Finance and HR the largest, and Executive Office, Development and Production on the edge with few links', es: 'La red actual de equipos: quince círculos coloreados por división, con Finance y HR como los más grandes, y Executive Office, Development y Production en el borde con pocos enlaces' } },
+            { src: 'images/southbank/network-desired.webp', label: { en: 'Wanted', es: 'Deseada' },
+              alt: { en: 'The network the teams asked for, on the same layout: many more lines, most of them thick two-way links, with HR the largest circle and Arts Programming grown', es: 'La red que pidieron los equipos, con la misma disposición: muchas más líneas, la mayoría enlaces gruesos en ambos sentidos, con HR como el círculo más grande y Arts Programming más grande que antes' } },
+          ],
+          ratio: '2000 / 1461', alt: '',
+          caption: { en: 'Drag to compare. The team network now and the one the teams asked for, redrawn on one layout from the Gephi files. Circle size is centrality; thick lines are two-way links; colours are divisions.', es: 'Desliza para comparar. La red actual de equipos y la que pidieron, redibujadas con una misma disposición a partir de los archivos de Gephi. El tamaño del círculo es la centralidad; las líneas gruesas, enlaces en ambos sentidos; los colores, divisiones.' } },
+        { src: 'images/southbank/home-zones-network.webp', ratio: '920 / 660',
+          alt: { en: 'The wanted team network in grey with six yellow outlined zones drawn around groups of teams, such as Finance, HR and Commercial in one, and Development with the Executive Office in another', es: 'La red deseada de equipos en gris con seis zonas amarillas contorneadas alrededor de grupos de equipos, como Finance, HR y Commercial en una, y Development con la Executive Office en otra' },
+          caption: { en: 'Six home zones drawn over the wanted network. A dotted line inside a zone marks a team that needs some privacy.', es: 'Seis zonas base dibujadas sobre la red deseada. Una línea de puntos dentro de una zona marca un equipo que necesita cierta privacidad.' } },
+      ],
+      { compare: [
+          { src: 'images/southbank/attractors.webp', label: { en: 'Strategy', es: 'Estrategia' },
+            alt: { en: 'Axonometric of levels 3 and 4 of the Liner Building with grey attractors at both ends, workspace in the middle, red dashed routes between the ends and up a new stair, and magnet and eye symbols at the ends', es: 'Axonometría de los niveles 3 y 4 del Liner Building con atractores grises en ambos extremos, el espacio de trabajo en el centro, recorridos rojos discontinuos entre los extremos y por una escalera nueva, y símbolos de imán y ojo en los extremos' } },
+          { src: 'images/southbank/blockplan-liner.webp', label: { en: 'Block plan', es: 'Plan de bloques' },
+            alt: { en: 'The same floors as a block plan, with team areas coloured by division, home zones bracketed above, grey shared facilities at the ends and yellow alternative workpoints along the corridor', es: 'Las mismas plantas como plan de bloques, con las áreas de equipo coloreadas por división, las zonas base señaladas encima, servicios compartidos grises en los extremos y puestos alternativos amarillos a lo largo del pasillo' } },
+        ],
+        ratio: '1230 / 1090', alt: '',
+        caption: { en: 'Drag to compare. Levels 4 and 3 of the Liner Building: the strategy, with shared facilities at the ends as attractors and a stair between the floors, and the block plan, with the home zones in place. Bottom right, the visibility analysis of the floors as they were.', es: 'Desliza para comparar. Los niveles 4 y 3 del Liner Building: la estrategia, con servicios compartidos en los extremos como atractores y una escalera entre las plantas, y el plan de bloques, con las zonas base en su sitio. Abajo a la derecha, el análisis de visibilidad de las plantas en su estado de entonces.' } },
+      { src: 'images/southbank/space-plan.webp', ratio: '1860 / 720',
+        alt: { en: 'Furniture plans of levels 4 and 3 of the Liner Building, with each team\'s desks bracketed and named, the social hub, library and meeting rooms at the ends, and the new stair on level 3', es: 'Plantas amuebladas de los niveles 4 y 3 del Liner Building, con los puestos de cada equipo señalados y nombrados, el espacio social, la biblioteca y las salas de reuniones en los extremos, y la escalera nueva en el nivel 3' },
+        caption: { en: 'Strategic space plan of levels 4 and 3.', es: 'Plan estratégico de espacio de los niveles 4 y 3.' } },
+      { src: 'images/southbank/arrival-journey.webp', ratio: '1060 / 940',
+        alt: { en: 'Line axonometric of the Liner Building, the Royal Festival Hall and the Hayward Gallery with red dashed routes converging on the artists\' entrance, circled in red', es: 'Axonometría en línea del Liner Building, el Royal Festival Hall y la Hayward Gallery con recorridos rojos discontinuos que convergen en la entrada de artistas, marcada con un círculo rojo' },
+        caption: { en: 'Routes into the offices. They all meet at the artists\' entrance.', es: 'Los recorridos hacia las oficinas. Todos se cruzan en la entrada de artistas.' } },
+    ],
+    pair: [
+      { src: 'images/southbank/arrival-crossroads.webp', ratio: '1100 / 1090',
+        alt: { en: 'Line axonometric of the Liner Building with a yellow folded landmark at the artists\' entrance, shown enlarged in a dashed frame', es: 'Axonometría en línea del Liner Building con un hito amarillo plegado en la entrada de artistas, ampliado en un recuadro discontinuo' },
+        caption: { en: 'A landmark at the entrance, visible from the plaza.', es: 'Un hito en la entrada, visible desde la plaza.' } },
+      { src: 'images/southbank/spine-axo.webp', ratio: '2048 / 1691',
+        alt: { en: 'Axonometric of the Liner Building and level 5 of the Royal Festival Hall with a continuous yellow spine of furniture and storage running from the artists\' entrance along both workspaces', es: 'Axonometría del Liner Building y el nivel 5 del Royal Festival Hall con una espina continua amarilla de mobiliario y almacenaje que va desde la entrada de artistas a lo largo de los dos espacios de trabajo' },
+        caption: { en: 'The yellow spine, from the entrance through both workspaces.', es: 'La espina amarilla, desde la entrada por los dos espacios de trabajo.' } },
+    ],
+    info: [
+      [{ en: 'Client', es: 'Cliente' }, 'Southbank Centre'],
+      [{ en: 'Practice', es: 'Estudio' }, { en: 'Spacelab (later SENSE)', es: 'Spacelab (después SENSE)' }],
+      [{ en: 'Role', es: 'Rol' }, { en: 'Team network analysis (Gephi), spatial analysis (VGA), observation study, strategy', es: 'Análisis de la red de equipos (Gephi), análisis espacial (VGA), estudio de observación, estrategia' }],
+      [{ en: 'Scope', es: 'Alcance' }, { en: 'Liner Building, levels 3 and 4; Royal Festival Hall, level 5', es: 'Liner Building, niveles 3 y 4; Royal Festival Hall, nivel 5' }],
+      [{ en: 'Staff in scope', es: 'Personal incluido' }, '294'],
+      [{ en: 'Space needed', es: 'Área necesaria' }, '1,414–1,555 m² (15,215–16,737 sq ft)'],
+      [{ en: 'Space on site', es: 'Área disponible' }, '1,770 m² (19,045 sq ft)'],
+      [{ en: 'Report', es: 'Informe' }, { en: 'November 2019', es: 'Noviembre de 2019' }],
+    ],
+    body: {
+      standfirst: { en: 'The Southbank Centre\'s back-of-house teams worked on levels 3 and 4 of the Liner Building and level 5 of the Royal Festival Hall, with the artists\' entrance between them. I mapped who works with whom as a network, and that network became the floor plan: which teams share a zone, which sit side by side, and what goes at the ends of each floor.', es: 'Los equipos internos del Southbank Centre trabajaban en los niveles 3 y 4 del Liner Building y en el nivel 5 del Royal Festival Hall, con la entrada de artistas entre ambos. Dibujé como una red quién trabaja con quién, y esa red se convirtió en la planta: qué equipos comparten zona, cuáles se sientan juntos y qué va en los extremos de cada planta.' },
+      sections: [
+        { h: { en: 'Split by the building', es: 'Partidos por el edificio' }, p: [
+          { en: 'I ran a visibility graph analysis of each floor, colouring every point by how well it connects to all the others. Level 5 of the Royal Festival Hall came out the most isolated, and staff there felt it. The most connected point of the whole system was the artists\' entrance, the crossroads between the two buildings, and nothing there made use of it.',
+            es: 'Hice un análisis de grafos de visibilidad de cada planta, coloreando cada punto según lo bien que conecta con todos los demás. El nivel 5 del Royal Festival Hall salió como el más aislado, y el personal de allí lo notaba. El punto más conectado de todo el sistema era la entrada de artistas, el cruce entre los dos edificios, y nada allí lo aprovechaba.' },
+        ] },
+        { h: { en: 'Tied to the desk', es: 'Atados al puesto' }, p: [
+          { en: 'An observation study counted desks and rooms through the day. On average 30% of desks were in use, and never more than 42%. Meeting rooms were busy 31% of the time, with 7.4 seats for an average meeting of 3.3 people. People still spent most of the day at a desk or in a meeting room, because there was nowhere else to go.',
+            es: 'Un estudio de observación contó puestos y salas a lo largo del día. De media se usaba el 30 % de los puestos, y nunca más del 42 %. Las salas de reuniones estaban ocupadas el 31 % del tiempo, con 7,4 plazas para una reunión media de 3,3 personas. Aun así la gente pasaba casi todo el día en el puesto o en una sala de reuniones, porque no había otro sitio.' },
+        ] },
+        { h: { en: 'From network to home zones', es: 'De la red a las zonas base' }, p: [
+          { en: 'Each department scored from 1 to 5 how much it worked with every other, and then how much it wanted to. I built both networks in Gephi from the scores of 4 and 5. The links between teams went from 64 to 113: Development and the Executive Office, cut off from the rest, asked for two-way links, and HR became more central still.',
+            es: 'Cada departamento puntuó del 1 al 5 cuánto trabajaba con cada uno de los demás, y después cuánto quería hacerlo. Construí las dos redes en Gephi con las puntuaciones de 4 y 5. Los enlaces entre equipos pasaron de 64 a 113: Development y la Executive Office, aislados del resto, pidieron enlaces en ambos sentidos, y HR ganó todavía más centralidad.' },
+          { en: 'The wanted network set the plan. Desks would no longer be assigned, so we drew six home zones straight onto it, and teams with strong two-way links share one. A zone gives a team its base and leaves the settings around it open to everyone. HR and the Executive Office keep some privacy inside theirs.',
+            es: 'La red deseada marcó el plan. Los puestos dejarían de estar asignados, así que dibujamos seis zonas base directamente sobre ella, y los equipos con enlaces fuertes en ambos sentidos comparten una. Una zona da a cada equipo su base y deja abiertos a todos los puestos de alrededor. HR y la Executive Office mantienen cierta privacidad dentro de la suya.' },
+        ] },
+        { h: { en: 'Attractors at the ends', es: 'Atractores en los extremos' }, p: [
+          { en: 'The Liner Building floors are long and narrow, with room for two teams side by side at most. Workspace moves to the middle, and the four ends, which have the best views, become shared: meeting rooms, a social hub, a quiet library. Walking to them takes people across the building, past alternative workpoints where a chance meeting can turn into work. A new open stair joins levels 3 and 4. The block plan then lays the six home zones along the two floors in the order the network asks for, and taking desks off the ends eases the sense of hierarchy that came with where people sat.',
+            es: 'Las plantas del Liner Building son largas y estrechas, con sitio para dos equipos lado a lado como mucho. El trabajo pasa al centro, y los cuatro extremos, con las mejores vistas, pasan a ser compartidos: salas de reuniones, un espacio social, una biblioteca silenciosa. Ir hasta ellos lleva a la gente a cruzar el edificio, junto a puestos alternativos donde un encuentro casual puede convertirse en trabajo. Una escalera abierta nueva une los niveles 3 y 4. El plan de bloques reparte después las seis zonas base por las dos plantas en el orden que pide la red, y sacar las mesas de los extremos suaviza la sensación de jerarquía que venía de dónde se sentaba cada uno.' },
+        ] },
+        { h: { en: 'Tested desk by desk', es: 'Comprobado puesto a puesto' }, p: [
+          { en: 'The space plan fits 158 desks and 143 alternative workpoints where 154 and 142 were needed. The brief needed 1,414–1,555 m² (15,215–16,737 sq ft) against 1,770 m² (19,045 sq ft) on site, and that margin is what made room for the stair and the shared ends.',
+            es: 'El plan de espacio da cabida a 158 puestos y 143 puestos alternativos donde hacían falta 154 y 142. El programa necesitaba 1.414–1.555 m² (15.215–16.737 sq ft) frente a 1.770 m² (19.045 sq ft) disponibles, y ese margen es lo que dejó sitio a la escalera y a los extremos compartidos.' },
+        ] },
+        { h: { en: 'The entrance and the spine', es: 'La entrada y la espina' }, p: [
+          { en: 'Artists, curators, auditors and new staff all came in through the artists\' entrance and walked to meetings past clutter and the toilets. We proposed a landmark there, visible from the plaza, and one continuous yellow spine from the entrance through both workspaces, holding storage, showcase material and places to stop. The yellow comes from the site: the outdoor stairs that move people around the Southbank.',
+            es: 'Artistas, comisarios, auditores y personal nuevo entraban por la entrada de artistas y llegaban a las reuniones pasando por desorden y por los aseos. Propusimos allí un hito visible desde la plaza, y una espina amarilla continua desde la entrada por los dos espacios de trabajo, con almacenaje, material de exhibición y sitios donde parar. El amarillo viene del propio recinto: las escaleras exteriores que mueven a la gente por el Southbank.' },
+        ] },
+      ],
+    },
+  },
+  {
     slug: 'asos-studios', order: 59, tier: 'grid', ratio: '1397 / 817', tint: '#f3f1ea', year: '2018–2019',
     title: { en: 'ASOS Studios: can the studios leave head office?', es: 'ASOS Studios: ¿pueden los estudios dejar la sede?' },
     category: { en: 'Workplace strategy', es: 'Estrategia de espacios de trabajo' },
@@ -739,7 +839,6 @@ export const longlist: LongEntry[] = [
   { title: 'Voto Nacional / Bronx masterplan, ideas competition: Greg led the data and spatial analysis for MOBO Architects', period: '2016', org: 'With MOBO Architects (always credit them)', candidate: 'grid', source: 'Drive WEBSITE Greg + old portfolio PDF', material: 'Lead with the analysis, not the renders: accessibility maps (pedestrian, vehicular, existing), visual integration (VGA), topological steps from the Bronx, isovists. Also 3 final boards and 14 renders for context. Not a winning entry (Greg collaborated on it, like Paddington). Team list to confirm' },
   // SENSE and Spacelab: sister companies under the same parent, The LAB. Projects were shared, and research begun at Spacelab
   // scaled up in Greg's team at SENSE (e.g. the BRU). Credit both; client decks from this period carry the Spacelab brand.
-  { title: 'Southbank Centre back-of-house workplace', period: '2019', org: 'SENSE', candidate: 'grid', source: 'Old site (commented out) + Drive WEBSITE Greg', material: 'Full client deck, Greg\'s own 6-block web draft (CONFIGURACION INTERNA), Gephi team networks, block plan. Tie to the BRU and SENSE measurement work' },
   { title: 'Legal & General Real Assets workspace review', period: 'Apr–Jun 2019', org: 'SENSE', candidate: 'more', source: 'Old site (commented out) + Drive WEBSITE Greg', material: 'Two complete decks, 8 site photos. Lower priority: Southbank and ASOS show the same method better. Decks name client staff: never publish those' },
   // Freelance
   { title: 'Tertiary road quality index, ~700 Colombian municipalities', period: '2021–', org: 'Harvard Business School (BGIE)', candidate: 'grid', source: 'CV profile', material: 'Satellite and index maps' },
@@ -763,7 +862,10 @@ export const toCheck: string[] = [
   'Portrait (avatar_nfi): photographer credit',
   'J-Graph: workshop photos: photographer credit, and which workshop each is from (7 Sept, CCU Rogelio Salmona; 1 Oct, MAMBO)',
   'J-Graph: Casa Río Frío plan (credited in the embed to Fundación Rogelio Salmona): permission to show it',
-  'SENSE work (Southbank, L&G): exact credit line. ASOS uses "Spacelab (later SENSE)" (Greg, Dec 2026); likely the same pattern',
+  'L&G: exact credit line. ASOS and Southbank use "Spacelab (later SENSE)" (Greg, Dec 2026); likely the same pattern',
+  'Southbank: permission from Spacelab/SENSE and the Southbank Centre to show the deck drawings and renders',
+  'Southbank: VGA software (Drive holds SBC_it2.isovist, which suggests Isovist App); add a Tools row once known',
+  'Southbank: the Gephi files (used for the network figure) hold 46 current and 71 desired links at scores 4–5; the deck says 64 and 113, and its current network shows Executive Office with three links where the file has one',
   'Tate Modern: degree name. The dissertation cover says "MSc Built Environment, Spatial Design: Architecture and Cities"; Greg calls it MSc Space Syntax',
   'Voto Nacional: team list (entry, not a winner)',
   'Jilin: open the March 2017 alignment report (over 10 MB, not readable by the Drive connector) and export the land value per route map',

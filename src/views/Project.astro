@@ -7,7 +7,7 @@ import Loop from '../components/Loop.astro';
 import Compare from '../components/Compare.astro';
 import ArticleText from '../components/ArticleText.astro';
 import Magazine from '../components/Magazine.astro';
-import { withPages, tr, isToAdd, type Lang, type Project } from '../data/projects';
+import { withPages, tr, isToAdd, type Lang, type Project, type Figure } from '../data/projects';
 import { link, depthOf, asset } from '../lib/link';
 import { t } from '../i18n/ui';
 
@@ -22,6 +22,8 @@ const next = live[(i + 1) % live.length];
 const vt = `cover-${p.slug}`;
 const title = tr(p.title, lang);
 const es = lang === 'es';
+// The figures placed after section i: none, one, or several.
+const figsAt = (i: number): Figure[] => [p.figures?.[i] ?? []].flat();
 const tryIt = es ? 'Pruébalo aquí' : 'Try it here';
 ---
 <Base title={title} lang={lang} path={path} tint={p.tint} progress>
@@ -54,31 +56,33 @@ const tryIt = es ? 'Pruébalo aquí' : 'Try it here';
             <>
               <h2>{tr(sec.h, lang)}</h2>
               {sec.p.map(para => <p>{tr(para, lang)}</p>)}
-              {p.figures?.[i]?.slides && (
-                <Slides slides={p.figures[i].slides!} ratio={p.figures[i].ratio} caption={p.figures[i].caption} lang={lang} />
-              )}
-              {p.figures?.[i]?.compare && (
-                <Compare before={p.figures[i].compare![0]} after={p.figures[i].compare![1]} ratio={p.figures[i].ratio} caption={p.figures[i].caption} lang={lang} />
-              )}
-              {p.figures?.[i]?.youtube && (
-                <Loop youtube={p.figures[i].youtube!} rate={p.figures[i].rate} src={p.figures[i].src} ratio={p.figures[i].ratio} alt={p.figures[i].alt} caption={p.figures[i].caption} lang={lang} />
-              )}
-              {p.figures?.[i]?.stills && (
-                <div class="fig-pair stills">
-                  {p.figures[i].stills!.map(st => (
-                    <figure><Ph ratio={st.ratio} label="" src={st.src} alt={tr(st.alt, lang)} class="shot" /><figcaption class="cap">{tr(st.caption, lang)}</figcaption></figure>
-                  ))}
-                </div>
-              )}
-              {p.figures?.[i]?.embed && (
-                <figure>
-                  <Embed url={p.figures[i].embed!} title={tr(p.figures[i].alt, lang)} label={tryIt} ratio={p.figures[i].ratio} mratio={p.figures[i].mratio} src={p.figures[i].src} msrc={p.figures[i].msrc} />
-                  <figcaption class="cap">{tr(p.figures[i].caption, lang)}</figcaption>
-                </figure>
-              )}
-              {p.figures?.[i] && !p.figures[i].slides && !p.figures[i].embed && !p.figures[i].youtube && !p.figures[i].compare && (
-                <figure><Ph ratio={p.figures[i].ratio} label={`Fig. ${i + 1}`} src={p.figures[i].src} alt={tr(p.figures[i].alt, lang)} class={p.figures[i].shot ? 'shot' : undefined} /><figcaption class="cap">{tr(p.figures[i].caption, lang)}</figcaption></figure>
-              )}
+              {figsAt(i).map(f => (<>
+                {f.slides && (
+                  <Slides slides={f.slides!} ratio={f.ratio} caption={f.caption} lang={lang} />
+                )}
+                {f.compare && (
+                  <Compare before={f.compare![0]} after={f.compare![1]} ratio={f.ratio} caption={f.caption} lang={lang} />
+                )}
+                {f.youtube && (
+                  <Loop youtube={f.youtube!} rate={f.rate} src={f.src} ratio={f.ratio} alt={f.alt} caption={f.caption} lang={lang} />
+                )}
+                {f.stills && (
+                  <div class="fig-pair stills">
+                    {f.stills!.map(st => (
+                      <figure><Ph ratio={st.ratio} label="" src={st.src} alt={tr(st.alt, lang)} class="shot" /><figcaption class="cap">{tr(st.caption, lang)}</figcaption></figure>
+                    ))}
+                  </div>
+                )}
+                {f.embed && (
+                  <figure>
+                    <Embed url={f.embed!} title={tr(f.alt, lang)} label={tryIt} ratio={f.ratio} mratio={f.mratio} src={f.src} msrc={f.msrc} />
+                    <figcaption class="cap">{tr(f.caption, lang)}</figcaption>
+                  </figure>
+                )}
+                {f && !f.slides && !f.embed && !f.youtube && !f.compare && (
+                  <figure><Ph ratio={f.ratio} label={`Fig. ${i + 1}`} src={f.src} alt={tr(f.alt, lang)} class={f.shot ? 'shot' : undefined} /><figcaption class="cap">{tr(f.caption, lang)}</figcaption></figure>
+                )}
+              </>))}
             </>
           ))}
           {p.pair && (
@@ -103,13 +107,13 @@ const tryIt = es ? 'Pruébalo aquí' : 'Try it here';
           <p class="standfirst">{es ? 'Entradilla. Dos frases que dicen qué fue el proyecto y por qué importó.' : 'Standfirst. Two sentences that say what the project was and why it mattered.'}</p>
           <h2>{es ? 'La pregunta' : 'The question'}</h2>
           <p>{es ? 'Texto de muestra. El encargo en términos del cliente: quién lo pidió, qué decisión debía apoyar y qué lo hacía difícil.' : "Placeholder. The brief in the client's terms: who asked, what decision it had to support, and what made it hard."}</p>
-          {p.figures?.[0]
-            ? <figure><Ph ratio={p.figures[0].ratio} label="Fig. 1" src={p.figures[0].src} alt={tr(p.figures[0].alt, lang)} /><figcaption class="cap">{tr(p.figures[0].caption, lang)}</figcaption></figure>
+          {figsAt(0)[0]
+            ? <figure><Ph ratio={figsAt(0)[0].ratio} label="Fig. 1" src={figsAt(0)[0].src} alt={tr(figsAt(0)[0].alt, lang)} /><figcaption class="cap">{tr(figsAt(0)[0].caption, lang)}</figcaption></figure>
             : <><Ph ratio="3 / 2" label="Fig. 1" /><p class="cap">Fig. 1 · {es ? 'Pie de figura con fuente y año.' : 'Caption with data source and year.'}</p></>}
           <h2>{es ? 'Datos y método' : 'Data and method'}</h2>
           <p>{es ? 'Texto de muestra. Qué datos entraron, qué se construyó y la decisión metodológica que vale la pena explicar.' : 'Placeholder. What data went in, what was built, and the one methodological choice worth explaining.'}</p>
-          {p.figures?.[1]
-            ? <figure><Ph ratio={p.figures[1].ratio} label="Fig. 2" src={p.figures[1].src} alt={tr(p.figures[1].alt, lang)} /><figcaption class="cap">{tr(p.figures[1].caption, lang)}</figcaption></figure>
+          {figsAt(1)[0]
+            ? <figure><Ph ratio={figsAt(1)[0].ratio} label="Fig. 2" src={figsAt(1)[0].src} alt={tr(figsAt(1)[0].alt, lang)} /><figcaption class="cap">{tr(figsAt(1)[0].caption, lang)}</figcaption></figure>
             : <Ph ratio="4 / 3" label="Fig. 2" />}
           <h2>{es ? 'Qué cambió' : 'What changed'}</h2>
           <p>{es ? 'Texto de muestra. El resultado en términos concretos.' : 'Placeholder. The outcome in concrete terms.'}</p>

@@ -2,7 +2,7 @@
 
 Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not this one.
 
-## Live on the site (16)
+## Live on the site (17)
 
 | Order | Tier | Title | Year |
 | --- | --- | --- | --- |
@@ -13,6 +13,7 @@ Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not
 | 55 | more | Spatial configuration: the added value of architecture | 2018 |
 | 57 | grid | Sense of place at Tate Modern: measuring where a building speaks for itself | 2016 |
 | 58 | more | Roundabout simplification: one junction, one node (Google Summer of Code 2022) | 2022 |
+| 58 | grid | Southbank Centre: from team network to floor plan | 2019 |
 | 59 | grid | ASOS Studios: can the studios leave head office? | 2018–2019 |
 | 60 | grid | Global Expression Report world map | To confirm |
 | 61 | grid | City Reports: Melilla, Freetown, Cape Town | 2026 |
@@ -23,7 +24,7 @@ Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not
 | 100 | more | Teaching Space Syntax and geospatial Python | 2025– |
 | 120 | more | La arquitectura mnemosénica de Salmona | 2015 |
 
-## Longlist, not published (26)
+## Longlist, not published (25)
 
 | Candidate slot | Title | Period | Organisation | Material | Found in |
 | --- | --- | --- | --- | --- | --- |
@@ -40,7 +41,6 @@ Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not
 | more | Paddington wayfinding competition ("Vibrant Paths", Stage 2) | June 2019 | Competition team (to confirm) | An entry Greg collaborated on; not a winner. Stage 2 PDF credits Maria Rugeles, Dino Zhao, Yaatzil Ceballos. Describe Greg's part before publishing | Drive WEBSITE Greg |
 | more | Bogotá early diagnosis | 2016–2017 | Self-initiated | Do not publish (decided 6 Dec 2026) | Old portfolio PDF + old site |
 | grid | Voto Nacional / Bronx masterplan, ideas competition: Greg led the data and spatial analysis for MOBO Architects | 2016 | With MOBO Architects (always credit them) | Lead with the analysis, not the renders: accessibility maps (pedestrian, vehicular, existing), visual integration (VGA), topological steps from the Bronx, isovists. Also 3 final boards and 14 renders for context. Not a winning entry (Greg collaborated on it, like Paddington). Team list to confirm | Drive WEBSITE Greg + old portfolio PDF |
-| grid | Southbank Centre back-of-house workplace | 2019 | SENSE | Full client deck, Greg's own 6-block web draft (CONFIGURACION INTERNA), Gephi team networks, block plan. Tie to the BRU and SENSE measurement work | Old site (commented out) + Drive WEBSITE Greg |
 | more | Legal & General Real Assets workspace review | Apr–Jun 2019 | SENSE | Two complete decks, 8 site photos. Lower priority: Southbank and ASOS show the same method better. Decks name client staff: never publish those | Old site (commented out) + Drive WEBSITE Greg |
 | grid | Tertiary road quality index, ~700 Colombian municipalities | 2021– | Harvard Business School (BGIE) | Satellite and index maps | CV profile |
 | grid | People counting at the National Center for the Arts, ~1M visitors/year | 2021– | CNA Bogotá | Dashboards, photos | CV profile |
@@ -61,7 +61,10 @@ Generated from `src/data/projects.ts` by `npm run list`. Edit the data file, not
 - Portrait (avatar_nfi): photographer credit
 - J-Graph: workshop photos: photographer credit, and which workshop each is from (7 Sept, CCU Rogelio Salmona; 1 Oct, MAMBO)
 - J-Graph: Casa Río Frío plan (credited in the embed to Fundación Rogelio Salmona): permission to show it
-- SENSE work (Southbank, L&G): exact credit line. ASOS uses "Spacelab (later SENSE)" (Greg, Dec 2026); likely the same pattern
+- L&G: exact credit line. ASOS and Southbank use "Spacelab (later SENSE)" (Greg, Dec 2026); likely the same pattern
+- Southbank: permission from Spacelab/SENSE and the Southbank Centre to show the deck drawings and renders
+- Southbank: VGA software (Drive holds SBC_it2.isovist, which suggests Isovist App); add a Tools row once known
+- Southbank: the Gephi files (used for the network figure) hold 46 current and 71 desired links at scores 4–5; the deck says 64 and 113, and its current network shows Executive Office with three links where the file has one
 - Tate Modern: degree name. The dissertation cover says "MSc Built Environment, Spatial Design: Architecture and Cities"; Greg calls it MSc Space Syntax
 - Voto Nacional: team list (entry, not a winner)
 - Jilin: open the March 2017 alignment report (over 10 MB, not readable by the Drive connector) and export the land value per route map
